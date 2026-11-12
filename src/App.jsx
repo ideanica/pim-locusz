@@ -31,7 +31,7 @@ const rupiah = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', curren
 export default function App() {
   const [query, setQuery] = useState('');
   const [products, setProducts] = useState(()=>JSON.parse(localStorage.getItem('locusz-products')||'null')||initialProducts);
-  const [slides, setSlides] = useState(()=>JSON.parse(localStorage.getItem('locusz-slides')||'null')||initialSlides);
+  const [slides, setSlides] = useState(()=>{try{const saved=JSON.parse(localStorage.getItem('locusz-slides')||'null');return Array.isArray(saved)?saved.map((item,i)=>({...initialSlides[i],...item,title:typeof item.title==='string'?item.title:initialSlides[i]?.title||''})):initialSlides;}catch{return initialSlides;}});
   const [adminTab,setAdminTab]=useState('products');
   const [editingProduct,setEditingProduct]=useState(null);
   const [editingSlide,setEditingSlide]=useState(0);
