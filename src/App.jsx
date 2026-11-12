@@ -16,6 +16,7 @@ import {
   GridIcon,
   HeartIcon,
   ListIcon,
+  MoonIcon,
   SearchIcon,
   SparkleFour,
   StarFive,
