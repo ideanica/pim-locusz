@@ -36,7 +36,8 @@ export default function App() {
   const [orderDone, setOrderDone] = useState(false);
   const [proofFile, setProofFile] = useState(null);
   const [proofPreview, setProofPreview] = useState('');
-  const [optionProduct, setOptionProduct] = useState(null);\n  const [selectedVariant, setSelectedVariant] = useState('1 bulan');
+  const [optionProduct, setOptionProduct] = useState(null);
+  const [selectedVariant, setSelectedVariant] = useState('1 bulan');
 
   useEffect(() => {
     localStorage.setItem('pim-locusz-theme', theme);
@@ -60,7 +61,8 @@ export default function App() {
   const total = subtotal + shipping;
   const visibleProducts = useMemo(() => products.filter((p) => p.name.toLowerCase().includes(query.trim().toLowerCase())), [query]);
   const toggleLike = (id) => setLiked((old) => old.includes(id) ? old.filter((x) => x !== id) : [...old, id]);
-  const openProductOptions = (product) => { setOptionProduct(product); setSelectedVariant(product.variants?.[0]?.label || '1 bulan'); };\n  const addSelectedToCart = () => { if(!optionProduct)return; const variant=optionProduct.variants?.find(v=>v.label===selectedVariant); const key=optionProduct.id+'|'+selectedVariant; setCart(old=>({...old,[key]:(old[key]||0)+1})); setToast(optionProduct.name+' · '+selectedVariant+' ditambahkan'); setOptionProduct(null); };
+  const openProductOptions = (product) => { setOptionProduct(product); setSelectedVariant(product.variants?.[0]?.label || '1 bulan'); };
+  const addSelectedToCart = () => { if(!optionProduct)return; const variant=optionProduct.variants?.find(v=>v.label===selectedVariant); const key=optionProduct.id+'|'+selectedVariant; setCart(old=>({...old,[key]:(old[key]||0)+1})); setToast(optionProduct.name+' · '+selectedVariant+' ditambahkan'); setOptionProduct(null); };
   const changeQty = (key, delta) => setCart(old => { const next = (old[key] || 0) + delta; if (next <= 0) { const copy = { ...old }; delete copy[key]; return copy; } return { ...old, [key]: next }; });
   const scrollToProducts = () => document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const goSlide = (index) => setSlide((index + slides.length) % slides.length);
