@@ -97,7 +97,7 @@ export default function App() {
   return (
     <div className="viewport" style={{ height: DESIGN_HEIGHT * scale }}>
       <div
-        className="stage"
+        className={`stage ${theme === 'dark' ? 'dark-theme' : ''}`}
         style={{
           transform: `scale(${scale})`,
         }}
