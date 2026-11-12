@@ -269,3 +269,38 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
  .order-summary { padding:16px; }
  .review-item strong { font-size:9px; }
 }
+
+
+/* QRIS payment + proof upload flow */
+.payment-page-layout { display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.85fr);gap:20px;align-items:start; }
+.payment-main { display:flex;flex-direction:column;gap:16px; }
+.qris-card { position:relative;overflow:hidden;min-height:540px;padding:27px 24px 24px;text-align:center;border:2px solid #f5b8e6;border-radius:30px;background:linear-gradient(155deg,#f4e4ff 0%,#fff8ff 58%,#ffe8f7 100%);box-shadow:inset 0 0 0 5px #fff,0 8px 0 #ead3fa,0 20px 35px #bb8bd522;color:#7443b7; }
+.qris-card:before,.qris-card:after { content:"";position:absolute;border-radius:50%;pointer-events:none; }
+.qris-card:before { width:210px;height:210px;top:-110px;left:-70px;background:#e8caff88; }
+.qris-card:after { width:190px;height:190px;right:-100px;bottom:-80px;background:#ffd8f188; }
+.qris-card-top { position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center; }
+.qris-brand { font:800 20px 'Baloo 2',cursive; }.qris-badge { padding:6px 10px;border:1px solid #e5b4e4;border-radius:999px;background:#fff9;font-size:9px;font-weight:1000;letter-spacing:1px; }
+.qris-instruction { position:relative;z-index:1;margin:35px 0 22px;font:800 clamp(25px,3.5vw,34px)/1.2 'Baloo 2',cursive;color:#6e3cae; }
+.qris-placeholder { position:relative;z-index:1;width:min(250px,75%);aspect-ratio:1;margin:0 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;border:2px solid #e9b8e6;border-radius:25px;background:#fff9;box-shadow:0 5px 0 #eed7f6,inset 0 0 0 5px white;color:#b27bd2; }
+.qris-fake-pattern { display:grid;grid-template-columns:repeat(9,15px);grid-template-rows:repeat(9,15px);gap:3px;transform:rotate(-2deg); }
+.qris-fake-pattern i { border-radius:3px;background:#a66ac8; }.qris-fake-pattern i:nth-child(3n),.qris-fake-pattern i:nth-child(4n+1) { background:#e6b5e2; }.qris-fake-pattern i:nth-child(2),.qris-fake-pattern i:nth-child(5),.qris-fake-pattern i:nth-child(8) { background:#7c43b4; }
+.qris-placeholder>span { font-size:9px;font-weight:1000;letter-spacing:2px; }
+.qris-amount { position:relative;z-index:1;display:block;margin:24px 0 8px;font:800 30px 'Baloo 2',cursive;color:#713eae; }
+.qris-caption { position:relative;z-index:1;max-width:310px;margin:0 auto;color:#a17bbd;font-size:11px;line-height:1.6; }
+.qris-decor-heart { position:absolute;right:12%;bottom:17%;font-size:30px;color:#ed9bd1;transform:rotate(12deg); }
+.proof-card,.recipient-card { padding:20px; }
+.proof-upload { position:relative;display:flex;min-height:170px;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;border:1.5px dashed #d9b4ed;border-radius:17px;background:linear-gradient(145deg,#fff8ff,#f8edff);text-align:center;color:#9865bf;cursor:pointer;overflow:hidden; }
+.proof-upload input { position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer; }
+.upload-symbol { width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#f0dcff;font-size:28px;line-height:1; }
+.proof-upload b { font-size:12px;font-weight:900; }.proof-upload small { font-size:10px;color:#b39ac9; }
+.proof-upload img { max-height:190px;max-width:100%;object-fit:contain;border-radius:12px; }
+.proof-ready { font-size:12px;font-weight:1000;color:#9a59b8; }.proof-remove { display:block;margin:10px auto 0;border:0;background:transparent;color:#cf75b3;font-size:11px;font-weight:900;cursor:pointer; }
+.payment-side { position:sticky;top:18px; }.payment-side .checkout-review { padding:18px; }
+.payment-side .primary-action:disabled { opacity:.45;cursor:not-allowed;filter:grayscale(.25);box-shadow:none; }
+.payment-side .secure-note { line-height:1.5; }
+[data-theme="dark"] .qris-card { background:linear-gradient(155deg,#38264b,#30213f 58%,#492b48);border-color:#8b5790;color:#f3dcff;box-shadow:inset 0 0 0 5px #30213f,0 8px 0 #49315c,0 20px 35px #0003; }
+[data-theme="dark"] .qris-instruction,[data-theme="dark"] .qris-amount { color:#e9caff; }
+[data-theme="dark"] .qris-placeholder { background:#ffffff0b;border-color:#80518e;box-shadow:0 5px 0 #49315c,inset 0 0 0 5px #30213f; }
+[data-theme="dark"] .proof-upload { background:#392747;border-color:#78518e;color:#d4a5ef; }
+@media(max-width:760px) { .payment-page-layout { grid-template-columns:1fr; }.payment-side { position:static; }.qris-card { min-height:490px; } }
+@media(max-width:520px) { .qris-card { min-height:450px;padding:20px 16px;border-radius:24px; }.qris-instruction { margin:30px 0 18px;font-size:27px; }.qris-placeholder { width:220px;max-width:78%; }.qris-fake-pattern { grid-template-columns:repeat(9,12px);grid-template-rows:repeat(9,12px);gap:3px; }.qris-amount { font-size:27px;margin:20px 0 7px; }.proof-card,.recipient-card { padding:15px; } }
