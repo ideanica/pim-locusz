@@ -53,7 +53,7 @@ export default function App() {
   const cartItems = useMemo(() => products.filter(p => cart[p.id] > 0).map(p => ({ ...p, qty: cart[p.id] })), [cart]);
   const totalQty = cartItems.reduce((sum, p) => sum + p.qty, 0);
   const subtotal = cartItems.reduce((sum, p) => sum + p.price * p.qty, 0);
-  const shipping = subtotal > 0 ? 12000 : 0;
+  const shipping = subtotal >= 150000 ? 0 : subtotal > 0 ? 12000 : 0;
   const total = subtotal + shipping;
   const visibleProducts = useMemo(() => products.filter((p) => p.name.toLowerCase().includes(query.trim().toLowerCase())), [query]);
   const toggleLike = (id) => setLiked((old) => old.includes(id) ? old.filter((x) => x !== id) : [...old, id]);
