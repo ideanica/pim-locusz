@@ -1,0 +1,185 @@
+export function CartIcon({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M3 4.5h2.1a1 1 0 0 1 .98.8L6.6 8m0 0 1.36 7.1a1.6 1.6 0 0 0 1.57 1.3h7.9a1.6 1.6 0 0 0 1.57-1.27L20.4 8.6a1 1 0 0 0-.98-1.2H6.6Z"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="9.6" cy="20" r="1.35" fill="currentColor" />
+      <circle cx="17.6" cy="20" r="1.35" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function GearIcon({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M12 15.3a3.3 3.3 0 1 0 0-6.6 3.3 3.3 0 0 0 0 6.6Z"
+        stroke="currentColor"
+        strokeWidth="1.9"
+      />
+      <path
+        d="M19.3 12c0-.42-.04-.83-.1-1.23l1.74-1.4-1.83-3.16-2.05.8a7.3 7.3 0 0 0-2.13-1.23L14.6 3.6h-3.66l-.33 2.18c-.78.3-1.5.71-2.13 1.23l-2.05-.8-1.83 3.16 1.74 1.4a7.4 7.4 0 0 0 0 2.46l-1.74 1.4 1.83 3.16 2.05-.8c.63.52 1.35.93 2.13 1.23l.33 2.18h3.66l.33-2.18a7.3 7.3 0 0 0 2.13-1.23l2.05.8 1.83-3.16-1.74-1.4c.06-.4.1-.81.1-1.23Z"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function MoonIcon({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M20.4 14.7A8.6 8.6 0 0 1 9.3 3.6a8.7 8.7 0 1 0 11.1 11.1Z"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function SearchIcon({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="10.6" cy="10.6" r="6.4" stroke="currentColor" strokeWidth="2.4" />
+      <path
+        d="m15.5 15.5 4 4"
+        stroke="currentColor"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function HeartIcon({ filled = true, className = '' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill={filled ? 'url(#heartGrad)' : 'none'}
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="heartGrad" x1="4" y1="4" x2="20" y2="21" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#FFB6DE" />
+          <stop offset="1" stopColor="#FF71BE" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M12 20.4c-.4 0-.8-.14-1.12-.4C6.4 16.3 3 13.5 3 9.72 3 6.9 5.2 4.7 8 4.7c1.6 0 3.04.74 4 1.9a5.03 5.03 0 0 1 4-1.9c2.8 0 5 2.2 5 5.02 0 3.78-3.4 6.58-7.88 10.28-.32.26-.72.4-1.12.4Z"
+        stroke={filled ? 'none' : '#FF9AD5'}
+        strokeWidth={filled ? 0 : 1.8}
+      />
+    </svg>
+  );
+}
+
+export function ChevronIcon({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="m9.5 5.5 6.4 6.5-6.4 6.5"
+        stroke="currentColor"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function ListIcon({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="5" cy="7" r="1.5" fill="currentColor" />
+      <circle cx="5" cy="12" r="1.5" fill="currentColor" />
+      <circle cx="5" cy="17" r="1.5" fill="currentColor" />
+      <path
+        d="M9.5 7h9M9.5 12h9M9.5 17h9"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function GridIcon({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3.4" y="3.4" width="7.3" height="7.3" rx="2" stroke="currentColor" strokeWidth="2.2" />
+      <rect x="13.3" y="3.4" width="7.3" height="7.3" rx="2" stroke="currentColor" strokeWidth="2.2" />
+      <rect x="3.4" y="13.3" width="7.3" height="7.3" rx="2" stroke="currentColor" strokeWidth="2.2" />
+      <rect x="13.3" y="13.3" width="7.3" height="7.3" rx="2" stroke="currentColor" strokeWidth="2.2" />
+    </svg>
+  );
+}
+
+export function ColumnsIcon({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3.4" y="3.4" width="7.9" height="7.3" rx="2" stroke="currentColor" strokeWidth="2.2" />
+      <rect x="12.7" y="3.4" width="7.9" height="7.3" rx="2" stroke="currentColor" strokeWidth="2.2" />
+      <rect x="3.4" y="13.3" width="7.9" height="7.3" rx="2" stroke="currentColor" strokeWidth="2.2" />
+      <rect x="12.7" y="13.3" width="7.9" height="7.3" rx="2" stroke="currentColor" strokeWidth="2.2" />
+    </svg>
+  );
+}
+
+export function StarFive({ color = '#FFD46E', outline = '#F4B94E', className = '', style }) {
+  return (
+    <svg className={className} style={style} viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M12 3.1 14.5 8.6l5.9.6-4.4 4 1.2 5.8L12 16l-5.2 3 1.2-5.8-4.4-4 5.9-.6L12 3.1Z"
+        fill={color}
+        stroke={outline}
+        strokeWidth="2.2"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function SparkleFour({ color = '#E4C6FF', outline = '#B183F0', className = '', style }) {
+  return (
+    <svg className={className} style={style} viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M12 2.2c.6 5.2 4.6 9.2 9.8 9.8-5.2.6-9.2 4.6-9.8 9.8-.6-5.2-4.6-9.2-9.8-9.8 5.2-.6 9.2-4.6 9.8-9.8Z"
+        fill={color}
+        stroke={outline}
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function StatusIcons() {
+  return (
+    <svg className="status-icons" viewBox="0 0 74 15" fill="none" aria-hidden="true">
+      <rect x="0" y="9.6" width="2.6" height="4" rx="1.1" fill="currentColor" />
+      <rect x="4.4" y="6.8" width="2.6" height="6.8" rx="1.1" fill="currentColor" />
+      <rect x="8.8" y="4" width="2.6" height="9.6" rx="1.1" fill="currentColor" />
+      <rect x="13.2" y="1.2" width="2.6" height="12.4" rx="1.1" fill="currentColor" />
+      <path
+        d="M20.6 6.6a11 11 0 0 1 13.6 0M22.6 9.2a8 8 0 0 1 9.6 0M24.8 11.7a5 5 0 0 1 5.2 0"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <circle cx="27.4" cy="13.7" r="1.15" fill="currentColor" />
+      <rect x="43.4" y="1.2" width="25" height="11.6" rx="3.4" stroke="currentColor" strokeWidth="1.7" />
+      <rect x="45.8" y="3.6" width="20.2" height="6.8" rx="2" fill="currentColor" />
+      <path d="M70.4 5v4a2.4 2.4 0 0 0 0-4Z" fill="currentColor" />
+    </svg>
+  );
+}

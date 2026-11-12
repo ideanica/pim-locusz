@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pastel Store UI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #f4e8ff 0%, #fce7f3 50%, #fef3c7 100%);
+            --card-bg: rgba(255, 255, 255, 0.6);
+            --card-border: #d8b4fe;
+            --text-purple: #9b59b6;
+            --text-dark: #6b21a8;
+            --btn-gradient: linear-gradient(90deg, #d8b4fe, #f9a8d4);
+            --shadow-soft: 0 8px 24px rgba(216, 180, 254, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100vh;
+            position: relative;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        /* Aset Awan */
+        .cloud-top-left {
+            position: absolute;
+            top: 0;
+            left: -20px;
+            width: 180px;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .cloud-top-right {
+            position: absolute;
+            top: 0;
+            right: -20px;
+            width: 200px;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .cloud-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 10px;
+        }
+
+        /* Header Icons */
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-bottom: 4px;
+        }
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1.5px solid var(--card-border);
+            border-radius: 12px;
+            padding: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-purple);
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+        }
+
+        .icon-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        /* =========================================
+           CAROUSEL BANNER (SLIDE 3D)
+        ========================================= */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px; 
+            margin-bottom: 10px;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            width: 88%; 
+            height: 100%;
+            border-radius: 20px;
+            border: 3px solid var(--card-border);
+            box-shadow: var(--shadow-soft), inset 0 0 0 2px #fff;
+            transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            opacity: 0;
+            pointer-events: none;
+            background-size: cover;
+            background-position: center;
+            background-color: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-purple);
+            overflow: hidden;
+        }
+
+        /* Gambar Placeholder Banner */
+        .slide-bg-1 { background: linear-gradient(45deg, #e9d5ff, #fbcfe8); }
+        .slide-bg-2 { background: linear-gradient(45deg, #fbcfe8, #fef08a); }
+        .slide-bg-3 { background: linear-gradient(45deg, #fef08a, #e9d5ff); }
+
+        /* State: Slide Aktif (Depan) */
+        .carousel-slide.active {
+            transform: translateX(0) scale(1);
+            z-index: 3;
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* State: Slide Kanan (Mengintip di belakang) */
+        .carousel-slide.right {
+            transform: translateX(68%) scale(0.85); /* Diubah dari 54% ke 62% agar lebih tersembunyi */
+            z-index: 2;
+            opacity: 1;
+        }
+
+        /* State: Slide Kiri (Mengintip di belakang) */
+        .carousel-slide.left {
+            transform: translateX(-68%) scale(0.85); /* Diubah dari -54% ke -62% agar lebih tersembunyi */
+            z-index: 2;
+            opacity: 1;
+        }
+
+        /* Dot Indikator */
+        .hero-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: -4px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #e9d5ff;
+            border: 1px solid #d8b4fe;
+            transition: all 0.3s ease;
+        }
+        .dot.active {
+            background: #f472b6;
+            border-color: #f472b6;
+            width: 20px;
+            border-radius: 10px;
+        }
+        /* ========================================= */
+
+        /* Promo Cards */
+        .promo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .promo-card {
+            height: 130px;
+            border-radius: 20px;
+            position: relative;
+            border: 2px solid #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .promo-pink {
+            background: linear-gradient(180deg, #fce7f3, #fbcfe8);
+            border: 2px solid #f9a8d4;
+        }
+
+        .promo-yellow {
+            background: linear-gradient(180deg, #fef3c7, #fde68a);
+            border: 2px solid #fcd34d;
+        }
+
+        .arrow-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: var(--btn-gradient);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            border: 2px solid white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .ribbon {
+            position: absolute;
+            top: -2px;
+            right: 15px;
+            width: 20px;
+            height: 30px;
+            background: #f472b6;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+            border-radius: 0 0 2px 2px;
+        }
+
+        /* Search Bar */
+        .search-bar {
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px solid var(--card-border);
+            border-radius: 30px;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .search-bar svg {
+            width: 20px;
+            height: 20px;
+            color: var(--text-purple);
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 4px;
+        }
+
+        .view-toggles {
+            display: flex;
+            gap: 8px;
+        }
+
+        .view-btn {
+            background: rgba(255,255,255,0.6);
+            border: 1.5px solid var(--card-border);
+            border-radius: 8px;
+            padding: 6px;
+            color: var(--text-purple);
+            display: flex;
+        }
+        .view-btn.active {
+            background: #fbcfe8;
+            border-color: #f472b6;
+        }
+
+        .product-count {
+            background: rgba(255,255,255,0.6);
+            border: 1.5px solid var(--card-border);
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-purple);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1.5px solid var(--card-border);
+            border-radius: 16px;
+            padding: 8px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        .product-image {
+            height: 70px;
+            border-radius: 12px;
+            width: 100%;
+        }
+
+        .img-purple { background: #e9d5ff; }
+        .img-pink { background: #fbcfe8; }
+        .img-yellow { background: #fef08a; }
+
+        .heart-icon {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .heart-icon svg {
+            width: 12px;
+            height: 12px;
+            fill: #f472b6;
+        }
+
+        .product-info {
+            display: flex;
+            flex-direction: column;
+            padding: 0 2px;
+        }
+
+        .product-name {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--text-dark);
+            line-height: 1.2;
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-price {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-purple);
+        }
+
+        .buy-btn {
+            background: var(--btn-gradient);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 6px 0;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 2px 6px rgba(244, 114, 182, 0.3);
+            text-align: center;
+            margin-top: auto;
+        }
+
+        /* Bintang Dekorasi */
+        .star-deco {
+            position: absolute;
+            color: #fcd34d;
+            z-index: 5;
+        }
+        .star-1 { top: 80px; left: 100px; font-size: 20px; transform: rotate(-15deg); }
+        .star-2 { top: 230px; right: 30px; font-size: 16px; color: #d8b4fe;}
+        .star-3 { top: 100px; left: 30px; font-size: 14px; color: #f9a8d4;}
+        .star-4 { bottom: 100px; left: 50px; font-size: 18px; color: #d8b4fe;}
+
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <img src="cloud-top-left.png" alt="Cloud" class="cloud-top-left" onerror="this.style.display='none'">
+        <img src="cloud-top-right.png" alt="Cloud" class="cloud-top-right" onerror="this.style.display='none'">
+        <img src="cloud-bottom.png" alt="Cloud" class="cloud-bottom" onerror="this.style.display='none'">
+
+        <div class="star-deco star-1">★</div>
+        <div class="star-deco star-2">✦</div>
+        <div class="star-deco star-3">★</div>
+        <div class="star-deco star-4">✦</div>
+
+        <div class="content">
+            
+            <div class="header-actions">
+                <div class="icon-btn">
+                    <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                </div>
+                <div class="icon-btn">
+                    <svg viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.06-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.73,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.06,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.49-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg>
+                </div>
+                <div class="icon-btn">
+                    <svg viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9zm0 16c-3.86 0-7-3.14-7-7s3.14-7 7-7 7 3.14 7 7-3.14 7-7 7zm-2-7c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm4 0c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm4 0c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2z"/></svg>
+                </div>
+            </div>
+
+            <!-- =========================================
+                 BANNER CAROUSEL (AUTO SLIDE)
+            ========================================= -->
+            <div class="carousel-container" id="carousel">
+                <div class="carousel-slide slide-bg-1 active">
+                    Banner 1
+                </div>
+                <div class="carousel-slide slide-bg-2">
+                    Banner 2
+                </div>
+                <div class="carousel-slide slide-bg-3">
+                    Banner 3
+                </div>
+            </div>
+            
+            <div class="hero-dots" id="dots">
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+            <!-- ========================================= -->
+
+            <!-- Promo Grid -->
+            <div class="promo-grid">
+                <div class="promo-card promo-pink">
+                    <div class="arrow-btn">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </div>
+                </div>
+                <div class="promo-card promo-yellow">
+                    <div class="ribbon"></div>
+                    <div class="arrow-btn">
+                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <input type="text" placeholder="Cari produk...">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </div>
+
+            <!-- Filter & View Bar -->
+            <div class="filter-bar">
+                <div class="view-toggles">
+                    <div class="view-btn active">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                    </div>
+                    <div class="view-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    </div>
+                </div>
+                <div class="product-count">
+                    <span style="color: #fcd34d; font-size: 14px;">★</span> 3 produk tersedia
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image img-purple"></div>
+                    <div class="heart-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Bantal Awan</div>
+                        <div class="product-price">Rp 45.000</div>
+                    </div>
+                    <button class="buy-btn">Buy now</button>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image img-pink"></div>
+                    <div class="heart-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Lampu Tidur</div>
+                        <div class="product-price">Rp 60.000</div>
+                    </div>
+                    <button class="buy-btn">Buy now</button>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image img-yellow"></div>
+                    <div class="heart-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Boneka Bintang</div>
+                        <div class="product-price">Rp 35.000</div>
+                    </div>
+                    <button class="buy-btn">Buy now</button>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- SCRIPT UNTUK AUTO SLIDE CAROUSEL -->
+    <script>
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.dot');
+        const carousel = document.getElementById('carousel');
+        let currentIndex = 0;
+        const totalSlides = slides.length;
+        let autoSlideInterval;
+
+        function updateCarousel() {
+            slides.forEach((slide, index) => {
+                slide.className = 'carousel-slide';
+                if(index === 0) slide.classList.add('slide-bg-1');
+                if(index === 1) slide.classList.add('slide-bg-2');
+                if(index === 2) slide.classList.add('slide-bg-3');
+                
+                dots[index].classList.remove('active');
+            });
+
+            const rightIndex = (currentIndex + 1) % totalSlides;
+            const leftIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+
+            slides[currentIndex].classList.add('active');
+            slides[rightIndex].classList.add('right');
+            slides[leftIndex].classList.add('left');
+            
+            dots[currentIndex].classList.add('active');
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        updateCarousel();
+        autoSlideInterval = setInterval(nextSlide, 3000);
+
+        carousel.addEventListener('mouseenter', () => clearInterval(autoSlideInterval));
+        carousel.addEventListener('mouseleave', () => autoSlideInterval = setInterval(nextSlide, 3000));
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentIndex = index;
+                updateCarousel();
+                clearInterval(autoSlideInterval);
+                autoSlideInterval = setInterval(nextSlide, 3000);
+            });
+        });
+    </script>
+
+</body>
+</html>
