@@ -12,12 +12,10 @@ import { ShopArt } from './illustrations';
 import {
   CartIcon,
   ChevronIcon,
-  ColumnsIcon,
-  GearIcon,
+  SunIcon,
   GridIcon,
   HeartIcon,
   ListIcon,
-  MoonIcon,
   SearchIcon,
   SparkleFour,
   StarFive,
@@ -53,7 +51,8 @@ function DecorStar({ kind, left, top, size }) {
 
 export default function App() {
   const [query, setQuery] = useState('');
-  const [view, setView] = useState('list');
+  const [view, setView] = useState('grid');
+  const [theme, setTheme] = useState(() => localStorage.getItem('pim-locusz-theme') || 'light');
   const [liked, setLiked] = useState([1, 2, 3]);
   const [slide, setSlide] = useState(0);
   const [cart, setCart] = useState(0);
@@ -77,6 +76,11 @@ export default function App() {
     () => products.filter((p) => p.name.toLowerCase().includes(query.trim().toLowerCase())),
     [query],
   );
+
+  useEffect(() => {
+    localStorage.setItem('pim-locusz-theme', theme);
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   const toggleLike = (id) =>
     setLiked((old) => (old.includes(id) ? old.filter((x) => x !== id) : [...old, id]));
@@ -119,9 +123,17 @@ export default function App() {
             <CartIcon className="icon" />
             {cart > 0 && <b>{cart}</b>}
           </button>
-          <button className="pill-btn" aria-label="Pengaturan dan tema">
-            <GearIcon className="icon gear" />
-            <MoonIcon className="icon moon" />
+          <button
+            className={`theme-toggle ${theme === 'dark' ? 'is-dark' : ''}`}
+            role="switch"
+            aria-checked={theme === 'dark'}
+            aria-label="Aktifkan mode malam"
+            title={theme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode malam'}
+            onClick={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
+          >
+            <span className="theme-toggle-track">
+              <span className="theme-toggle-thumb">{theme === 'dark' ? <MoonIcon /> : <SunIcon />}</span>
+            </span>
           </button>
         </div>
 
@@ -206,15 +218,7 @@ export default function App() {
 
         <div className="toolbar">
           <div className="view-switch" role="group" aria-label="Tata letak produk">
-            <button
-              className={view === 'list' ? 'view-btn selected' : 'view-btn'}
-              onClick={() => setView('list')}
-              aria-label="Tampilan daftar"
-              aria-pressed={view === 'list'}
-            >
-              <ListIcon />
-            </button>
-            <button
+<button
               className={view === 'grid' ? 'view-btn selected' : 'view-btn'}
               onClick={() => setView('grid')}
               aria-label="Tampilan kisi"
@@ -223,12 +227,12 @@ export default function App() {
               <GridIcon />
             </button>
             <button
-              className={view === 'columns' ? 'view-btn selected' : 'view-btn'}
-              onClick={() => setView('columns')}
-              aria-label="Tampilan kolom"
-              aria-pressed={view === 'columns'}
+              className={view === 'list' ? 'view-btn selected' : 'view-btn'}
+              onClick={() => setView('list')}
+              aria-label="Tampilan daftar horizontal"
+              aria-pressed={view === 'list'}
             >
-              <ColumnsIcon />
+              <ListIcon />
             </button>
           </div>
           <div className="available">
