@@ -62,7 +62,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .hero-spark { position:absolute;color:#fff;text-shadow:0 0 9px #fff;font-size:20px; }
 .spark-a { top:18%;left:46%; }.spark-b { right:12%;top:22%;font-size:15px; }
 .carousel-arrow { position:absolute;z-index:5;top:50%;transform:translateY(-50%);width:34px;height:34px;display:grid;place-items:center;border:1px solid #ffffffa8;border-radius:50%;background:#ffffff80;color:#8e60c8;cursor:pointer;backdrop-filter:blur(6px); }
-.carousel-arrow svg { width:18px;height:18px; }.carousel-arrow.prev { left:12px;transform:translateY(-50%) rotate(180deg;); }.carousel-arrow.next { right:12px; }
+.carousel-arrow svg { width:18px;height:18px; }.carousel-arrow.prev { left:12px;transform:translateY(-50%) rotate(180deg); }.carousel-arrow.next { right:12px; }
 .dots { position:relative;z-index:4;display:flex;justify-content:center;gap:9px;margin:18px 0 25px; }
 .dot { width:10px;height:10px;padding:0;border:1px solid #d8b8f4;border-radius:50%;background:#e6d3f9;cursor:pointer;transition:all .2s; }
 .dot.active { width:25px;border-radius:9px;background:var(--accent);border-color:var(--accent); }
