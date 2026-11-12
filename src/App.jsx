@@ -33,7 +33,9 @@ export default function App() {
   const [toast, setToast] = useState('');
   const [page, setPage] = useState('home');
   const [customer, setCustomer] = useState({ name: '', phone: '', email: '', address: '', note: '', payment: 'Transfer bank' });
-  const [orderDone, setOrderDone] = useState(false);\n  const [proofFile, setProofFile] = useState(null);\n  const [proofPreview, setProofPreview] = useState('');
+  const [orderDone, setOrderDone] = useState(false);
+  const [proofFile, setProofFile] = useState(null);
+  const [proofPreview, setProofPreview] = useState('');
 
   useEffect(() => {
     localStorage.setItem('pim-locusz-theme', theme);
