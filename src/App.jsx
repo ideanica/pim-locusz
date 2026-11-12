@@ -12,9 +12,9 @@ import { ShopArt } from './illustrations';
 import { CartIcon, ChevronIcon, SunIcon, GridIcon, HeartIcon, ListIcon, MoonIcon, SearchIcon, SparkleFour, StarFive } from './icons';
 
 const products = [
-  { id: 1, name: 'Cute Bunny Plush', price: 99000, image: bunnyImg },
-  { id: 2, name: 'Pastel Tumbler', price: 59000, image: tumblerImg },
-  { id: 3, name: 'Cat Cushion', price: 79000, image: catImg },
+  { id: 1, name: 'Cute Bunny Plush', price: 25000, image: bunnyImg, variants: [{label:'1 bulan',price:25000},{label:'3 bulan',price:65000},{label:'6 bulan',price:120000},{label:'12 bulan',price:220000}] },
+  { id: 2, name: 'Pastel Tumbler', price: 18000, image: tumblerImg, variants: [{label:'1 bulan',price:18000},{label:'3 bulan',price:48000},{label:'6 bulan',price:90000},{label:'12 bulan',price:165000}] },
+  { id: 3, name: 'Cat Cushion', price: 30000, image: catImg, variants: [{label:'1 bulan',price:30000},{label:'3 bulan',price:80000},{label:'6 bulan',price:150000},{label:'12 bulan',price:275000}] },
 ];
 const slides = [
   { title: <>Discover<br />the Best Deals!</>, caption: 'Shop smarter, live better', image: heroBagImg, tone: 'lavender' },
@@ -35,7 +35,8 @@ export default function App() {
   const [customer, setCustomer] = useState({ name: '', phone: '', email: '', address: '', note: '', payment: 'Transfer bank' });
   const [orderDone, setOrderDone] = useState(false);
   const [proofFile, setProofFile] = useState(null);
-  const [proofPreview, setProofPreview] = useState('');\n  const [optionProduct, setOptionProduct] = useState(null);\n  const [selectedVariant, setSelectedVariant] = useState('1 bulan');
+  const [proofPreview, setProofPreview] = useState('');
+  const [optionProduct, setOptionProduct] = useState(null);\n  const [selectedVariant, setSelectedVariant] = useState('1 bulan');
 
   useEffect(() => {
     localStorage.setItem('pim-locusz-theme', theme);
