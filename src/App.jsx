@@ -247,7 +247,7 @@ export default function App() {
           </span>
         </div>
 
-        <section className="products" aria-label="Produk">
+        <section className={`products ${view}`} aria-label="Produk">
           {visibleProducts.map((p) => (
             <article className="product" key={p.id}>
               <div className="product-media">
