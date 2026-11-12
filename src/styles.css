@@ -906,3 +906,139 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+
+/* Functional layered hero cards: 1% peek on both sides */
+.hero::before,
+.hero::after {
+  width: 90px;
+  height: 128px;
+  top: 14px;
+  transform: scale(.94);
+  z-index: 0;
+}
+.hero::before { left: -88px; }
+.hero::after { right: -88px; }
+
+/* The promo tiles are independent shortcuts, not clipped carousel layers. */
+.promos { clip-path: none; }
+.promo { clip-path: none; }
+
+/* Catalog: grid cards vs true horizontal product rows */
+.products.grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+}
+.products.grid .product {
+  display: flex;
+  flex-direction: column;
+}
+.products.grid .product-media { aspect-ratio: 1 / 1; }
+.products.grid .product h3 { white-space: normal; min-height: 27px; }
+.products.grid .price { margin-top: auto; padding-top: 5px; }
+.products.list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin: 1px 19px 0 21px;
+}
+.products.list .product {
+  display: grid;
+  grid-template-columns: 94px minmax(0, 1fr);
+  grid-template-rows: auto auto 32px;
+  column-gap: 12px;
+  align-items: center;
+  text-align: left;
+  padding: 8px;
+  min-height: 112px;
+}
+.products.list .product-media {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  width: 94px;
+  aspect-ratio: 1 / 1;
+}
+.products.list .product h3 {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  white-space: normal;
+  font-size: 13px;
+}
+.products.list .price {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 3px 0 6px;
+  font-size: 15px;
+}
+.products.list .buy {
+  grid-column: 2;
+  grid-row: 3;
+  width: 100%;
+  margin: 0;
+}
+
+/* Header light/night switch */
+.theme-toggle {
+  width: 58px;
+  height: 30px;
+  padding: 3px;
+  border: 2px solid #d9bafa;
+  border-radius: 999px;
+  background: #f4e7ff;
+  box-shadow: 0 2px 5px rgba(180, 140, 235, .26);
+  cursor: pointer;
+}
+.theme-toggle-track { display: block; width: 100%; height: 100%; position: relative; }
+.theme-toggle-thumb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(145deg, #ffb6df, #e77ac8);
+  transition: transform .22s ease;
+}
+.theme-toggle-thumb svg { width: 14px; height: 14px; }
+.theme-toggle.is-dark { background: #49356d; border-color: #8e70c8; }
+.theme-toggle.is-dark .theme-toggle-thumb { transform: translateX(25px); background: linear-gradient(145deg, #9878e9, #6d4bc2); }
+
+/* Theme palette overrides remain scoped to the app stage */
+.stage.dark-theme .bg {
+  background:
+    radial-gradient(190px 165px at 74% -8%, rgba(89, 65, 132, .65) 0%, transparent 72%),
+    radial-gradient(150px 190px at 106% 66%, rgba(91, 48, 94, .5) 0%, transparent 70%),
+    linear-gradient(180deg, #211b36 0%, #29203d 40%, #302343 100%);
+}
+.stage.dark-theme .statusbar { color: #d6baff; }
+.stage.dark-theme .status-icons { color: #d6baff; }
+.stage.dark-theme .search,
+.stage.dark-theme .available {
+  background: rgba(48, 35, 67, .94);
+  border-color: #7654a9;
+  color: #e0caff;
+}
+.stage.dark-theme .search input { color: #f0e5ff; }
+.stage.dark-theme .search input::placeholder { color: #bca1df; }
+.stage.dark-theme .product {
+  background: linear-gradient(180deg, #3b2c55, #302342);
+  border-color: #7654a9;
+}
+.stage.dark-theme .product h3 { color: #e4ceff; }
+.stage.dark-theme .price { color: #ff9cda; }
+.stage.dark-theme .view-btn { background: #3c2c58; border-color: #7654a9; color: #d4b7ff; }
+.stage.dark-theme .view-btn.selected { background: #a54f91; border-color: #ff9bd6; color: white; }
+.stage.dark-theme .title-row h2 { color: #e1caff; }
+.stage.dark-theme .promo { filter: brightness(.82); }
+.stage.dark-theme .hero-card { filter: brightness(.88); }
+.stage.dark-theme .cloud { opacity: .55; }
+
+@media (max-width: 360px) {
+  .products.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .products.list .product { grid-template-columns: 82px minmax(0, 1fr); }
+  .products.list .product-media { width: 82px; }
+}
