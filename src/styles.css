@@ -1042,3 +1042,91 @@
   .products.list .product { grid-template-columns: 82px minmax(0, 1fr); }
   .products.list .product-media { width: 82px; }
 }
+
+
+/* Corrected banner peek: two smaller cards sit behind the active card. */
+.hero::before,
+.hero::after {
+  top: 20px;
+  width: 92px;
+  height: 118px;
+  border-width: 1.5px;
+  border-radius: 21px;
+  transform: scale(.9);
+  z-index: 0;
+  opacity: .96;
+}
+.hero::before {
+  left: -84px; /* 8px peek on the left */
+  background: linear-gradient(160deg, #ffd9f2, #f8c8ed);
+  border-color: #f48bd2;
+}
+.hero::after {
+  right: -84px; /* 8px peek on the right */
+  background: linear-gradient(160deg, #fff0d8, #ffe1ef);
+  border-color: #f4c7dc;
+}
+
+/* Grid and list are intentionally distinct layouts. */
+.products.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.products.grid .product {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.products.grid .product-media {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+.products.grid .product h3 {
+  min-height: 27px;
+  white-space: normal;
+}
+.products.grid .price {
+  margin-top: auto;
+  padding-top: 5px;
+}
+.products.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.products.list .product {
+  display: grid;
+  grid-template-columns: 94px minmax(0, 1fr);
+  grid-template-rows: auto auto 32px;
+  column-gap: 12px;
+  align-items: center;
+  min-height: 112px;
+  text-align: left;
+  padding: 8px;
+}
+.products.list .product-media {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  width: 94px;
+  aspect-ratio: 1 / 1;
+}
+.products.list .product h3 {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  white-space: normal;
+  font-size: 13px;
+}
+.products.list .price {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 3px 0 6px;
+  font-size: 15px;
+}
+.products.list .buy {
+  grid-column: 2;
+  grid-row: 3;
+  width: 100%;
+  margin: 0;
+}
