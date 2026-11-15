@@ -262,3 +262,98 @@ export function ShopArt({ className = '' }) {
     </svg>
   );
 }
+
+
+/* Individually layered clouds: every cloud can be positioned and scaled independently. */
+export function Cloudscape() {
+  return (
+    <div className="cloudscape" aria-hidden="true">
+      <svg className="cloud-shape cloud-upper-left" viewBox="0 0 260 145">
+        <path d="M-12 112h68c-8-31 12-57 40-57 11-35 62-40 83-9 30-5 57 18 60 47 20 6 30 21 28 39H-12Z" fill="#f0dcff" stroke="#fffaff" strokeWidth="6" />
+        <path d="M25 112c-2-21 13-37 34-37 10-23 39-29 58-15 13-18 43-18 56 1 23-4 42 10 45 31" fill="none" stroke="#d8b9f5" strokeWidth="2.5" opacity=".8" />
+      </svg>
+      <svg className="cloud-shape cloud-upper-right" viewBox="0 0 230 125">
+        <path d="M-8 92h70c-4-22 10-42 31-44 8-29 47-38 68-15 24-4 44 12 47 35 19 3 28 15 27 29H-8Z" fill="#f8eaff" stroke="#fffaff" strokeWidth="6" />
+      </svg>
+      <svg className="cloud-shape cloud-bottom-left" viewBox="0 0 300 160">
+        <path d="M-10 114h68c-4-35 20-60 48-58 8-39 58-54 86-27 34-7 66 17 67 51 24 1 42 18 42 38v42H-10Z" fill="#e8d0ff" stroke="#fffaff" strokeWidth="7" />
+        <path d="M-8 133h72c8-29 46-39 68-16 18-24 57-26 77-2 28-7 56 8 66 29" fill="none" stroke="#d2aef2" strokeWidth="3" opacity=".75" />
+      </svg>
+      <svg className="cloud-shape cloud-bottom-mid-left" viewBox="0 0 250 140">
+        <path d="M-10 102h48c-4-27 15-48 38-48 11-34 54-42 78-16 31-5 57 18 56 47 21 3 34 18 35 34v24H-10Z" fill="#f9e8ff" stroke="#fffaff" strokeWidth="7" />
+      </svg>
+      <svg className="cloud-shape cloud-bottom-mid-right" viewBox="0 0 280 155">
+        <path d="M-10 116h56c-4-30 17-54 45-53 10-36 58-48 83-19 32-6 61 18 60 49 26 3 44 22 43 43v24H-10Z" fill="#ead8ff" stroke="#fffaff" strokeWidth="7" />
+        <path d="M22 116c5-22 26-31 45-26 13-26 44-31 64-12 24-18 55-13 69 11" fill="none" stroke="#d7b9f3" strokeWidth="2.5" opacity=".85" />
+      </svg>
+      <svg className="cloud-shape cloud-bottom-right" viewBox="0 0 300 160">
+        <path d="M-12 119h58c-3-31 19-55 48-54 11-38 62-49 88-18 33-7 65 17 65 50 25 5 48 22 48 43v20H-12Z" fill="#fff4dc" stroke="#fffaff" strokeWidth="7" />
+        <path d="M36 120c7-21 28-29 47-22 12-27 48-33 67-10" fill="none" stroke="#f7dba8" strokeWidth="2.5" opacity=".85" />
+      </svg>
+      <span className="sky-spark sky-spark-one">✦</span>
+      <span className="sky-spark sky-spark-two">✧</span>
+      <span className="sky-spark sky-spark-three">✧</span>
+      <span className="sky-spark sky-spark-four">✦</span>
+      <span className="sky-spark sky-spark-five">✧</span>
+    </div>
+  );
+}
+
+export function BannerArt({ kind = 'bag' }) {
+  return (
+    <div className={`banner-illustration banner-illustration-${kind}`} aria-hidden="true">
+      {kind === 'gift' ? <GiftArt /> : kind === 'calendar' ? <CalendarArt /> : <BagArt />}
+    </div>
+  );
+}
+
+export function ProductArt({ type = 'bunny' }) {
+  if (type === 'gift') {
+    return <GiftArt className="product-art-svg" />;
+  }
+
+  if (type === 'star' || type === 'heart' || type === 'moon') {
+    return (
+      <svg className="product-art-svg" viewBox="0 0 160 144" fill="none" aria-hidden="true">
+        <ellipse cx="80" cy="124" rx="40" ry="8" fill="#c5a4e9" opacity=".23" />
+        {type === 'star' && <path d="m80 16 16 33 36 5-26 25 7 36-33-17-33 17 7-36-26-25 36-5 16-33Z" fill="#ffe4a2" stroke="#e6b957" strokeWidth="4" strokeLinejoin="round" />}
+        {type === 'heart' && <path d="M80 112C67 99 31 75 31 49c0-17 12-28 28-28 10 0 18 5 21 14 4-9 12-14 22-14 16 0 28 11 28 28 0 26-36 50-50 63Z" fill="#ffb7df" stroke="#dd7fba" strokeWidth="4" strokeLinejoin="round" />}
+        {type === 'moon' && <path d="M110 22c-5 42-35 70-78 69 13 28 49 39 78 21 33-21 37-68 0-90Z" fill="#dfc8ff" stroke="#a780dc" strokeWidth="4" strokeLinejoin="round" />}
+        <path d="M42 28c1 8 6 13 14 14-8 1-13 6-14 14-1-8-6-13-14-14 8-1 13-6 14-14Z" fill="#fff" />
+        <circle cx="121" cy="105" r="4" fill="#fff" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg className="product-art-svg" viewBox="0 0 160 144" fill="none" aria-hidden="true">
+      <ellipse cx="80" cy="126" rx="43" ry="8" fill="#b999df" opacity=".22" />
+      {type === 'tumbler' && <>
+        <path d="M66 18V8h28v10" stroke="#9e77d1" strokeWidth="5" strokeLinecap="round" />
+        <path d="M91 8h9" stroke="#9e77d1" strokeWidth="5" strokeLinecap="round" />
+        <path d="M52 27h56l-5 82c-.5 8-7 14-15 14H72c-8 0-14-6-15-14l-5-82Z" fill="#f5d8ff" stroke="#ae86db" strokeWidth="4" strokeLinejoin="round" />
+        <path d="M57 50h46l-3 48H60l-3-48Z" fill="#ffcae8" />
+        <path d="M108 45h11c9 0 14 6 14 15v24c0 9-5 15-14 15h-8" stroke="#ae86db" strokeWidth="5" strokeLinecap="round" />
+        <path d="M68 66c6-7 18-7 24 0-5 8-19 8-24 0Z" fill="#fff8fe" />
+        <circle cx="76" cy="66" r="2.5" fill="#9262c0" /><circle cx="86" cy="66" r="2.5" fill="#9262c0" />
+      </>}
+      {type === 'cushion' && <>
+        <path d="m43 49 4-31 27 19 15 0 26-19 3 31 9 13-4 40c-3 17-18 26-44 26s-41-9-44-26l-4-40Z" fill="#ffe6f3" stroke="#c18ee2" strokeWidth="4" strokeLinejoin="round" />
+        <path d="M50 59c16-11 44-14 62 0 10 8 14 21 10 36-5 20-18 28-42 28-23 0-38-8-43-28-4-15 1-28 13-36Z" fill="#fff8fe" />
+        <path d="M62 83q5-6 10 0M89 83q5-6 10 0" stroke="#9468ba" strokeWidth="4" strokeLinecap="round" />
+        <path d="M77 93q5 5 10 0" stroke="#df85bb" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="58" cy="94" r="5" fill="#ffbfdc" /><circle cx="103" cy="94" r="5" fill="#ffbfdc" />
+      </>}
+      {(type === 'bunny' || !['tumbler', 'cushion'].includes(type)) && <>
+        <path d="M55 62C40 34 43 7 58 8c15 0 20 29 24 48M84 55c3-33 15-51 28-44 13 8 5 36-7 59" fill="#ffe5f4" stroke="#bd92e4" strokeWidth="4" strokeLinejoin="round" />
+        <ellipse cx="80" cy="82" rx="43" ry="39" fill="#fff8fe" stroke="#bd92e4" strokeWidth="4" />
+        <ellipse cx="61" cy="85" rx="6" ry="8" fill="#8d63ba" /><ellipse cx="99" cy="85" rx="6" ry="8" fill="#8d63ba" />
+        <path d="M77 97q3 4 6 0" stroke="#dd87ba" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="49" cy="98" r="7" fill="#ffc4df" opacity=".8" /><circle cx="111" cy="98" r="7" fill="#ffc4df" opacity=".8" />
+        <path d="M70 111q10 14 20 0" fill="#e5d3fb" stroke="#bd92e4" strokeWidth="3" />
+      </>}
+      <path d="M28 30c1 8 6 13 14 14-8 1-13 6-14 14-1-8-6-13-14-14 8-1 13-6 14-14Z" fill="#ffe8a9" stroke="#f2c45e" strokeWidth="1.8" />
+      <path d="M127 35c1 6 5 10 11 11-6 1-10 5-11 11-1-6-5-10-11-11 6-1 10-5 11-11Z" fill="#fff" stroke="#c09be9" strokeWidth="2" />
+    </svg>
+  );
+}
