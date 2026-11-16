@@ -28,6 +28,153 @@ const getImageSrc = (url) => {
 };
 const rupiah = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n);
 
+
+function LoadingScreen({ assets, theme, onComplete }) {
+  const [isNight, setIsNight] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [isLeaving, setIsLeaving] = useState(false);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => setIsNight((current) => !current), 1000);
+    return () => window.clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    const timers = [];
+    const startedAt = Date.now();
+    const sources = [...new Set(assets.filter((source) => typeof source === 'string' && source.trim()))];
+    const totalSteps = sources.length + 2;
+    let completedSteps = 0;
+
+    const markLoaded = () => {
+      completedSteps += 1;
+      if (!cancelled) setProgress(Math.min(96, Math.round((completedSteps / totalSteps) * 96)));
+    };
+
+    const imagePromises = sources.map((source) => new Promise((resolve) => {
+      const image = new window.Image();
+      let settled = false;
+      let timeoutId;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timeoutId);
+        image.onload = null;
+        image.onerror = null;
+        markLoaded();
+        resolve();
+      };
+      image.onload = finish;
+      image.onerror = finish;
+      timeoutId = window.setTimeout(finish, 5200);
+      timers.push(timeoutId);
+      image.src = source;
+      if (image.complete) finish();
+    }));
+
+    const fontPromise = (document.fonts?.ready || Promise.resolve()).then(markLoaded).catch(markLoaded);
+    const paintPromise = new Promise((resolve) => {
+      window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+        markLoaded();
+        resolve();
+      }));
+    });
+
+    Promise.all([...imagePromises, fontPromise, paintPromise]).then(() => {
+      if (cancelled) return;
+      setProgress(100);
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const minimumDuration = reducedMotion ? 800 : 4600;
+      const remaining = Math.max(0, minimumDuration - (Date.now() - startedAt));
+      const finishTimer = window.setTimeout(() => setIsLeaving(true), remaining);
+      timers.push(finishTimer);
+    });
+
+    return () => {
+      cancelled = true;
+      timers.forEach((timer) => window.clearTimeout(timer));
+    };
+  }, [assets]);
+
+  useEffect(() => {
+    if (!isLeaving) return undefined;
+    const timer = window.setTimeout(onComplete, 1320);
+    return () => window.clearTimeout(timer);
+  }, [isLeaving, onComplete]);
+
+  const segments = Array.from({ length: 18 }, (_, index) => index < Math.ceil((progress / 100) * 18));
+
+  return (
+    <div
+      className={'loading-screen' + (isNight ? ' is-night' : '') + (isLeaving ? ' is-leaving' : '')}
+      role="status"
+      aria-live="polite"
+      aria-label="Memuat Locusz"
+    >
+      <div className="loader-stars" aria-hidden="true">
+        <i className="loader-star star-one">✦</i>
+        <i className="loader-star star-two">✧</i>
+        <i className="loader-star star-three">✦</i>
+        <i className="loader-star star-four">✧</i>
+        <i className="loader-star star-five">·</i>
+        <i className="loader-star star-six">·</i>
+      </div>
+      <div className="loader-content">
+        <div className="loader-brand">locusz<span>.</span></div>
+        <div className="loader-scene" aria-hidden="true">
+          <div className="loader-cloud loader-cloud-left"><span /></div>
+          <div className="loader-cloud loader-cloud-right"><span /></div>
+          <div className={'loader-celestial ' + (isNight ? 'moon' : 'sun')}>
+            {isNight ? (
+              <svg viewBox="0 0 64 64" className="celestial-icon" fill="none" aria-hidden="true">
+                <path d="M46.9 39.7A21.4 21.4 0 0 1 24.3 17.1a20.7 20.7 0 1 0 22.6 22.6Z" fill="currentColor" />
+                <path d="m45 10 1.7 4.3L51 16l-4.3 1.7L45 22l-1.7-4.3L39 16l4.3-1.7L45 10Z" fill="#fff3b0" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 64 64" className="celestial-icon" fill="none" aria-hidden="true">
+                <circle cx="32" cy="32" r="12.5" fill="currentColor" />
+                <g stroke="currentColor" strokeWidth="3.5" strokeLinecap="round">
+                  <path d="M32 5v7M32 52v7M5 32h7M52 32h7M12.9 12.9l5 5M46.1 46.1l5 5M51.1 12.9l-5 5M17.9 46.1l-5 5" />
+                </g>
+              </svg>
+            )}
+          </div>
+        </div>
+        <div className="loader-message">
+          <p>Getting your little world ready</p>
+          <span>{isNight ? 'MOONLIT MODE' : 'SUNSHINE MODE'}</span>
+        </div>
+        <div className="loader-meter">
+          <div className="loader-meter-label">
+            <span>LOADING</span>
+            <b>{progress}%</b>
+          </div>
+          <div className="loader-meter-track" aria-hidden="true">
+            {segments.map((filled, index) => <i key={index} className={filled ? 'filled' : ''} />)}
+          </div>
+        </div>
+        <div className="loader-footnote">A little moment, a lovely beginning.</div>
+      </div>
+      {isLeaving && (
+        <div className={'cloud-wipe' + (theme === 'dark' ? ' cloud-wipe-dark' : '')} aria-hidden="true">
+          <i className="wipe-puff wipe-puff-one" />
+          <i className="wipe-puff wipe-puff-two" />
+          <i className="wipe-puff wipe-puff-three" />
+          <i className="wipe-puff wipe-puff-four" />
+        </div>
+      )}
+    </div>
+  );
+}
+
+
 export default function App() {
   const [query, setQuery] = useState('');
   const [products, setProducts] = useState(()=>JSON.parse(localStorage.getItem('locusz-products')||'null')||initialProducts);
@@ -48,6 +195,8 @@ export default function App() {
   const [proofPreview, setProofPreview] = useState('');
   const [optionProduct, setOptionProduct] = useState(null);
   const [selectedVariant, setSelectedVariant] = useState('1 bulan');
+  const [showInitialLoader, setShowInitialLoader] = useState(true);
+  const loadingAssets = useMemo(() => [cloudTopImg, cloudBottomImg, ...products.map((product) => getImageSrc(product.image)), ...slides.map((item) => getImageSrc(item.image))], [products, slides]);
 
   useEffect(() => { localStorage.setItem('locusz-products',JSON.stringify(products)); },[products]);
   useEffect(() => { localStorage.setItem('locusz-slides',JSON.stringify(slides)); },[slides]);
@@ -89,7 +238,8 @@ export default function App() {
   const Breadcrumb = ({ current }) => <div className="crumb"><button onClick={goHome}>Home</button><span>›</span><b>{current}</b></div>;
   const Summary = ({ compact = false }) => <aside className={`order-summary ${compact ? 'compact' : ''}`}><h2>Ringkasan pesanan <span>♡</span></h2><div className="summary-lines"><div><span>Subtotal ({totalQty} item)</span><b>{rupiah(subtotal)}</b></div><div><span>Pengiriman</span><b>{rupiah(shipping)}</b></div></div><div className="summary-total"><span>Total pembayaran</span><strong>{rupiah(total)}</strong></div>{!compact && <p className="summary-note">♡ Gratis ongkir untuk pembelian di atas Rp150.000</p>}</aside>;
 
-  return <main className="app-shell">
+  return <>
+    <main className="app-shell">
     <div className="ambient ambient-one" aria-hidden="true" /><div className="ambient ambient-two" aria-hidden="true" />
     <img className="cloud cloud-top" src={cloudTopImg} alt="" aria-hidden="true" />
     <Header />
@@ -112,5 +262,7 @@ export default function App() {
 {adminTab==='slides' && <div className="admin-content"><div className="admin-list"><h2>Banner carousel</h2>{slides.map((sl,i)=><article className="admin-slide-row" key={i}><img src={sl.image} alt=""/><div><b>Slide {i+1}</b><small>{sl.caption}</small></div><button onClick={()=>setEditingSlide(i)}>Edit</button></article>)}</div><div className="admin-editor"><h2>Edit banner</h2><label>Slide<select value={editingSlide} onChange={e=>setEditingSlide(Number(e.target.value))}>{slides.map((_,i)=><option value={i}>Slide {i+1}</option>)}</select></label><label>Caption<input value={slides[editingSlide]?.caption||''} onChange={e=>setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,caption:e.target.value}:x))}/></label><label>Judul banner<input value={slides[editingSlide]?.adminTitle||''} onChange={e=>setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,adminTitle:e.target.value}:x))} placeholder="Discover | the Best Deals!"/></label><label>Google Drive / Image URL<input value={slides[editingSlide]?.image||''} onChange={e=>setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,image:e.target.value}:x))} placeholder="Paste link Google Drive di sini"/></label><p className="image-url-help">Upload banner ke Google Drive, aktifkan <b>Anyone with the link</b>, lalu paste link di sini.</p>{slides[editingSlide]?.image&&<div className="admin-image-preview banner-preview"><span>Preview banner</span><img src={getImageSrc(slides[editingSlide].image)} alt="Preview banner" onError={e=>{e.currentTarget.style.display='none'}}/></div>}<button className="primary-action" onClick={()=>{setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,adminTitle:(x.adminTitle||'').trim()}:x));setToast('Carousel tersimpan')}}>Simpan carousel</button></div></div>}</section>}
     {optionProduct && <div className="modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setOptionProduct(null)}}><section className="option-modal" role="dialog" aria-modal="true" aria-labelledby="option-title"><button className="modal-close" onClick={()=>setOptionProduct(null)} aria-label="Tutup">×</button><div className="option-product-head"><img src={getImageSrc(optionProduct.image)} alt={optionProduct.name}/><div><span className="heading-kicker">PILIH PAKET</span><h2 id="option-title">{optionProduct.name}</h2><p>Pilih durasi subscription yang kamu inginkan.</p></div></div><div className="variant-list">{(optionProduct.variants||[{label:'1 bulan',price:optionProduct.price}]).map(v=><button type="button" className={selectedVariant===v.label?'variant-option selected':'variant-option'} key={v.label} onClick={()=>setSelectedVariant(v.label)}><span className="variant-radio"/><span className="variant-label"><b>{v.label}</b><small>{v.description||'Akses premium'}</small></span><strong>{rupiah(v.price)}</strong></button>)}</div><div className="modal-bottom"><div><small>Total per item</small><b>{rupiah(optionProduct.variants?.find(v=>v.label===selectedVariant)?.price||optionProduct.price)}</b></div><button className="primary-action" onClick={addSelectedToCart}>Tambah ke cart <span>♡</span></button></div></section></div>}
     <img className="cloud cloud-bottom" src={cloudBottomImg} alt="" aria-hidden="true"/><div className={toast?'toast show':'toast'} role="status" aria-live="polite">{toast}</div>
-  </main>;
+    </main>
+    {showInitialLoader && <LoadingScreen assets={loadingAssets} theme={theme} onComplete={() => setShowInitialLoader(false)} />}
+  </>;
 }
