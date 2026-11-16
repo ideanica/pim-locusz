@@ -470,3 +470,44 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   .loading-screen, .loader-content, .loader-cloud, .loader-star, .loader-scene::before,
   .loader-message span, .loader-footnote, .loader-meter-track i { transition: none !important; }
 }
+
+/* Softer, continuous day/night color interpolation */
+.loading-screen,
+.loading-screen::before,
+.loading-screen::after,
+.loader-scene::before,
+.loader-cloud,
+.loader-celestial,
+.loader-celestial.sun,
+.loader-celestial.moon,
+.loader-celestial .celestial-icon,
+.loader-star,
+.loader-message span,
+.loader-footnote,
+.loader-meter-label,
+.loader-meter-track i {
+  transition-duration: 1400ms;
+  transition-timing-function: cubic-bezier(.22, .61, .36, 1);
+}
+.loading-screen {
+  transition-property: background, color;
+  background-color: #f8edff;
+}
+.loading-screen.is-night {
+  background-color: #29243f;
+}
+.loading-screen::before,
+.loading-screen::after {
+  transition-property: opacity, transform, background;
+}
+.loader-scene::before { transition-property: background, opacity; }
+.loader-cloud { transition-property: background, filter, opacity; }
+.loader-celestial { transition-property: color, background, box-shadow, filter; }
+.loader-celestial .celestial-icon { transition: filter 1400ms cubic-bezier(.22,.61,.36,1); }
+.loader-star { transition-property: opacity, color, text-shadow; }
+.loader-message span,
+.loader-footnote,
+.loader-meter-label { transition-property: color, opacity; }
+.loader-meter-track i { transition-property: background, border-color, box-shadow; }
+/* A cross-fade avoids an abrupt solar-to-lunar silhouette swap. */
+.loader-celestial .celestial-icon { animation-duration: 1.4s; }
