@@ -107,7 +107,7 @@ function LoadingScreen({ assets, theme, onComplete }) {
 
   useEffect(() => {
     if (!isLeaving) return undefined;
-    const timer = window.setTimeout(onComplete, 1320);
+    const timer = window.setTimeout(onComplete, 1450);
     return () => window.clearTimeout(timer);
   }, [isLeaving, onComplete]);
 
@@ -165,11 +165,9 @@ function LoadingScreen({ assets, theme, onComplete }) {
         <div className="loader-footnote">A little moment, a lovely beginning.</div>
       </div>
       {isLeaving && (
-        <div className={'cloud-wipe' + (theme === 'dark' ? ' cloud-wipe-dark' : '')} aria-hidden="true">
-          <i className="wipe-puff wipe-puff-one" />
-          <i className="wipe-puff wipe-puff-two" />
-          <i className="wipe-puff wipe-puff-three" />
-          <i className="wipe-puff wipe-puff-four" />
+        <div className="cloud-wipe" aria-hidden="true">
+          <img className="cloud-wipe-image cloud-wipe-image-one" src={cloudMainImg} alt="" />
+          <img className="cloud-wipe-image cloud-wipe-image-two" src={cloudMainImg} alt="" />
         </div>
       )}
     </div>
