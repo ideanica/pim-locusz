@@ -28,7 +28,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .cloud-top { top:14px;left:-18px;width:clamp(112px,22vw,205px);height:auto;opacity:.88; }
 .cloud-bottom-left,.cloud-bottom-right { bottom:-2px;width:clamp(190px,39vw,410px);height:auto;opacity:.72; }
 .cloud-bottom-left { left:-42px; }
-.cloud-bottom-right { right:-42px; transform:scaleX(-1); }
+.cloud-bottom-right { right:-42px; }
 [data-theme="dark"] .cloud { opacity:.38; filter:saturate(.78) brightness(.86); }
 .topbar { height:54px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:5; }
 .brand-mark { display:flex;align-items:center;gap:7px;color:var(--text);font-family:'Baloo 2',cursive;font-size:25px;font-weight:800;letter-spacing:-.5px; }
