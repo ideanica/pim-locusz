@@ -445,14 +445,14 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   inset: 0;
   overflow: visible;
   background: var(--page);
-  transform: translateY(105%);
+  transform: translateY(0);
   animation: cloud-sweep-up 1.45s cubic-bezier(.68, 0, .22, 1) forwards;
   will-change: transform;
   pointer-events: none;
 }
 .cloud-wipe-image {
   position: absolute;
-  top: -30vw;
+  bottom: clamp(-320px, -22vw, -135px);
   width: clamp(620px, 76vw, 1120px);
   max-width: none;
   height: auto;
@@ -469,7 +469,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   transform: scaleX(-1) rotate(-1.5deg);
 }
 @keyframes cloud-sweep-up {
-  0% { transform: translateY(105%); }
+  0% { transform: translateY(0); }
   100% { transform: translateY(-105%); }
 }
 @media (max-width: 520px) {
@@ -486,7 +486,6 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 @media (prefers-reduced-motion: reduce) {
   .loader-cloud, .loader-celestial.sun .celestial-icon { animation: none !important; }
   .cloud-wipe { animation-duration: .01ms; }
-  .cloud-wipe-image { top: -30vw; }
   .loading-screen, .loader-content, .loader-cloud, .loader-star, .loader-scene::before,
   .loader-message span, .loader-footnote, .loader-meter-track i { transition: none !important; }
 }
