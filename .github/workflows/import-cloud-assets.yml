@@ -36,7 +36,7 @@ jobs:
               "cloud-bottom-right.png": ("cloud-bottom-right.webp", (1000, 700)),
           }
           for original, (target, max_size) in mapping.items():
-              matches = list(source.rglob(original))
+              matches = [path for path in source.rglob("*") if path.is_file() and path.name.rsplit(".", 1)[0].lower() == original.rsplit(".", 1)[0].lower()]
               if len(matches) != 1:
                   raise SystemExit(f"Expected exactly one {original}, found {len(matches)}")
               with Image.open(matches[0]) as image:
