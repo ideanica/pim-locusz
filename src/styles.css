@@ -562,3 +562,10 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   .cloud-wipe-image-one { left: -20vw; }
   .cloud-wipe-image-two { right: -20vw; }
 }
+
+
+/* Slightly more compact product cards in grid view. */
+.products.grid > .product {
+  width: 96%;
+  justify-self: center;
+}
