@@ -52,3 +52,5 @@ jobs:
           git add src/assets/cloud-main.webp src/assets/cloud-top-left.webp src/assets/cloud-bottom-left.webp src/assets/cloud-bottom-right.webp
           git commit -m "Add supplied optimized cloud illustrations"
           git push
+
+# Trigger import after the workflow file is registered.
