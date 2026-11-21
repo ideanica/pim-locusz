@@ -119,7 +119,7 @@ function LoadingScreen({ assets, onComplete }) {
       className={'loading-screen' + (isNight ? ' is-night' : '') + (isLeaving ? ' is-leaving' : '')}
       role="status"
       aria-live="polite"
-      aria-label="Memuat Locusz"
+      aria-label="Loading toko"
     >
       <div className="loader-stars" aria-hidden="true">
         <i className="loader-star star-one">✦</i>
@@ -130,7 +130,7 @@ function LoadingScreen({ assets, onComplete }) {
         <i className="loader-star star-six">·</i>
       </div>
       <div className="loader-content">
-        <div className="loader-brand">locusz<span>.</span></div>
+        <div className="loader-brand">loading toko</div>
         <div className="loader-scene" aria-hidden="true">
           <img className="loader-cloud loader-cloud-left" src={cloudMainImg} alt="" />
           <img className="loader-cloud loader-cloud-right" src={cloudMainImg} alt="" />
@@ -151,8 +151,7 @@ function LoadingScreen({ assets, onComplete }) {
           </div>
         </div>
         <div className="loader-message">
-          <p>Getting your little world ready</p>
-          <span>{isNight ? 'MOONLIT MODE' : 'SUNSHINE MODE'}</span>
+          <p>tunggu sebentar toko sedang disiapkan untukmu🎀🫶</p>
         </div>
         <div className="loader-meter">
           <div className="loader-meter-label">
@@ -163,7 +162,7 @@ function LoadingScreen({ assets, onComplete }) {
             {segments.map((filled, index) => <i key={index} className={filled ? 'filled' : ''} />)}
           </div>
         </div>
-        <div className="loader-footnote">A little moment, a lovely beginning.</div>
+        <div className="loader-spinner" role="img" aria-label="Loading"><i /><i /><i /></div>
       </div>
       {isLeaving && (
         <div className="cloud-wipe" aria-hidden="true">
