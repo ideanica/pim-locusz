@@ -19,7 +19,7 @@ export default async function handler(req, res) {
   try {
     await auth.api.signUpEmail({ body: { name: typeof name === "string" && name.trim() ? name.trim().slice(0, 100) : "Locusz Admin", email, password } });
     return res.status(201).json({ success: true, message: "Akun admin berhasil dibuat. Silakan login melalui halaman admin." });
-  } catch (error) {
+  } catch {
     return res.status(409).json({ message: "Akun admin tidak dapat dibuat. Pastikan akun belum pernah dibuat dan periksa konfigurasi." });
   }
 }
