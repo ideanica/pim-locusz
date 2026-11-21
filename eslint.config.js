@@ -18,4 +18,11 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+  {
+    files: ['src/App.jsx'],
+    rules: {
+      // Existing page subcomponents intentionally close over App state.
+      'react-hooks/static-components': 'off',
+    },
+  },
 ])

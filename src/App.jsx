@@ -32,7 +32,7 @@ const getImageSrc = (url) => {
 const rupiah = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n);
 
 
-function LoadingScreen({ assets, theme, onComplete }) {
+function LoadingScreen({ assets, onComplete }) {
   const [isNight, setIsNight] = useState(false);
   const [progress, setProgress] = useState(0);
   const [isLeaving, setIsLeaving] = useState(false);
@@ -197,8 +197,6 @@ export default function App() {
   const [cart, setCart] = useState({});
   const [toast, setToast] = useState('');
   const [page, setPage] = useState('home');
-  const [customer, setCustomer] = useState({ name: '', phone: '', email: '', address: '', note: '', payment: 'Transfer bank' });
-  const [orderDone, setOrderDone] = useState(false);
   const [proofFile, setProofFile] = useState(null);
   const [proofPreview, setProofPreview] = useState('');
   const [optionProduct, setOptionProduct] = useState(null);
@@ -208,17 +206,14 @@ export default function App() {
 
   useEffect(() => { localStorage.setItem('locusz-products',JSON.stringify(products)); },[products]);
   useEffect(() => {
+    if (!authSession?.user) return undefined;
     let active = true;
-    if (!authSession?.user) { setAdminAccess(false); return () => { active = false; }; }
     fetch('/api/admin/session', { credentials: 'include' })
       .then((response) => response.ok ? response.json() : null)
       .then((result) => { if (active) setAdminAccess(Boolean(result?.authenticated)); })
       .catch(() => { if (active) setAdminAccess(false); });
     return () => { active = false; };
   }, [authSession?.user?.id]);
-  useEffect(() => {
-    if (page === 'admin' && !authPending && !adminAccess) setPage(authSession?.user ? 'home' : 'login');
-  }, [page, authPending, adminAccess, authSession?.user]);
   useEffect(() => { localStorage.setItem('locusz-slides',JSON.stringify(slides)); },[slides]);
   useEffect(() => {
     localStorage.setItem('pim-locusz-theme', theme);
@@ -243,12 +238,12 @@ export default function App() {
   const visibleProducts = useMemo(() => products.filter((p) => p.name.toLowerCase().includes(query.trim().toLowerCase())), [query]);
   const toggleLike = (id) => setLiked((old) => old.includes(id) ? old.filter((x) => x !== id) : [...old, id]);
   const openProductOptions = (product) => { setOptionProduct(product); setSelectedVariant(product.variants?.[0]?.label || '1 bulan'); };
-  const addSelectedToCart = () => { if(!optionProduct)return; const variant=optionProduct.variants?.find(v=>v.label===selectedVariant); const key=optionProduct.id+'|'+selectedVariant; setCart(old=>({...old,[key]:(old[key]||0)+1})); setToast(optionProduct.name+' · '+selectedVariant+' ditambahkan'); setOptionProduct(null); };
+  const addSelectedToCart = () => { if(!optionProduct)return; const key=optionProduct.id+'|'+selectedVariant; setCart(old=>({...old,[key]:(old[key]||0)+1})); setToast(optionProduct.name+' · '+selectedVariant+' ditambahkan'); setOptionProduct(null); };
   const changeQty = (key, delta) => setCart(old => { const next = (old[key] || 0) + delta; if (next <= 0) { const copy = { ...old }; delete copy[key]; return copy; } return { ...old, [key]: next }; });
   const scrollToProducts = () => document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const goSlide = (index) => setSlide((index + slides.length) % slides.length);
-  const goHome = () => { setPage('home'); setOrderDone(false); window.scrollTo({ top: 0, behavior: 'smooth' }); };
-  const goAdmin=()=>{if(adminAccess){setPage('admin');}else if(authSession?.user){setToast('Akun ini tidak memiliki akses admin');}else{setLoginError('');setPage('login');}window.scrollTo({top:0,behavior:'smooth'});};
+  const goHome = () => { setPage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const goAdmin=()=>{if(adminAccess && authSession?.user){setPage('admin');}else if(authSession?.user){setToast('Akun ini tidak memiliki akses admin');}else{setLoginError('');setPage('login');}window.scrollTo({top:0,behavior:'smooth'});};
   const handleAdminLogin = async (event) => {
     event.preventDefault();
     setLoginError('');
@@ -323,13 +318,13 @@ export default function App() {
         </section>
         <aside className="payment-side"><div className="form-card checkout-review"><div className="form-title"><span>03</span><div><h2>Daftar pesanan</h2><p>{totalQty} item · {rupiah(total)}</p></div></div>{cartItems.map(p=><div className="review-item" key={p.id}><img src={p.image} alt={p.name}/><div><b>{p.name}</b><small>{p.variant} · Qty {p.qty}</small></div><strong>{rupiah(p.price*p.qty)}</strong></div>)}<Summary compact/><button className="primary-action submit-order" type="submit" disabled={!proofFile}>Kirim pesanan via WhatsApp <span>↗</span></button><p className="secure-note">{proofFile?'Bukti terlampir secara manual setelah WhatsApp terbuka.':'Upload bukti bayar terlebih dahulu untuk melanjutkan.'}</p></div><button type="button" className="back-cart" onClick={goCart}>← Kembali ke keranjang</button></aside>
       </form></section>}
-    {page==='admin' && <section className="admin-page flow-page"><div className="admin-top"><div><span className="heading-kicker">LOCUSZ CONTROL CENTER</span><h1>Admin <span>♡</span></h1><p>Kelola banner carousel dan pricelist subscription.</p></div><div className="admin-top-actions"><button className="admin-exit" onClick={goHome}>← Kembali ke toko</button><button className="admin-logout" onClick={handleAdminLogout}>Keluar akun</button></div></div><div className="admin-tabs"><button className={adminTab==='products'?'active':''} onClick={()=>setAdminTab('products')}>Katalog pricelist ({products.length})</button><button className={adminTab==='slides'?'active':''} onClick={()=>setAdminTab('slides')}>Carousel ({slides.length})</button></div>
+    {page==='admin' && adminAccess && authSession?.user && <section className="admin-page flow-page"><div className="admin-top"><div><span className="heading-kicker">LOCUSZ CONTROL CENTER</span><h1>Admin <span>♡</span></h1><p>Kelola banner carousel dan pricelist subscription.</p></div><div className="admin-top-actions"><button className="admin-exit" onClick={goHome}>← Kembali ke toko</button><button className="admin-logout" onClick={handleAdminLogout}>Keluar akun</button></div></div><div className="admin-tabs"><button className={adminTab==='products'?'active':''} onClick={()=>setAdminTab('products')}>Katalog pricelist ({products.length})</button><button className={adminTab==='slides'?'active':''} onClick={()=>setAdminTab('slides')}>Carousel ({slides.length})</button></div>
 {adminTab==='products' && <div className="admin-content"><div className="admin-list"><div className="admin-list-head"><h2>Produk subscription</h2><button className="admin-add" onClick={()=>setEditingProduct({id:Date.now(),name:'Produk baru',price:0,image:'',variants:[{label:'1 bulan',price:0}]})}>＋ Tambah produk</button></div>{products.map(p=><article className="admin-product-row" key={p.id}><img src={p.image} alt=""/><div><b>{p.name}</b><small>{p.variants?.length||1} paket · mulai {rupiah(p.variants?.[0]?.price||p.price)}</small></div><button onClick={()=>setEditingProduct({...p,variants:[...(p.variants||[{label:'1 bulan',price:p.price}])]})}>Edit</button><button className="admin-delete" onClick={()=>setProducts(old=>old.filter(x=>x.id!==p.id))}>Hapus</button></article>)}</div>{editingProduct && <div className="admin-editor"><div className="admin-list-head"><h2>Edit pricelist</h2><button onClick={()=>setEditingProduct(null)}>×</button></div><label>Nama produk<input value={editingProduct.name} onChange={e=>setEditingProduct({...editingProduct,name:e.target.value})}/></label><label>Google Drive / Image URL<input value={editingProduct.image||''} onChange={e=>setEditingProduct({...editingProduct,image:e.target.value})} placeholder="Paste link Google Drive di sini"/></label><p className="image-url-help">Upload gambar ke Google Drive, ubah akses menjadi <b>Anyone with the link</b>, lalu tempel link-nya di sini.</p>{editingProduct.image&&<div className="admin-image-preview"><span>Preview foto produk</span><img src={getImageSrc(editingProduct.image)} alt="Preview produk" onError={e=>{e.currentTarget.style.display='none'}}/></div>}<b>Paket / durasi</b><button className="admin-add" onClick={()=>setEditingProduct({...editingProduct,variants:[...editingProduct.variants,{label:'Paket baru',price:0}]})}>＋ Paket</button>{editingProduct.variants.map((v,i)=><div className="variant-edit-row" key={i}><input value={v.label} onChange={e=>setEditingProduct({...editingProduct,variants:editingProduct.variants.map((x,j)=>j===i?{...x,label:e.target.value}:x)})}/><input type="number" value={v.price} onChange={e=>setEditingProduct({...editingProduct,variants:editingProduct.variants.map((x,j)=>j===i?{...x,price:Number(e.target.value)}:x)})}/><button onClick={()=>setEditingProduct({...editingProduct,variants:editingProduct.variants.filter((_,j)=>j!==i)})}>×</button></div>)}<button className="primary-action" onClick={()=>{setProducts(old=>old.some(p=>p.id===editingProduct.id)?old.map(p=>p.id===editingProduct.id?editingProduct:p):[...old,editingProduct]);setEditingProduct(null);setToast('Pricelist tersimpan')}}>Simpan produk</button></div>}</div>}
 {adminTab==='slides' && <div className="admin-content"><div className="admin-list"><h2>Banner carousel</h2>{slides.map((sl,i)=><article className="admin-slide-row" key={i}><img src={sl.image} alt=""/><div><b>Slide {i+1}</b><small>{sl.caption}</small></div><button onClick={()=>setEditingSlide(i)}>Edit</button></article>)}</div><div className="admin-editor"><h2>Edit banner</h2><label>Slide<select value={editingSlide} onChange={e=>setEditingSlide(Number(e.target.value))}>{slides.map((_,i)=><option value={i}>Slide {i+1}</option>)}</select></label><label>Caption<input value={slides[editingSlide]?.caption||''} onChange={e=>setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,caption:e.target.value}:x))}/></label><label>Judul banner<input value={slides[editingSlide]?.adminTitle||''} onChange={e=>setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,adminTitle:e.target.value}:x))} placeholder="Discover | the Best Deals!"/></label><label>Google Drive / Image URL<input value={slides[editingSlide]?.image||''} onChange={e=>setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,image:e.target.value}:x))} placeholder="Paste link Google Drive di sini"/></label><p className="image-url-help">Upload banner ke Google Drive, aktifkan <b>Anyone with the link</b>, lalu paste link di sini.</p>{slides[editingSlide]?.image&&<div className="admin-image-preview banner-preview"><span>Preview banner</span><img src={getImageSrc(slides[editingSlide].image)} alt="Preview banner" onError={e=>{e.currentTarget.style.display='none'}}/></div>}<button className="primary-action" onClick={()=>{setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,adminTitle:(x.adminTitle||'').trim()}:x));setToast('Carousel tersimpan')}}>Simpan carousel</button></div></div>}</section>}
     {optionProduct && <div className="modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setOptionProduct(null)}}><section className="option-modal" role="dialog" aria-modal="true" aria-labelledby="option-title"><button className="modal-close" onClick={()=>setOptionProduct(null)} aria-label="Tutup">×</button><div className="option-product-head"><img src={getImageSrc(optionProduct.image)} alt={optionProduct.name}/><div><span className="heading-kicker">PILIH PAKET</span><h2 id="option-title">{optionProduct.name}</h2><p>Pilih durasi subscription yang kamu inginkan.</p></div></div><div className="variant-list">{(optionProduct.variants||[{label:'1 bulan',price:optionProduct.price}]).map(v=><button type="button" className={selectedVariant===v.label?'variant-option selected':'variant-option'} key={v.label} onClick={()=>setSelectedVariant(v.label)}><span className="variant-radio"/><span className="variant-label"><b>{v.label}</b><small>{v.description||'Akses premium'}</small></span><strong>{rupiah(v.price)}</strong></button>)}</div><div className="modal-bottom"><div><small>Total per item</small><b>{rupiah(optionProduct.variants?.find(v=>v.label===selectedVariant)?.price||optionProduct.price)}</b></div><button className="primary-action" onClick={addSelectedToCart}>Tambah ke cart <span>♡</span></button></div></section></div>}
     <img className="cloud cloud-bottom-left" src={cloudBottomLeftImg} alt="" aria-hidden="true" />
     <img className="cloud cloud-bottom-right" src={cloudBottomRightImg} alt="" aria-hidden="true" /><div className={toast?'toast show':'toast'} role="status" aria-live="polite">{toast}</div>
     </main>
-    {showInitialLoader && <LoadingScreen assets={loadingAssets} theme={theme} onComplete={() => setShowInitialLoader(false)} />}
+    {showInitialLoader && <LoadingScreen assets={loadingAssets} onComplete={() => setShowInitialLoader(false)} />}
   </>;
 }
