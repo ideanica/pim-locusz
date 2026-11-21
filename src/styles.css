@@ -1108,3 +1108,13 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .category-chip:focus-visible,.category-toggle:focus-visible { outline:2px solid #b77bd0; outline-offset:3px; }
 @media(max-width:620px) { .admin-category-panel { padding:15px; } .admin-category-list { grid-template-columns:1fr; gap:8px; } .admin-category-row { padding:10px; } }
 @media(max-width:560px) { .admin-tabs { overflow-x:auto; } .admin-tabs button { flex:0 0 auto; white-space:nowrap; } }
+
+
+/* Slightly compact the catalog section heading and its decorations. */
+.title-row { gap: 8px; }
+.title-row h2 { font-size: 24px; }
+.title-row .shop-art { width: 30px; height: 30px; }
+.title-rays { gap: 2px; margin-left: 1px; }
+.title-rays i { width: 2.5px; height: 7px; }
+.title-rays i:nth-child(2) { height: 11px; }
+.title-rays i:nth-child(3) { height: 6px; }
