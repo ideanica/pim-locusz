@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { authClient } from './lib/auth-client.js';
 import './styles.css';
 import bunnyImg from './assets/product-bunny.png';
 import tumblerImg from './assets/product-tumbler.png';
@@ -177,6 +178,13 @@ function LoadingScreen({ assets, theme, onComplete }) {
 
 export default function App() {
   const [query, setQuery] = useState('');
+  const { data: authSession, isPending: authPending } = authClient.useSession();
+  const [adminAccess, setAdminAccess] = useState(false);
+  const [loginEmail, setLoginEmail] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
+  const [showLoginPassword, setShowLoginPassword] = useState(false);
+  const [loginBusy, setLoginBusy] = useState(false);
+  const [loginError, setLoginError] = useState('');
   const [products, setProducts] = useState(()=>JSON.parse(localStorage.getItem('locusz-products')||'null')||initialProducts);
   const [slides, setSlides] = useState(()=>{try{const saved=JSON.parse(localStorage.getItem('locusz-slides')||'null');return Array.isArray(saved)?saved.map((item,i)=>({...initialSlides[i],...item,title:typeof item.title==='string'?item.title:initialSlides[i]?.title||''})):initialSlides;}catch{return initialSlides;}});
   const [adminTab,setAdminTab]=useState('products');
@@ -199,6 +207,18 @@ export default function App() {
   const loadingAssets = useMemo(() => [cloudTopImg, cloudMainImg, cloudBottomLeftImg, cloudBottomRightImg, ...products.map((product) => getImageSrc(product.image)), ...slides.map((item) => getImageSrc(item.image))], [products, slides]);
 
   useEffect(() => { localStorage.setItem('locusz-products',JSON.stringify(products)); },[products]);
+  useEffect(() => {
+    let active = true;
+    if (!authSession?.user) { setAdminAccess(false); return () => { active = false; }; }
+    fetch('/api/admin/session', { credentials: 'include' })
+      .then((response) => response.ok ? response.json() : null)
+      .then((result) => { if (active) setAdminAccess(Boolean(result?.authenticated)); })
+      .catch(() => { if (active) setAdminAccess(false); });
+    return () => { active = false; };
+  }, [authSession?.user?.id]);
+  useEffect(() => {
+    if (page === 'admin' && !authPending && !adminAccess) setPage(authSession?.user ? 'home' : 'login');
+  }, [page, authPending, adminAccess, authSession?.user]);
   useEffect(() => { localStorage.setItem('locusz-slides',JSON.stringify(slides)); },[slides]);
   useEffect(() => {
     localStorage.setItem('pim-locusz-theme', theme);
@@ -228,7 +248,35 @@ export default function App() {
   const scrollToProducts = () => document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const goSlide = (index) => setSlide((index + slides.length) % slides.length);
   const goHome = () => { setPage('home'); setOrderDone(false); window.scrollTo({ top: 0, behavior: 'smooth' }); };
-  const goAdmin=()=>{setPage('admin');window.scrollTo({top:0,behavior:'smooth'});};
+  const goAdmin=()=>{if(adminAccess){setPage('admin');}else if(authSession?.user){setToast('Akun ini tidak memiliki akses admin');}else{setLoginError('');setPage('login');}window.scrollTo({top:0,behavior:'smooth'});};
+  const handleAdminLogin = async (event) => {
+    event.preventDefault();
+    setLoginError('');
+    setLoginBusy(true);
+    try {
+      const result = await authClient.signIn.email({ email: loginEmail.trim(), password: loginPassword, rememberMe: true });
+      if (result.error) throw new Error(result.error.message || 'Email atau password tidak sesuai.');
+      const response = await fetch('/api/admin/session', { credentials: 'include' });
+      if (!response.ok) {
+        await authClient.signOut();
+        throw new Error(response.status === 403 ? 'Akun ini bukan akun administrator.' : 'Sesi login belum dapat diverifikasi. Coba lagi.');
+      }
+      setAdminAccess(true);
+      setLoginPassword('');
+      setPage('admin');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (error) {
+      setLoginError(error.message || 'Login gagal. Periksa koneksi dan coba lagi.');
+    } finally {
+      setLoginBusy(false);
+    }
+  };
+  const handleAdminLogout = async () => {
+    await authClient.signOut();
+    setAdminAccess(false);
+    setPage('home');
+    setToast('Berhasil keluar dari akun admin');
+  };
   const goCart = () => { setPage('cart'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const goCheckout = () => { if (!cartItems.length) return; setPage('checkout'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const handleProofUpload = (e) => { const file=e.target.files?.[0]; if(!file)return; setProofFile(file); setProofPreview(URL.createObjectURL(file)); };
@@ -248,6 +296,24 @@ export default function App() {
       <section className="promos"><article className="promo promo-pink"><img className="promo-art gift" src={promoGiftImg} alt="" /><SparkleFour className="promo-spark" color="#fff" outline="#fff" /><h2>Browse<br/>Collection</h2><button className="promo-arrow" onClick={scrollToProducts} aria-label="Lihat koleksi"><ChevronIcon /></button></article><article className="promo promo-cream"><img className="promo-art calendar" src={promoCalendarImg} alt="" /><span className="ribbon" /><StarFive className="promo-spark" color="#ffe7a1" outline="#f5c560" /><h2>Your<br/>Schedule</h2><button className="promo-arrow" onClick={scrollToProducts} aria-label="Lihat jadwal"><ChevronIcon /></button></article></section>
       <section className="catalog-section"><label className="search"><SparkleFour className="search-star" color="#ffde86" outline="#f6c25f" /><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search for products..." aria-label="Cari produk" /><SearchIcon className="search-icon" /></label><div className="toolbar"><div className="view-switch"><button className={view==='grid'?'view-btn selected':'view-btn'} onClick={()=>setView('grid')} aria-label="Tampilan kisi"><GridIcon /></button><button className={view==='list'?'view-btn selected':'view-btn'} onClick={()=>setView('list')} aria-label="Tampilan daftar"><ListIcon /></button></div><div className="available"><StarFive color="#ffd873" outline="#f3b74c" />{visibleProducts.length} produk tersedia</div></div><div className="title-row" id="catalog"><ShopArt className="shop-art" /><h2>Our Products</h2><span className="title-rays"><i/><i/><i/></span></div><section className={`products ${view}`}>{visibleProducts.map(p=><article className="product" key={p.id}><div className="product-media"><img src={getImageSrc(p.image)} alt={p.name}/><button className={liked.includes(p.id)?'heart liked':'heart'} onClick={()=>toggleLike(p.id)} aria-label={`Simpan ${p.name}`}><HeartIcon filled={liked.includes(p.id)}/></button></div><div className="product-info"><h3>{p.name}</h3><strong className="price">{rupiah(p.price)}</strong><button className="buy" onClick={()=>openProductOptions(p)}><CartIcon className="buy-cart"/>Tambah ke cart</button></div></article>)}{visibleProducts.length===0&&<p className="empty">Produk tidak ditemukan. Coba kata kunci lain.</p>}</section></section>
     </>}
+    {page === 'login' && <section className="admin-login-page flow-page">
+      <div className="login-card">
+        <button className="login-back" type="button" onClick={goHome}>← Kembali ke toko</button>
+        <div className="login-brand-mark"><SparkleFour color="#fff" outline="#c18cf0" /><span>locusz<span className="brand-dot">.</span></span></div>
+        <span className="heading-kicker">LOCUSZ CONTROL CENTER</span>
+        <h1>Admin Sign In <span>♡</span></h1>
+        <p className="login-intro">Masuk menggunakan akun administrator untuk mengelola toko.</p>
+        <form className="admin-login-form" onSubmit={handleAdminLogin}>
+          <label htmlFor="admin-email">Email administrator</label>
+          <input id="admin-email" type="email" autoComplete="username" value={loginEmail} onChange={(event) => setLoginEmail(event.target.value)} placeholder="admin@example.com" required />
+          <label htmlFor="admin-password">Password</label>
+          <div className="login-password-wrap"><input id="admin-password" type={showLoginPassword ? 'text' : 'password'} autoComplete="current-password" value={loginPassword} onChange={(event) => setLoginPassword(event.target.value)} placeholder="Masukkan password" required /><button type="button" onClick={() => setShowLoginPassword((visible) => !visible)} aria-label={showLoginPassword ? 'Sembunyikan password' : 'Tampilkan password'}>{showLoginPassword ? 'Sembunyikan' : 'Tampilkan'}</button></div>
+          {loginError && <p className="login-error" role="alert">{loginError}</p>}
+          <button className="primary-action login-submit" type="submit" disabled={loginBusy || authPending}>{loginBusy ? 'Memverifikasi...' : 'Masuk sebagai admin'} <span>♡</span></button>
+        </form>
+        <p className="login-footnote">Akses terbatas untuk administrator yang terdaftar.</p>
+      </div>
+    </section>}
     {page === 'cart' && <section className="flow-page"><Breadcrumb current="Cart"/><div className="page-heading"><span className="heading-kicker">YOUR LITTLE HAUL</span><h1>My Cart <span>♡</span></h1><p>Barang lucu pilihanmu, siap dibawa pulang.</p></div>{cartItems.length ? <div className="cart-layout"><section className="cart-list"><div className="cart-list-head"><b>Produk</b><span>{totalQty} item di keranjang</span></div>{cartItems.map(p=><article className="cart-item" key={p.id}><div className="cart-thumb"><img src={p.image} alt={p.name}/></div><div className="cart-item-info"><h3>{p.name}</h3><small>{p.variant} · subscription</small><strong>{rupiah(p.price)}</strong><button className="remove-item" onClick={()=>changeQty(p.cartKey,-p.qty)}>Hapus</button></div><div className="qty-control"><button onClick={()=>changeQty(p.cartKey,-1)} aria-label="Kurangi">−</button><b>{p.qty}</b><button onClick={()=>changeQty(p.cartKey,1)} aria-label="Tambah">+</button></div><b className="line-total">{rupiah(p.price*p.qty)}</b></article>)}<button className="continue-shopping" onClick={goHome}>← Lanjut belanja</button></section><div className="cart-side"><Summary/><button className="primary-action" onClick={goCheckout}>Lanjut ke checkout <span>♡</span></button><p className="secure-note">✧ Checkout aman & nyaman</p></div></div>:<div className="empty-cart"><div className="empty-basket">♡</div><h2>Keranjangmu masih kosong</h2><p>Belum ada little things yang kamu pilih.</p><button className="primary-action" onClick={goHome}>Jelajahi produk <span>→</span></button></div>}</section>}
     {page === 'checkout' && <section className="flow-page"><Breadcrumb current="Pembayaran QRIS"/><div className="page-heading"><span className="heading-kicker">ALMOST YOURS ♡</span><h1>Payment <span>♡</span></h1><p>Scan QRIS, upload bukti pembayaran, lalu kirim pesanan ke WhatsApp.</p></div>
       <form className="payment-page-layout" onSubmit={sendOrderWhatsApp}>
@@ -257,7 +323,7 @@ export default function App() {
         </section>
         <aside className="payment-side"><div className="form-card checkout-review"><div className="form-title"><span>03</span><div><h2>Daftar pesanan</h2><p>{totalQty} item · {rupiah(total)}</p></div></div>{cartItems.map(p=><div className="review-item" key={p.id}><img src={p.image} alt={p.name}/><div><b>{p.name}</b><small>{p.variant} · Qty {p.qty}</small></div><strong>{rupiah(p.price*p.qty)}</strong></div>)}<Summary compact/><button className="primary-action submit-order" type="submit" disabled={!proofFile}>Kirim pesanan via WhatsApp <span>↗</span></button><p className="secure-note">{proofFile?'Bukti terlampir secara manual setelah WhatsApp terbuka.':'Upload bukti bayar terlebih dahulu untuk melanjutkan.'}</p></div><button type="button" className="back-cart" onClick={goCart}>← Kembali ke keranjang</button></aside>
       </form></section>}
-    {page==='admin' && <section className="admin-page flow-page"><div className="admin-top"><div><span className="heading-kicker">LOCUSZ CONTROL CENTER</span><h1>Admin <span>♡</span></h1><p>Kelola banner carousel dan pricelist subscription.</p></div><button className="admin-exit" onClick={goHome}>← Kembali ke toko</button></div><div className="admin-tabs"><button className={adminTab==='products'?'active':''} onClick={()=>setAdminTab('products')}>Katalog pricelist ({products.length})</button><button className={adminTab==='slides'?'active':''} onClick={()=>setAdminTab('slides')}>Carousel ({slides.length})</button></div>
+    {page==='admin' && <section className="admin-page flow-page"><div className="admin-top"><div><span className="heading-kicker">LOCUSZ CONTROL CENTER</span><h1>Admin <span>♡</span></h1><p>Kelola banner carousel dan pricelist subscription.</p></div><div className="admin-top-actions"><button className="admin-exit" onClick={goHome}>← Kembali ke toko</button><button className="admin-logout" onClick={handleAdminLogout}>Keluar akun</button></div></div><div className="admin-tabs"><button className={adminTab==='products'?'active':''} onClick={()=>setAdminTab('products')}>Katalog pricelist ({products.length})</button><button className={adminTab==='slides'?'active':''} onClick={()=>setAdminTab('slides')}>Carousel ({slides.length})</button></div>
 {adminTab==='products' && <div className="admin-content"><div className="admin-list"><div className="admin-list-head"><h2>Produk subscription</h2><button className="admin-add" onClick={()=>setEditingProduct({id:Date.now(),name:'Produk baru',price:0,image:'',variants:[{label:'1 bulan',price:0}]})}>＋ Tambah produk</button></div>{products.map(p=><article className="admin-product-row" key={p.id}><img src={p.image} alt=""/><div><b>{p.name}</b><small>{p.variants?.length||1} paket · mulai {rupiah(p.variants?.[0]?.price||p.price)}</small></div><button onClick={()=>setEditingProduct({...p,variants:[...(p.variants||[{label:'1 bulan',price:p.price}])]})}>Edit</button><button className="admin-delete" onClick={()=>setProducts(old=>old.filter(x=>x.id!==p.id))}>Hapus</button></article>)}</div>{editingProduct && <div className="admin-editor"><div className="admin-list-head"><h2>Edit pricelist</h2><button onClick={()=>setEditingProduct(null)}>×</button></div><label>Nama produk<input value={editingProduct.name} onChange={e=>setEditingProduct({...editingProduct,name:e.target.value})}/></label><label>Google Drive / Image URL<input value={editingProduct.image||''} onChange={e=>setEditingProduct({...editingProduct,image:e.target.value})} placeholder="Paste link Google Drive di sini"/></label><p className="image-url-help">Upload gambar ke Google Drive, ubah akses menjadi <b>Anyone with the link</b>, lalu tempel link-nya di sini.</p>{editingProduct.image&&<div className="admin-image-preview"><span>Preview foto produk</span><img src={getImageSrc(editingProduct.image)} alt="Preview produk" onError={e=>{e.currentTarget.style.display='none'}}/></div>}<b>Paket / durasi</b><button className="admin-add" onClick={()=>setEditingProduct({...editingProduct,variants:[...editingProduct.variants,{label:'Paket baru',price:0}]})}>＋ Paket</button>{editingProduct.variants.map((v,i)=><div className="variant-edit-row" key={i}><input value={v.label} onChange={e=>setEditingProduct({...editingProduct,variants:editingProduct.variants.map((x,j)=>j===i?{...x,label:e.target.value}:x)})}/><input type="number" value={v.price} onChange={e=>setEditingProduct({...editingProduct,variants:editingProduct.variants.map((x,j)=>j===i?{...x,price:Number(e.target.value)}:x)})}/><button onClick={()=>setEditingProduct({...editingProduct,variants:editingProduct.variants.filter((_,j)=>j!==i)})}>×</button></div>)}<button className="primary-action" onClick={()=>{setProducts(old=>old.some(p=>p.id===editingProduct.id)?old.map(p=>p.id===editingProduct.id?editingProduct:p):[...old,editingProduct]);setEditingProduct(null);setToast('Pricelist tersimpan')}}>Simpan produk</button></div>}</div>}
 {adminTab==='slides' && <div className="admin-content"><div className="admin-list"><h2>Banner carousel</h2>{slides.map((sl,i)=><article className="admin-slide-row" key={i}><img src={sl.image} alt=""/><div><b>Slide {i+1}</b><small>{sl.caption}</small></div><button onClick={()=>setEditingSlide(i)}>Edit</button></article>)}</div><div className="admin-editor"><h2>Edit banner</h2><label>Slide<select value={editingSlide} onChange={e=>setEditingSlide(Number(e.target.value))}>{slides.map((_,i)=><option value={i}>Slide {i+1}</option>)}</select></label><label>Caption<input value={slides[editingSlide]?.caption||''} onChange={e=>setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,caption:e.target.value}:x))}/></label><label>Judul banner<input value={slides[editingSlide]?.adminTitle||''} onChange={e=>setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,adminTitle:e.target.value}:x))} placeholder="Discover | the Best Deals!"/></label><label>Google Drive / Image URL<input value={slides[editingSlide]?.image||''} onChange={e=>setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,image:e.target.value}:x))} placeholder="Paste link Google Drive di sini"/></label><p className="image-url-help">Upload banner ke Google Drive, aktifkan <b>Anyone with the link</b>, lalu paste link di sini.</p>{slides[editingSlide]?.image&&<div className="admin-image-preview banner-preview"><span>Preview banner</span><img src={getImageSrc(slides[editingSlide].image)} alt="Preview banner" onError={e=>{e.currentTarget.style.display='none'}}/></div>}<button className="primary-action" onClick={()=>{setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,adminTitle:(x.adminTitle||'').trim()}:x));setToast('Carousel tersimpan')}}>Simpan carousel</button></div></div>}</section>}
     {optionProduct && <div className="modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setOptionProduct(null)}}><section className="option-modal" role="dialog" aria-modal="true" aria-labelledby="option-title"><button className="modal-close" onClick={()=>setOptionProduct(null)} aria-label="Tutup">×</button><div className="option-product-head"><img src={getImageSrc(optionProduct.image)} alt={optionProduct.name}/><div><span className="heading-kicker">PILIH PAKET</span><h2 id="option-title">{optionProduct.name}</h2><p>Pilih durasi subscription yang kamu inginkan.</p></div></div><div className="variant-list">{(optionProduct.variants||[{label:'1 bulan',price:optionProduct.price}]).map(v=><button type="button" className={selectedVariant===v.label?'variant-option selected':'variant-option'} key={v.label} onClick={()=>setSelectedVariant(v.label)}><span className="variant-radio"/><span className="variant-label"><b>{v.label}</b><small>{v.description||'Akses premium'}</small></span><strong>{rupiah(v.price)}</strong></button>)}</div><div className="modal-bottom"><div><small>Total per item</small><b>{rupiah(optionProduct.variants?.find(v=>v.label===selectedVariant)?.price||optionProduct.price)}</b></div><button className="primary-action" onClick={addSelectedToCart}>Tambah ke cart <span>♡</span></button></div></section></div>}
