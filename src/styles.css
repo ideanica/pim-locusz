@@ -934,3 +934,42 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   .products.grid .product-price-row .price { font-size: 10px; }
   .products.grid .product-price-row .stock-status { font-size: 8px; }
 }
+
+
+/* Fine spacing adjustments for compact catalog cards. */
+.products.grid .buy {
+  min-height: 34px;
+  padding: 7px 8px;
+  font-size: 10px;
+  line-height: 1.1;
+}
+.products.grid .buy-cart {
+  width: 14px;
+  height: 14px;
+}
+.products.grid .product-category {
+  padding: 4px 7px;
+  font-size: 8px;
+  line-height: 1;
+  border-radius: 999px;
+}
+.products.grid .product-media > .heart {
+  width: 26px;
+  height: 26px;
+  padding: 4px;
+}
+.products.grid .product-media > .heart svg {
+  width: 14px;
+  height: 14px;
+}
+@media (max-width: 560px) {
+  .products.grid .buy {
+    min-height: 32px;
+    padding: 6px 6px;
+    font-size: 9px;
+  }
+  .products.grid .buy-cart { width: 13px; height: 13px; }
+  .products.grid .product-category { padding: 3px 6px; font-size: 7px; }
+  .products.grid .product-media > .heart { width: 24px; height: 24px; padding: 3px; }
+  .products.grid .product-media > .heart svg { width: 13px; height: 13px; }
+}
