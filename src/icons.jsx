@@ -192,3 +192,19 @@ export function SunIcon({ className = '' }) {
     </svg>
   );
 }
+
+export function CategoryAllIcon({ className = '' }) {
+  return <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2" stroke="currentColor" strokeWidth="1.8"/><rect x="14" y="3" width="7" height="7" rx="2" stroke="currentColor" strokeWidth="1.8"/><rect x="3" y="14" width="7" height="7" rx="2" stroke="currentColor" strokeWidth="1.8"/><rect x="14" y="14" width="7" height="7" rx="2" stroke="currentColor" strokeWidth="1.8"/></svg>;
+}
+export function GamepadIcon({ className = '' }) {
+  return <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.8 8h10.4a4 4 0 0 1 3.9 4.9l-.8 3.4a2.5 2.5 0 0 1-4.1 1.3l-2-1.8h-4.4l-2 1.8a2.5 2.5 0 0 1-4.1-1.3l-.8-3.4A4 4 0 0 1 6.8 8Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="M7.5 10.5v4m-2-2h4m6.2-.8h.01m2.2 2h.01" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>;
+}
+export function VoucherIcon({ className = '' }) {
+  return <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v3a2.5 2.5 0 0 0 0 5v3a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5v-3a2.5 2.5 0 0 0 0-5v-3Z" stroke="currentColor" strokeWidth="1.8"/><path d="M9 8.5v7m6-7v7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeDasharray="1.5 2"/></svg>;
+}
+export function AppsIcon({ className = '' }) {
+  return <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3" stroke="currentColor" strokeWidth="1.8"/><path d="M9 7h6m-6 4h6m-6 4h3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/><circle cx="17" cy="16" r="1" fill="currentColor"/></svg>;
+}
+export function PhoneCreditIcon({ className = '' }) {
+  return <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" stroke="currentColor" strokeWidth="1.8"/><path d="M10 5.5h4m-4.5 12h5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/><circle cx="12" cy="19.2" r=".7" fill="currentColor"/></svg>;
+}
