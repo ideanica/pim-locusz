@@ -98,9 +98,9 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .product:hover { transform:translateY(-2px); }
 .product-media { position:relative;aspect-ratio:1.38/1;border:1px solid #eadcf5;border-radius:13px;background:linear-gradient(145deg,#f7efff 0%,#fff4fa 55%,#fff9ed 100%);overflow:hidden;box-shadow:inset 0 0 0 3px #ffffffa8; }
 .product-media img { display:block;width:100%;height:100%;object-fit:contain;padding:10px; }
-.heart { position:absolute;top:8px;right:8px;width:29px;height:29px;display:grid;place-items:center;border:1px solid #ffffffd9;border-radius:50%;background:#fff9;color:#b58bcf;cursor:pointer;box-shadow:0 1px 5px #76528a1c,inset 0 0 0 1px #eadcf5;backdrop-filter:blur(6px);transition:background .18s,color .18s,transform .18s; }
+.heart { position:absolute;top:8px;right:8px;width:29px;height:29px;display:grid;place-items:center;border:1px solid #ffffffd9;border-radius:50%;background:#fff9;color:#ff91c8;cursor:pointer;backdrop-filter:blur(6px);transition:background .18s,color .18s,transform .18s; }
 .heart:hover { transform:scale(1.05);background:#fff; }
-.heart svg { width:15px;height:15px; }.heart.liked { color:#e77ab7;background:#fff5fa;box-shadow:0 1px 5px #e77ab733,inset 0 0 0 1px #f5d4e8; }.heart.liked svg { fill:#f278b9; }
+.heart svg { width:15px;height:15px; }.heart.liked { color:#ff91c8;background:#fff5fa; }.heart.liked svg { fill:#ff91c8; }
 .product-info { display:flex;flex-direction:column;align-items:flex-start;gap:6px;flex:1;min-width:0;padding:0 2px 2px; }
 .product h3 { width:100%;margin:0;color:var(--text);font-size:clamp(12px,1.5vw,14px);font-weight:900;line-height:1.25;overflow-wrap:anywhere; }
 .price { color:#a260c9;font-size:13px;font-weight:900; }
