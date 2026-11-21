@@ -96,7 +96,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .products.grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch; }
 .product { min-width:0;position:relative;padding:8px;border:1px solid var(--border);border-radius:18px;background:var(--surface);box-shadow:0 5px 16px #9270b51a;display:flex;flex-direction:column;gap:8px;transition:transform .2s,background .2s; }
 .product:hover { transform:translateY(-2px); }
-.product-media { position:relative;aspect-ratio:1.3/1;border:1px solid #eadcf5;border-radius:13px;background:linear-gradient(145deg,#f7efff 0%,#fff4fa 55%,#fff9ed 100%);overflow:hidden;box-shadow:inset 0 0 0 3px #ffffffa8; }
+.product-media { position:relative;aspect-ratio:1.38/1;border:1px solid #eadcf5;border-radius:13px;background:linear-gradient(145deg,#f7efff 0%,#fff4fa 55%,#fff9ed 100%);overflow:hidden;box-shadow:inset 0 0 0 3px #ffffffa8; }
 .product-media img { display:block;width:100%;height:100%;object-fit:contain;padding:10px; }
 .heart { position:absolute;top:8px;right:8px;width:29px;height:29px;display:grid;place-items:center;border:1px solid #ffffffd9;border-radius:50%;background:#fff9;color:#b58bcf;cursor:pointer;box-shadow:0 1px 5px #76528a1c,inset 0 0 0 1px #eadcf5;backdrop-filter:blur(6px);transition:background .18s,color .18s,transform .18s; }
 .heart:hover { transform:scale(1.05);background:#fff; }
@@ -152,7 +152,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
  .title-row h2 { font-size:24px; }
  .products.grid { grid-template-columns:repeat(3,minmax(0,1fr));gap:8px; }
  .product { padding:5px;border-radius:12px;gap:5px; }
- .product-media { aspect-ratio:1.3/1; border-radius:9px; }
+ .product-media { aspect-ratio:1.38/1; border-radius:9px; }
  .product-media img { padding:5px; }
  .heart { top:4px;right:4px;width:21px;height:21px; }
  .heart svg { width:12px;height:12px; }
@@ -173,7 +173,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
  .hero-pill { padding:6px 8px;font-size:9px; }
  .products.grid { grid-template-columns:repeat(3,minmax(0,1fr));gap:6px; }
  .products.grid > .product { width:calc(100% - 3px); } .product { padding:4px;gap:4px; }
- .product-media { aspect-ratio:1.25/1; border-radius:8px; }
+ .product-media { aspect-ratio:1.32/1; border-radius:8px; }
  .heart { top:5px;right:5px;width:24px;height:24px; }
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important;scroll-behavior:auto!important; } }
