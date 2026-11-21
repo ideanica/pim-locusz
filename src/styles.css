@@ -672,3 +672,101 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 [data-theme="dark"] .checkout-choice-card.ask-choice,[data-theme="dark"] .checkout-choice-card.direct-choice{background:var(--surface-solid)}
 [data-theme="dark"] .choice-secondary-action{background:#402c43;color:#f1c6e4;border-color:#76506f}
 @media(max-width:560px){.checkout-choice-wrap{padding:17px;border-radius:21px}.checkout-choice-grid{grid-template-columns:1fr;gap:11px}.checkout-choice-card{padding:17px}.checkout-choice-card p{margin-bottom:13px}.checkout-choice-summary{flex-wrap:wrap}.checkout-choice-summary b{width:100%}.checkout-choice-summary strong{margin-left:0}.checkout-choice-summary button{margin-left:auto}}
+
+
+/* Catalog grid refresh: larger two-column cards, centered product artwork.
+   Keep the existing theme colors, icon assets, and list layout unchanged. */
+.products.grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+.products.grid > .product {
+  width: 100%;
+  min-width: 0;
+  padding: 13px;
+  gap: 10px;
+  border-radius: 25px;
+}
+.products.grid .product-media {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: clamp(132px, 19vw, 190px);
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  overflow: visible;
+  box-shadow: none;
+}
+.products.grid .product-media img {
+  width: min(70%, 158px);
+  height: 100%;
+  max-height: 158px;
+  aspect-ratio: 1 / 1;
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 27px;
+  background: var(--surface-solid);
+  object-fit: contain;
+  box-shadow: 0 5px 13px #76528a24, 0 1px 4px #76528a12;
+}
+.products.grid .heart {
+  top: 2px;
+  right: 2px;
+  width: 34px;
+  height: 34px;
+}
+.products.grid .heart svg {
+  width: 17px;
+  height: 17px;
+}
+.products.grid .product-info {
+  gap: 7px;
+  padding: 0 3px 2px;
+}
+.products.grid .product h3 {
+  min-height: 1.25em;
+  font-size: clamp(14px, 1.55vw, 17px);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.products.grid .price {
+  font-size: clamp(11px, 1.2vw, 14px);
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.products.grid .buy {
+  min-height: 42px;
+  margin-top: 3px;
+  padding: 9px 8px;
+  border-radius: 999px;
+  font-size: clamp(10px, 1.1vw, 12px);
+}
+.products.grid .buy-cart {
+  width: 16px;
+  height: 16px;
+}
+@media (max-width: 560px) {
+  .products.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .products.grid > .product { padding: 10px; gap: 8px; border-radius: 21px; }
+  .products.grid .product-media { height: clamp(112px, 34vw, 154px); }
+  .products.grid .product-media img { width: min(76%, 138px); max-height: 138px; padding: 7px; border-radius: 23px; }
+  .products.grid .heart { width: 30px; height: 30px; }
+  .products.grid .heart svg { width: 15px; height: 15px; }
+  .products.grid .product h3 { font-size: 13px; }
+  .products.grid .price { font-size: 10px; }
+  .products.grid .buy { min-height: 38px; padding: 8px 5px; font-size: 10px; }
+  .products.grid .buy-cart { width: 14px; height: 14px; }
+}
+@media (max-width: 360px) {
+  .products.grid { gap: 9px; }
+  .products.grid > .product { padding: 8px; }
+  .products.grid .product-media { height: 112px; }
+  .products.grid .product h3 { font-size: 12px; }
+  .products.grid .price { font-size: 9px; }
+  .products.grid .buy { font-size: 9px; }
+}
