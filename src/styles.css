@@ -973,3 +973,9 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   .products.grid .product-media > .heart { width: 24px; height: 24px; padding: 3px; }
   .products.grid .product-media > .heart svg { width: 13px; height: 13px; }
 }
+
+
+/* Slightly tighten the title-to-price spacing in grid product cards. */
+.products.grid .product-info {
+  gap: 3px;
+}
