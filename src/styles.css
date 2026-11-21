@@ -70,6 +70,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .dot { width:10px;height:10px;padding:0;border:1px solid #d8b8f4;border-radius:50%;background:#e6d3f9;cursor:pointer;transition:all .2s; }
 .dot.active { width:25px;border-radius:9px;background:var(--accent);border-color:var(--accent); }
 .promos { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:30px; }
+.promos { transform: translateY(-5px); }
 .promo { position:relative;min-height:145px;border:2px solid #fff;border-radius:24px;overflow:hidden;box-shadow:inset 0 0 0 1px #f1b5e2,0 5px 0 #e5d0fa,0 12px 22px #ba8bd51c; }
 .promo-pink { background:linear-gradient(145deg,#fbd8f1,#ffeaf8); }
 .promo-cream { background:linear-gradient(145deg,#fff7e5,#fcebd1);box-shadow:inset 0 0 0 1px #f3d29c,0 5px 0 #e5d0fa,0 12px 22px #ba8bd51c; }
