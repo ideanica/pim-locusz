@@ -988,3 +988,19 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 @media (max-width: 560px) {
   .carousel-stage { height: 197px; }
 }
+
+
+/* Fine-tune homepage banner and promo card heights. */
+.carousel-stage {
+  height: clamp(192px, calc(29vw - 13px), 257px);
+}
+.promos .promo {
+  min-height: 142px;
+}
+@media (min-width: 760px) {
+  .promos .promo { min-height: 172px; }
+}
+@media (max-width: 560px) {
+  .carousel-stage { height: 192px; }
+  .promos .promo { min-height: 119px; }
+}
