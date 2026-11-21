@@ -1004,3 +1004,9 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   .carousel-stage { height: 192px; }
   .promos .promo { min-height: 119px; }
 }
+
+
+/* Nudge the framed product photo down by 1px in grid cards. */
+.products.grid .product-media img {
+  transform: translateY(1px);
+}
