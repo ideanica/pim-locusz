@@ -1323,7 +1323,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .products .product-media > .product-category,
 .products .product-info > .product-category {
   background: #fff5fa !important;
-  border: 1px solid #ffc4e1 !important;
+  border: none !important;
   color: #d76da8 !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
@@ -1336,7 +1336,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 [data-theme="dark"] .products .product-media > .product-category,
 [data-theme="dark"] .products .product-info > .product-category {
   background: #58364f !important;
-  border-color: #805a87 !important;
+  border: none !important;
   color: #ffe0f3 !important;
   box-shadow: none !important;
 }
