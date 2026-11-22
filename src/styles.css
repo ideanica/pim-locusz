@@ -1349,3 +1349,34 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .products.grid .product-info {
   margin-top: 5px !important;
 }
+
+
+/* Compact two-line stock label for catalog cards. */
+.products .product-price-row .stock-status {
+  display: inline-flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1px;
+  max-width: 46%;
+  color: #b49add !important;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: right;
+  white-space: nowrap;
+}
+.products .product-price-row .stock-label {
+  color: #c2afe5;
+  font-size: 7px;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: lowercase;
+}
+.products .product-price-row .stock-value {
+  color: #a88bd7;
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1.1;
+}
