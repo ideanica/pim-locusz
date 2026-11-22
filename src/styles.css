@@ -1380,3 +1380,100 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   font-weight: 800;
   line-height: 1.1;
 }
+
+
+/* Horizontal catalog cards: category and favorite share the top row; stock sits above a full-width cart action. */
+.products.list .product-media > .heart { display: none; }
+.products.list .product-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto auto;
+  align-items: center;
+  align-content: center;
+  gap: 6px 8px;
+  min-width: 0;
+}
+.products.list .product-info .list-product-category {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  align-self: center;
+  margin: 0;
+  max-width: 100%;
+}
+.products.list .product-info .list-product-like {
+  display: inline-grid;
+  grid-column: 2;
+  grid-row: 1;
+  position: static;
+  place-items: center;
+  justify-self: end;
+  align-self: center;
+  width: 27px;
+  height: 27px;
+  padding: 4px;
+  flex: none;
+}
+.products.list .product-info .list-product-like svg {
+  width: 15px;
+  height: 15px;
+}
+.products.list .product-info h3 {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-width: 0;
+}
+.products.list .product-price-row {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-width: 0;
+}
+.products.list .product-price-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+.products.list .product-price-row .stock-status {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  max-width: none;
+  margin: 0;
+  white-space: nowrap;
+  font-size: 9px;
+}
+.products.list .product-price-row .stock-label,
+.products.list .product-price-row .stock-value {
+  font-size: 9px;
+  line-height: 1.2;
+}
+.products.list .buy {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  justify-self: stretch;
+  align-self: stretch;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+@media (max-width: 560px) {
+  .products.list .product-info { gap: 5px 7px; }
+  .products.list .product-info .list-product-like { width: 25px; height: 25px; }
+  .products.list .product-price-row .stock-status,
+  .products.list .product-price-row .stock-label,
+  .products.list .product-price-row .stock-value { font-size: 8px; }
+}
+@media (max-width: 360px) {
+  .products.list .product-info { gap: 4px 6px; }
+  .products.list .product-price-row { gap: 5px; }
+}
