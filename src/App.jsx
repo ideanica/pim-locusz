@@ -12,28 +12,35 @@ import { ShopArt } from './illustrations';
 import { CartIcon, ChevronIcon, SunIcon, GridIcon, HeartIcon, ListIcon, MoonIcon, SearchIcon, SparkleFour, StarFive, CategoryAllIcon, GamepadIcon, VoucherIcon, AppsIcon, PhoneCreditIcon, StreamingIcon, EducationIcon, EditingIcon, DesignIcon, MusicIcon, WalletIcon, MoreCategoryIcon } from './icons';
 
 const initialProducts = [
-  { id: 101, name: 'Roblox Premium', category: 'game', price: 45000, image: 'https://cdn.simpleicons.org/roblox/111111', soldCount: 128, stockStatus: 'Tersedia', variants: [{label:'Robux 400',price:45000},{label:'Robux 800',price:89000},{label:'Robux 1.700',price:179000}] },
-  { id: 102, name: 'Mobile Legends Diamonds', category: 'game', price: 16000, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/MobileIsLegends.png', soldCount: 246, stockStatus: 'Tersedia', variants: [{label:'86 Diamonds',price:16000},{label:'172 Diamonds',price:32000},{label:'257 Diamonds',price:47000},{label:'Weekly Diamond Pass',price:30000}] },
-  { id: 103, name: 'Free Fire Diamonds', category: 'game', price: 10000, image: 'https://cdn.simpleicons.org/garena/ED1C24', soldCount: 184, stockStatus: 'Tersedia', variants: [{label:'70 Diamonds',price:10000},{label:'140 Diamonds',price:20000},{label:'355 Diamonds',price:49000}] },
-  { id: 104, name: 'Valorant Points', category: 'game', price: 15000, image: 'https://cdn.simpleicons.org/valorant/FA4454', soldCount: 76, stockStatus: 'Terbatas', variants: [{label:'125 VP',price:15000},{label:'420 VP',price:49000},{label:'700 VP',price:79000}] },
-  { id: 105, name: 'Spotify Premium', category: 'musik', price: 22000, image: 'https://cdn.simpleicons.org/spotify/1DB954', soldCount: 312, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:22000},{label:'3 bulan',price:60000},{label:'6 bulan',price:115000},{label:'12 bulan',price:220000}] },
-  { id: 106, name: 'YouTube Music Premium', category: 'musik', price: 25000, image: 'https://cdn.simpleicons.org/youtubemusic/FF0000', soldCount: 93, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:25000},{label:'3 bulan',price:69000},{label:'12 bulan',price:260000}] },
-  { id: 107, name: 'Apple Music', category: 'musik', price: 30000, image: 'https://cdn.simpleicons.org/applemusic/FA243C', soldCount: 58, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:30000},{label:'3 bulan',price:85000},{label:'12 bulan',price:330000}] },
-  { id: 108, name: 'ChatGPT Plus', category: 'edukasi', price: 75000, image: 'https://cdn.simpleicons.org/openai/111111', soldCount: 142, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:75000},{label:'3 bulan',price:215000}] },
-  { id: 109, name: 'Claude Pro', category: 'edukasi', price: 85000, image: 'https://cdn.simpleicons.org/claude/D97757', soldCount: 41, stockStatus: 'Terbatas', variants: [{label:'1 bulan',price:85000},{label:'3 bulan',price:245000}] },
-  { id: 110, name: 'Google Gemini Advanced', category: 'edukasi', price: 79000, image: 'https://cdn.simpleicons.org/googlegemini/8E75B2', soldCount: 67, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:79000},{label:'3 bulan',price:225000}] },
-  { id: 111, name: 'Netflix Premium', category: 'streaming', price: 35000, image: 'https://cdn.simpleicons.org/netflix/E50914', soldCount: 205, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:35000},{label:'3 bulan',price:99000}] },
-  { id: 112, name: 'Disney+ Hotstar', category: 'streaming', price: 28000, image: 'https://cdn.simpleicons.org/disneyplus/113CCF', soldCount: 88, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:28000},{label:'3 bulan',price:79000}] },
-  { id: 113, name: 'Canva Pro', category: 'desain', price: 20000, image: 'https://cdn.simpleicons.org/canva/00C4CC', soldCount: 119, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:20000},{label:'3 bulan',price:55000},{label:'12 bulan',price:200000}] },
-  { id: 114, name: 'CapCut Pro', category: 'editing', price: 25000, image: 'https://cdn.simpleicons.org/capcut/111111', soldCount: 97, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:25000},{label:'3 bulan',price:69000}] },
-  { id: 115, name: 'Picsart Gold', category: 'editing', price: 18000, image: 'https://cdn.simpleicons.org/picsart/00B2FF', soldCount: 54, stockStatus: 'Terbatas', variants: [{label:'1 bulan',price:18000},{label:'3 bulan',price:49000}] },
+  { id: 101, name: 'Roblox Premium', category: 'game', price: 45000, image: 'https://drive.google.com/thumbnail?id=1CCGfutuBL1Me0g8iJ1AZWhcTXZyJazqX&sz=w1600', soldCount: 128, stockStatus: 'Tersedia', variants: [{label:'Robux 400',price:45000},{label:'Robux 800',price:89000},{label:'Robux 1.700',price:179000}] },
+  { id: 102, name: 'Mobile Legends Diamonds', category: 'game', price: 16000, image: 'https://drive.google.com/thumbnail?id=1m-Sjwh3yprDdYAZ_tl-EOqAuOyQnD1Qc&sz=w1600', soldCount: 246, stockStatus: 'Tersedia', variants: [{label:'86 Diamonds',price:16000},{label:'172 Diamonds',price:32000},{label:'257 Diamonds',price:47000},{label:'Weekly Diamond Pass',price:30000}] },
+  { id: 103, name: 'Free Fire Diamonds', category: 'game', price: 10000, image: 'https://drive.google.com/thumbnail?id=1pfJtQVGJ-qdcQyng9NtyF2Kslohi9DWb&sz=w1600', soldCount: 184, stockStatus: 'Tersedia', variants: [{label:'70 Diamonds',price:10000},{label:'140 Diamonds',price:20000},{label:'355 Diamonds',price:49000}] },
+  { id: 104, name: 'Valorant Points', category: 'game', price: 15000, image: 'https://drive.google.com/thumbnail?id=19DXwp5bai5nNWEvFQwVCcY3IVXoAtqf4&sz=w1600', soldCount: 76, stockStatus: 'Terbatas', variants: [{label:'125 VP',price:15000},{label:'420 VP',price:49000},{label:'700 VP',price:79000}] },
+  { id: 105, name: 'Spotify Premium', category: 'musik', price: 22000, image: 'https://drive.google.com/thumbnail?id=1CbT53nNHWMky_4PuPt7_bXOuGd7ljaue&sz=w1600', soldCount: 312, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:22000},{label:'3 bulan',price:60000},{label:'6 bulan',price:115000},{label:'12 bulan',price:220000}] },
+  { id: 106, name: 'YouTube Music Premium', category: 'musik', price: 25000, image: 'https://drive.google.com/thumbnail?id=1beeMH1IBH59we5ChjF3msXCnFBhd0PPk&sz=w1600', soldCount: 93, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:25000},{label:'3 bulan',price:69000},{label:'12 bulan',price:260000}] },
+  { id: 107, name: 'Apple Music', category: 'musik', price: 30000, image: 'https://drive.google.com/thumbnail?id=1NPmre9kpeaNMG_-cRqqe1bPPuqdFVclF&sz=w1600', soldCount: 58, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:30000},{label:'3 bulan',price:85000},{label:'12 bulan',price:330000}] },
+  { id: 108, name: 'ChatGPT Plus', category: 'edukasi', price: 75000, image: 'https://drive.google.com/thumbnail?id=1gLmfJOzoxn4dxtUZqWPf9pKcMoNiA71l&sz=w1600', soldCount: 142, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:75000},{label:'3 bulan',price:215000}] },
+  { id: 109, name: 'Claude Pro', category: 'edukasi', price: 85000, image: 'https://drive.google.com/thumbnail?id=1MO5Qhz31mVvHm2ksDUA39WIEnW9Jodbd&sz=w1600', soldCount: 41, stockStatus: 'Terbatas', variants: [{label:'1 bulan',price:85000},{label:'3 bulan',price:245000}] },
+  { id: 110, name: 'Google Gemini Advanced', category: 'edukasi', price: 79000, image: 'https://drive.google.com/thumbnail?id=1ILeYDIXeRVlq8-1IXMiQgl3ZMuK9vvLW&sz=w1600', soldCount: 67, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:79000},{label:'3 bulan',price:225000}] },
+  { id: 111, name: 'Netflix Premium', category: 'streaming', price: 35000, image: 'https://drive.google.com/thumbnail?id=10geXvRXcT-TIy_vwvs0joyynCRTk74AW&sz=w1600', soldCount: 205, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:35000},{label:'3 bulan',price:99000}] },
+  { id: 112, name: 'Disney+ Hotstar', category: 'streaming', price: 28000, image: 'https://drive.google.com/thumbnail?id=1VBOYOj3LI8NEm_vgXw8HnvgQK45FFosA&sz=w1600', soldCount: 88, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:28000},{label:'3 bulan',price:79000}] },
+  { id: 113, name: 'Canva Pro', category: 'desain', price: 20000, image: 'https://drive.google.com/thumbnail?id=1eZ-Sup_NTNNOm3LsO_rDbX-ASELCrnXz&sz=w1600', soldCount: 119, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:20000},{label:'3 bulan',price:55000},{label:'12 bulan',price:200000}] },
+  { id: 114, name: 'CapCut Pro', category: 'editing', price: 25000, image: 'https://drive.google.com/thumbnail?id=1htEgFgzv9Bp-IAN71_8lKnClyFH3Slh0&sz=w1600', soldCount: 97, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:25000},{label:'3 bulan',price:69000}] },
+  { id: 115, name: 'Picsart Gold', category: 'editing', price: 18000, image: '', soldCount: 54, stockStatus: 'Terbatas', variants: [{label:'1 bulan',price:18000},{label:'3 bulan',price:49000}] },
 ];
 const loadInitialProducts = () => {
   try {
     const saved = JSON.parse(localStorage.getItem('locusz-products') || 'null');
     const isOldPlaceholder = Array.isArray(saved) && saved.length === 3
       && saved.some((item) => ['Cute Bunny Plush', 'Pastel Tumbler', 'Cat Cushion'].includes(item.name));
-    return !Array.isArray(saved) || isOldPlaceholder ? initialProducts : saved;
+    if (!Array.isArray(saved) || isOldPlaceholder) return initialProducts;
+    const initialById = new Map(initialProducts.map((product) => [product.id, product]));
+    return saved.map((product) => {
+      const initial = initialById.get(product.id);
+      const hasLegacyImage = typeof product.image === 'string'
+        && /(?:cdn\\.simpleicons\\.org|commons\\.wikimedia\\.org)/i.test(product.image);
+      return initial && hasLegacyImage ? { ...product, image: initial.image } : product;
+    });
   } catch {
     return initialProducts;
   }
