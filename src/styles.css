@@ -1284,3 +1284,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 
 /* Keep the list-only category badge out of grid cards. */
 .products.grid .product-info .list-product-category { display: none; }
+
+
+/* Variant availability is only shown in horizontal/list product cards. */
+.products.grid .product-info .variant-count { display: none; }
