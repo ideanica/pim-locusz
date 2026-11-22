@@ -1,9 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { authClient } from './lib/auth-client.js';
 import './styles.css';
-import bunnyImg from './assets/product-bunny.png';
-import tumblerImg from './assets/product-tumbler.png';
-import catImg from './assets/product-cat.png';
 import cloudTopImg from './assets/cloud-top-left.webp';
 import cloudMainImg from './assets/cloud-main.webp';
 import cloudBottomLeftImg from './assets/cloud-bottom-left.webp';
@@ -15,10 +12,32 @@ import { ShopArt } from './illustrations';
 import { CartIcon, ChevronIcon, SunIcon, GridIcon, HeartIcon, ListIcon, MoonIcon, SearchIcon, SparkleFour, StarFive, CategoryAllIcon, GamepadIcon, VoucherIcon, AppsIcon, PhoneCreditIcon, StreamingIcon, EducationIcon, EditingIcon, DesignIcon, MusicIcon, WalletIcon, MoreCategoryIcon } from './icons';
 
 const initialProducts = [
-  { id: 1, name: 'Cute Bunny Plush', price: 25000, image: bunnyImg, variants: [{label:'1 bulan',price:25000},{label:'3 bulan',price:65000},{label:'6 bulan',price:120000},{label:'12 bulan',price:220000}] },
-  { id: 2, name: 'Pastel Tumbler', price: 18000, image: tumblerImg, variants: [{label:'1 bulan',price:18000},{label:'3 bulan',price:48000},{label:'6 bulan',price:90000},{label:'12 bulan',price:165000}] },
-  { id: 3, name: 'Cat Cushion', price: 30000, image: catImg, variants: [{label:'1 bulan',price:30000},{label:'3 bulan',price:80000},{label:'6 bulan',price:150000},{label:'12 bulan',price:275000}] },
+  { id: 101, name: 'Roblox Premium', category: 'game', price: 45000, image: 'https://cdn.simpleicons.org/roblox/111111', soldCount: 128, stockStatus: 'Tersedia', variants: [{label:'Robux 400',price:45000},{label:'Robux 800',price:89000},{label:'Robux 1.700',price:179000}] },
+  { id: 102, name: 'Mobile Legends Diamonds', category: 'game', price: 16000, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/MobileIsLegends.png', soldCount: 246, stockStatus: 'Tersedia', variants: [{label:'86 Diamonds',price:16000},{label:'172 Diamonds',price:32000},{label:'257 Diamonds',price:47000},{label:'Weekly Diamond Pass',price:30000}] },
+  { id: 103, name: 'Free Fire Diamonds', category: 'game', price: 10000, image: 'https://cdn.simpleicons.org/garena/ED1C24', soldCount: 184, stockStatus: 'Tersedia', variants: [{label:'70 Diamonds',price:10000},{label:'140 Diamonds',price:20000},{label:'355 Diamonds',price:49000}] },
+  { id: 104, name: 'Valorant Points', category: 'game', price: 15000, image: 'https://cdn.simpleicons.org/valorant/FA4454', soldCount: 76, stockStatus: 'Terbatas', variants: [{label:'125 VP',price:15000},{label:'420 VP',price:49000},{label:'700 VP',price:79000}] },
+  { id: 105, name: 'Spotify Premium', category: 'musik', price: 22000, image: 'https://cdn.simpleicons.org/spotify/1DB954', soldCount: 312, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:22000},{label:'3 bulan',price:60000},{label:'6 bulan',price:115000},{label:'12 bulan',price:220000}] },
+  { id: 106, name: 'YouTube Music Premium', category: 'musik', price: 25000, image: 'https://cdn.simpleicons.org/youtubemusic/FF0000', soldCount: 93, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:25000},{label:'3 bulan',price:69000},{label:'12 bulan',price:260000}] },
+  { id: 107, name: 'Apple Music', category: 'musik', price: 30000, image: 'https://cdn.simpleicons.org/applemusic/FA243C', soldCount: 58, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:30000},{label:'3 bulan',price:85000},{label:'12 bulan',price:330000}] },
+  { id: 108, name: 'ChatGPT Plus', category: 'edukasi', price: 75000, image: 'https://cdn.simpleicons.org/openai/111111', soldCount: 142, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:75000},{label:'3 bulan',price:215000}] },
+  { id: 109, name: 'Claude Pro', category: 'edukasi', price: 85000, image: 'https://cdn.simpleicons.org/claude/D97757', soldCount: 41, stockStatus: 'Terbatas', variants: [{label:'1 bulan',price:85000},{label:'3 bulan',price:245000}] },
+  { id: 110, name: 'Google Gemini Advanced', category: 'edukasi', price: 79000, image: 'https://cdn.simpleicons.org/googlegemini/8E75B2', soldCount: 67, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:79000},{label:'3 bulan',price:225000}] },
+  { id: 111, name: 'Netflix Premium', category: 'streaming', price: 35000, image: 'https://cdn.simpleicons.org/netflix/E50914', soldCount: 205, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:35000},{label:'3 bulan',price:99000}] },
+  { id: 112, name: 'Disney+ Hotstar', category: 'streaming', price: 28000, image: 'https://cdn.simpleicons.org/disneyplus/113CCF', soldCount: 88, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:28000},{label:'3 bulan',price:79000}] },
+  { id: 113, name: 'Canva Pro', category: 'desain', price: 20000, image: 'https://cdn.simpleicons.org/canva/00C4CC', soldCount: 119, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:20000},{label:'3 bulan',price:55000},{label:'12 bulan',price:200000}] },
+  { id: 114, name: 'CapCut Pro', category: 'editing', price: 25000, image: 'https://cdn.simpleicons.org/capcut/111111', soldCount: 97, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:25000},{label:'3 bulan',price:69000}] },
+  { id: 115, name: 'Picsart Gold', category: 'editing', price: 18000, image: 'https://cdn.simpleicons.org/picsart/00B2FF', soldCount: 54, stockStatus: 'Terbatas', variants: [{label:'1 bulan',price:18000},{label:'3 bulan',price:49000}] },
 ];
+const loadInitialProducts = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem('locusz-products') || 'null');
+    const isOldPlaceholder = Array.isArray(saved) && saved.length === 3
+      && saved.some((item) => ['Cute Bunny Plush', 'Pastel Tumbler', 'Cat Cushion'].includes(item.name));
+    return !Array.isArray(saved) || isOldPlaceholder ? initialProducts : saved;
+  } catch {
+    return initialProducts;
+  }
+};
 const initialSlides = [
   { title: 'Discover|the Best Deals!', caption: 'Shop smarter, live better', image: heroBagImg, tone: 'lavender' },
   { title: 'Little Things,|Big Happiness', caption: 'Find your everyday favorites', image: promoGiftImg, tone: 'pink' },
@@ -38,6 +57,7 @@ const normalizeStockStatus = (value) => {
 const rupiah = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n);
 
 const staticCategories = [
+  { id: 'game', label: 'Game', Icon: GamepadIcon },
   { id: 'streaming', label: 'Streaming', Icon: StreamingIcon },
   { id: 'edukasi', label: 'Edukasi', Icon: EducationIcon },
   { id: 'editing', label: 'Editing', Icon: EditingIcon },
@@ -206,7 +226,7 @@ export default function App() {
   const [showLoginPassword, setShowLoginPassword] = useState(false);
   const [loginBusy, setLoginBusy] = useState(false);
   const [loginError, setLoginError] = useState('');
-  const [products, setProducts] = useState(()=>JSON.parse(localStorage.getItem('locusz-products')||'null')||initialProducts);
+  const [products, setProducts] = useState(loadInitialProducts);
   const [slides, setSlides] = useState(()=>{try{const saved=JSON.parse(localStorage.getItem('locusz-slides')||'null');return Array.isArray(saved)?saved.map((item,i)=>({...initialSlides[i],...item,title:typeof item.title==='string'?item.title:initialSlides[i]?.title||''})):initialSlides;}catch{return initialSlides;}});
   const [adminTab,setAdminTab]=useState('products');
   const [selectedCategory,setSelectedCategory]=useState('all');
