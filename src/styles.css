@@ -1477,3 +1477,47 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   .products.list .product-info { gap: 4px 6px; }
   .products.list .product-price-row { gap: 5px; }
 }
+
+
+/* Horizontal cards: keep stock above the cart button on the right; align the button baseline with variant details. */
+.products.list .product-price-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: 8px;
+}
+.products.list .product-price-copy {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.products.list .product-actions {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 5px;
+  min-width: 0;
+}
+.products.list .product-price-row .stock-status {
+  align-self: flex-end;
+  margin: 0;
+}
+.products.list .product-actions .buy {
+  align-self: flex-end;
+  justify-self: end;
+  width: max-content;
+  min-width: 105px;
+  margin: 0;
+}
+@media (max-width: 560px) {
+  .products.list .product-price-row { gap: 6px; }
+  .products.list .product-actions .buy { min-width: 98px; }
+}
+@media (max-width: 360px) {
+  .products.list .product-actions .buy { min-width: 88px; }
+}
