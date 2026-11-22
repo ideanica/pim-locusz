@@ -1226,3 +1226,57 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 @media (max-width: 560px) {
   .products.list .product-info { row-gap: 6px; }
 }
+
+
+/* List-card category sits above the title; variant availability sits below the starting price. */
+.products.list .product-media > .product-category { display: none; }
+.products.list .product-info .list-product-category {
+  position: static;
+  display: inline-flex;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  align-self: start;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 0 1px;
+  padding: 4px 8px;
+  font-size: 9px;
+  line-height: 1.1;
+}
+.products.list .product-info h3 {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+.products.list .product-price-row {
+  grid-column: 1;
+  grid-row: 3;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.products.list .product-price-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+.products.list .product-price-copy .price { line-height: 1.25; }
+.products.list .variant-count {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.products.list .product-price-row .stock-status { margin-top: 2px; }
+.products.list .buy {
+  grid-column: 2;
+  grid-row: 3;
+  align-self: center;
+}
+@media (max-width: 560px) {
+  .products.list .product-info .list-product-category { padding: 3px 7px; font-size: 8px; }
+  .products.list .variant-count { font-size: 8px; }
+}
