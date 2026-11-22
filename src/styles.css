@@ -1340,12 +1340,28 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 }
 
 
-/* Apply the exact favorite-button glass surface to every product category badge in both grid and list cards. */
+/* Give category badges a clearly visible lavender-pink fill in both grid and list cards. */
 .products .product-category,
 .products .product-media > .product-category,
 .products .product-info > .product-category {
-  background: #fff9 !important;
-  border: 1px solid #ffffffd9 !important;
-  backdrop-filter: blur(6px) !important;
-  -webkit-backdrop-filter: blur(6px) !important;
+  background: linear-gradient(120deg, #ffe0f1 0%, #eadfff 100%) !important;
+  border: 1px solid #e5b9e8 !important;
+  color: #914f9d !important;
+  box-shadow: 0 2px 7px rgba(164, 105, 177, 0.16) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.products .product-category .product-category-icon {
+  color: #b45f9f !important;
+}
+[data-theme="dark"] .products .product-category,
+[data-theme="dark"] .products .product-media > .product-category,
+[data-theme="dark"] .products .product-info > .product-category {
+  background: linear-gradient(120deg, #58364f 0%, #44365f 100%) !important;
+  border-color: #805a87 !important;
+  color: #ffe0f3 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+}
+[data-theme="dark"] .products .product-category .product-category-icon {
+  color: #f3add9 !important;
 }
