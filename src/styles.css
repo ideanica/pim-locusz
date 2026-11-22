@@ -1619,3 +1619,54 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
     flex-basis: 9px;
   }
 }
+
+
+/* Catalog grid cards: reduce the product photo while preserving its surrounding media space. */
+.products.grid .product-media img {
+  width: 88px;
+  height: 88px;
+  max-width: 88px;
+  max-height: 88px;
+}
+@media (max-width: 560px) {
+  .products.grid .product-media img {
+    width: 78px;
+    height: 78px;
+    max-width: 78px;
+    max-height: 78px;
+  }
+}
+@media (max-width: 360px) {
+  .products.grid .product-media img {
+    width: 70px;
+    height: 70px;
+    max-width: 70px;
+    max-height: 70px;
+  }
+}
+
+/* Catalog column/list cards: reduce the photo inside the existing square media frame. */
+.products.list .product-media img {
+  width: 88px;
+  height: 88px;
+  max-width: 88px;
+  max-height: 88px;
+  margin: auto;
+  padding: 6px;
+}
+@media (max-width: 560px) {
+  .products.list .product-media img {
+    width: 76px;
+    height: 76px;
+    max-width: 76px;
+    max-height: 76px;
+  }
+}
+@media (max-width: 360px) {
+  .products.list .product-media img {
+    width: 64px;
+    height: 64px;
+    max-width: 64px;
+    max-height: 64px;
+  }
+}
