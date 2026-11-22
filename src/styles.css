@@ -1555,3 +1555,14 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
     top: 7px;
   }
 }
+
+
+/* Grid catalog: align the category badge and favorite button along the same top edge. */
+.products.grid .product-media > .product-category {
+  top: 0;
+}
+@media (max-width: 560px) {
+  .products.grid .product-media > .product-category {
+    top: 0;
+  }
+}
