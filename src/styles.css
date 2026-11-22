@@ -1280,3 +1280,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   .products.list .product-info .list-product-category { padding: 3px 7px; font-size: 8px; }
   .products.list .variant-count { font-size: 8px; }
 }
+
+
+/* Keep the list-only category badge out of grid cards. */
+.products.grid .product-info .list-product-category { display: none; }
