@@ -1338,3 +1338,14 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
+
+
+/* Apply the exact favorite-button glass surface to every product category badge in both grid and list cards. */
+.products .product-category,
+.products .product-media > .product-category,
+.products .product-info > .product-category {
+  background: #fff9 !important;
+  border: 1px solid #ffffffd9 !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+}
