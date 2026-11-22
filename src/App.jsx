@@ -35,11 +35,17 @@ const loadInitialProducts = () => {
       && saved.some((item) => ['Cute Bunny Plush', 'Pastel Tumbler', 'Cat Cushion'].includes(item.name));
     if (!Array.isArray(saved) || isOldPlaceholder) return initialProducts;
     const initialById = new Map(initialProducts.map((product) => [product.id, product]));
+    const seededImageUrls = new Set(initialProducts.map((product) => product.image).filter(Boolean));
     return saved.map((product) => {
       const initial = initialById.get(product.id);
       const hasLegacyImage = typeof product.image === 'string'
         && /(?:cdn\\.simpleicons\\.org|commons\\.wikimedia\\.org)/i.test(product.image);
-      return initial && hasLegacyImage ? { ...product, image: initial.image } : product;
+      // Re-align known catalog seed images by product ID. This repairs older
+      // localStorage data where the correct Drive links were assigned to the wrong products.
+      const hasSeededCatalogImage = seededImageUrls.has(product.image);
+      return initial && (hasLegacyImage || hasSeededCatalogImage)
+        ? { ...product, image: initial.image }
+        : product;
     });
   } catch {
     return initialProducts;
