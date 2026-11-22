@@ -1566,3 +1566,28 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
     top: 0;
   }
 }
+
+
+/* Grid catalog: slightly reduce the square product-photo frame without changing the media area. */
+.products.grid .product-media img {
+  width: 96px;
+  height: 96px;
+  max-width: 96px;
+  max-height: 96px;
+}
+@media (max-width: 560px) {
+  .products.grid .product-media img {
+    width: 86px;
+    height: 86px;
+    max-width: 86px;
+    max-height: 86px;
+  }
+}
+@media (max-width: 360px) {
+  .products.grid .product-media img {
+    width: 78px;
+    height: 78px;
+    max-width: 78px;
+    max-height: 78px;
+  }
+}
