@@ -1323,3 +1323,9 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   background: #fff9;
   border-color: #ffffffd9;
 }
+
+
+/* Add breathing room between the product photo frame and title in grid cards. */
+.products.grid .product-info {
+  margin-top: 6px;
+}
