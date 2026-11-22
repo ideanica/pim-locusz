@@ -1785,3 +1785,36 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
     font-size: 9px;
   }
 }
+
+/* Match product category badges to the Add to Cart button gradient. */
+.products .product-category,
+.products .product-media > .product-category,
+.products .product-info > .product-category {
+  background: linear-gradient(135deg, #f9b5dc, #d8b7fa) !important;
+  border: 0 !important;
+  color: #fff !important;
+  box-shadow: 0 2px 5px #e58bc822 !important;
+}
+.products .product-category .product-category-icon {
+  color: #fff !important;
+}
+[data-theme="dark"] .products .product-category,
+[data-theme="dark"] .products .product-media > .product-category,
+[data-theme="dark"] .products .product-info > .product-category {
+  background: linear-gradient(135deg, #f9b5dc, #d8b7fa) !important;
+  color: #fff !important;
+}
+[data-theme="dark"] .products .product-category .product-category-icon {
+  color: #fff !important;
+}
+
+/* Give column/list product photos the same framed treatment as grid-card photos. */
+.products.list .product-media img {
+  display: block;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 23px;
+  background: var(--surface);
+  object-fit: contain;
+  box-shadow: 0 5px 13px #76528a24, 0 1px 4px #76528a12;
+}
