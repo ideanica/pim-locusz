@@ -1591,3 +1591,31 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
     max-height: 78px;
   }
 }
+
+
+/* Ensure the category icon is visibly rendered inside the grid-card category badge. */
+.products.grid .product-media > .product-category .product-category-icon {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+.products.grid .product-media > .product-category .product-category-icon svg {
+  display: block !important;
+  visibility: visible !important;
+  width: 100%;
+  height: 100%;
+  flex: none;
+}
+@media (max-width: 560px) {
+  .products.grid .product-media > .product-category .product-category-icon {
+    width: 9px;
+    height: 9px;
+    flex-basis: 9px;
+  }
+}
