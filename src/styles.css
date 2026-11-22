@@ -1329,3 +1329,12 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .products.grid .product-info {
   margin-top: 6px;
 }
+
+
+/* Force the grid category pill to use the same translucent glass treatment as the favorite button. */
+.products.grid .product-media > .product-category {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
