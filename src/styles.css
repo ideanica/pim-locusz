@@ -1345,7 +1345,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 }
 
 
-/* Add exactly 1px of breathing room between the grid photo frame and product title. */
+/* Increase the visible breathing room between the grid photo frame and product title. */
 .products.grid .product-info {
-  margin-top: 1px;
+  margin-top: 5px !important;
 }
