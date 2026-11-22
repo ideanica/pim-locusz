@@ -1525,3 +1525,33 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 
 /* Grid cards use the heart over the product image only; hide the list-view duplicate. */
 .products.grid .product-info .list-product-like { display: none !important; }
+
+
+/* Grid cards: compact title-to-price spacing and align category badge with the heart control. */
+.products.grid .product-info .product-price-row {
+  margin-top: -6px;
+}
+.products.grid .product-media > .product-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  top: 8px;
+  min-height: 18px;
+  padding: 4px 7px;
+}
+.products.grid .product-media > .product-category .product-category-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 10px;
+}
+.products.grid .product-media > .heart {
+  top: 0;
+}
+@media (max-width: 560px) {
+  .products.grid .product-media > .product-category {
+    top: 7px;
+  }
+}
