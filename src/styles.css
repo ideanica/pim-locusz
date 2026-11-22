@@ -1288,3 +1288,12 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 
 /* Variant availability is only shown in horizontal/list product cards. */
 .products.grid .product-info .variant-count { display: none; }
+
+
+/* Grid catalog: lower the product photo frame and tighten title-to-price spacing. */
+.products.grid .product-media img {
+  transform: translateY(10px);
+}
+.products.grid .product-info {
+  row-gap: 4px;
+}
