@@ -1290,10 +1290,13 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .products.grid .product-info .variant-count { display: none; }
 
 
-/* Grid catalog: lower the product photo frame and tighten title-to-price spacing. */
+/* Grid catalog: further lower the photo frame and bring the title closer to its price. */
 .products.grid .product-media img {
-  transform: translateY(10px);
+  transform: translateY(14px);
 }
 .products.grid .product-info {
   row-gap: 4px;
+}
+.products.grid .product-info h3 {
+  transform: translateY(3px);
 }
