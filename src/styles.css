@@ -1726,3 +1726,34 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
     min-width: 74px;
   }
 }
+
+
+/* Column/list catalog: reduce the photo frame and matching grid column by another 4px. */
+.products.list .product {
+  grid-template-columns: 104px minmax(0, 1fr);
+}
+.products.list .product-media {
+  width: 104px;
+  height: 104px;
+  min-width: 104px;
+}
+@media (max-width: 560px) {
+  .products.list .product {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+  .products.list .product-media {
+    width: 80px;
+    height: 80px;
+    min-width: 80px;
+  }
+}
+@media (max-width: 360px) {
+  .products.list .product {
+    grid-template-columns: 70px minmax(0, 1fr);
+  }
+  .products.list .product-media {
+    width: 70px;
+    height: 70px;
+    min-width: 70px;
+  }
+}
