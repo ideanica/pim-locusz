@@ -1829,46 +1829,32 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 }
 
 
-/* Binder-style purchase guide and bookmark-style discount shortcut. */
-.promos { align-items:stretch; }
-.promo-guide { min-height:172px; padding:17px 16px 13px 34px; overflow:hidden; border:1px solid #e8d5f1; border-radius:15px 21px 21px 15px; background:linear-gradient(110deg,#f4eafa 0%,#fffafd 12%,#fffafd 100%); box-shadow:inset 0 0 0 1px #fff,0 5px 0 #e5d0fa,0 12px 22px #ba8bd51c; }
-.binder-rings { position:absolute; z-index:3; inset:0 auto 0 0; width:24px; display:flex; flex-direction:column; justify-content:space-evenly; align-items:center; padding:10px 0; background:linear-gradient(90deg,#e5d7ee,#f8effb 65%,#eee2f4); border-right:1px solid #ddcce8; }
-.binder-rings i { display:block; width:13px; height:7px; border:2px solid #b9a5c8; border-left-color:#8f79a5; border-radius:5px; background:#fff; box-shadow:1px 1px 2px #8b6e9a30; }
-.guide-copy { position:relative; inset:auto; width:100%; }
-.guide-copy .promo-kicker { color:#a477b5; }
-.guide-copy h2 { color:#7951a0; font-size:21px; }
-.guide-copy ol { margin:7px 0 0; padding-left:16px; color:#806b8d; font-size:9px; font-weight:700; line-height:1.45; }
-.guide-stamp { position:absolute; right:13px; top:12px; color:#d6b3e6; font-size:21px; }
-.promo-discount { min-height:172px; padding:17px 18px; border:1px solid #f1c9e4; border-radius:21px; background:linear-gradient(145deg,#fbd8f1,#ffeaf8 70%,#fff4fb); box-shadow:inset 0 0 0 1px #fff9,0 5px 0 #e5d0fa,0 12px 22px #ba8bd51c; cursor:pointer; transition:transform .2s ease,box-shadow .2s ease; }
-.promo-discount:hover { transform:translateY(-3px); box-shadow:inset 0 0 0 1px #fff9,0 7px 0 #e5d0fa,0 15px 25px #ba8bd52b; }
-.promo-discount:focus-visible { outline:3px solid #bd8ff2; outline-offset:4px; }
-.bookmark-tab { position:absolute; top:-1px; right:22px; width:25px; height:48px; background:linear-gradient(180deg,#c58ce9,#a875d3); clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%); filter:drop-shadow(0 2px 2px #7d55a344); }
-.promo-discount > .promo-kicker { margin-top:18px; color:#a35e9c; }
-.discount-copy { position:relative; inset:auto; width:85%; }
-.discount-copy h2 { color:#7948bd; font-size:25px; }
-.discount-copy p { max-width:230px; color:#876b91; font-size:10px; }
-.discount-cta { display:inline-flex; align-items:center; gap:8px; margin-top:9px; color:#a34e91; font-size:10px; font-weight:900; }
-.discount-cta b { display:grid; place-items:center; width:22px; height:22px; border-radius:50%; background:#fff; color:#b66bc2; box-shadow:0 2px 6px #d58fc533; }
-.discount-spark { position:absolute; right:18%; bottom:17px; color:#fff; font-size:25px; text-shadow:0 2px 8px #d88bc7; }
-.discount-admin-toggle { display:flex; align-items:center; gap:10px; margin:12px 0; padding:12px; border:1px solid var(--border); border-radius:12px; background:var(--surface); }
-.discount-admin-toggle input { width:17px; height:17px; accent-color:#c17bcf; }
-.discount-admin-toggle span { display:flex; flex-direction:column; gap:3px; }
-.discount-admin-toggle b { color:var(--text); font-size:12px; }
-.discount-admin-toggle small { color:var(--muted); font-size:10px; }
-@media (max-width:560px) {
- .promo-guide,.promo-discount { min-height:145px; padding:12px 10px 10px 28px; border-radius:15px; }
- .binder-rings { width:20px; }
- .binder-rings i { width:11px; height:6px; }
- .guide-copy h2 { font-size:16px; }
- .guide-copy ol { margin-top:5px; padding-left:14px; font-size:7px; line-height:1.4; }
- .guide-stamp { right:8px; top:8px; font-size:16px; }
- .promo-discount { padding:10px 11px; }
- .promo-discount > .promo-kicker { margin-top:15px; font-size:7px; }
- .discount-copy { width:100%; }
- .discount-copy h2 { font-size:17px; }
- .discount-copy p { max-width:135px; margin-top:4px; font-size:8px; }
- .discount-cta { margin-top:6px; gap:5px; font-size:8px; }
- .discount-cta b { width:18px; height:18px; }
- .bookmark-tab { right:15px; width:19px; height:37px; }
- .discount-spark { right:10%; bottom:10px; font-size:18px; }
+
+/* Preserve the original promo-card silhouettes, adding only binder/bookmark details. */
+.promo-guide { cursor:pointer; }
+.promo-guide:focus-visible,.promo-discount:focus-visible { outline:3px solid #bd8ff2; outline-offset:4px; }
+.binder-rings { position:absolute; z-index:3; inset:0 auto 0 0; width:21px; display:flex; flex-direction:column; justify-content:space-evenly; align-items:center; padding:9px 0; background:linear-gradient(90deg,#e5d7ee,#f8effb 65%,#eee2f4); border-right:1px solid #ddcce8; }
+.binder-rings i { display:block; width:12px; height:7px; border:2px solid #b9a5c8; border-left-color:#8f79a5; border-radius:5px; background:#fff; box-shadow:1px 1px 2px #8b6e9a30; }
+.promo-guide .promo-copy { left:31px; width:58%; }
+.promo-discount { cursor:pointer; transition:transform .2s ease,box-shadow .2s ease; }
+.promo-discount:hover { transform:translateY(-2px); }
+.bookmark-tab { position:absolute; z-index:3; top:-1px; right:22px; width:24px; height:43px; background:linear-gradient(180deg,#c58ce9,#a875d3); clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%); filter:drop-shadow(0 2px 2px #7d55a344); }
+.promo-discount .promo-copy { width:65%; }
+.guide-modal { width:min(100%,520px); }
+.guide-modal-heading h2 { margin:5px 0 4px; color:var(--text); font-family:'Baloo 2',cursive; font-size:25px; }
+.guide-modal-heading p { margin:0; color:var(--muted); font-size:12px; line-height:1.5; }
+.guide-steps { display:grid; gap:12px; margin:20px 0; padding:0; list-style:none; }
+.guide-steps li { display:flex; align-items:flex-start; gap:12px; }
+.guide-steps li > span { flex:0 0 34px; display:grid; place-items:center; width:34px; height:34px; border-radius:11px; background:linear-gradient(135deg,#f9d7ec,#e7d8fb); color:#8c5eae; font-size:11px; font-weight:900; }
+.guide-steps b { display:block; color:var(--text); font-size:13px; }
+.guide-steps p { margin:3px 0 0; color:var(--muted); font-size:11px; line-height:1.5; }
+.guide-modal-action { width:100%; justify-content:center; }
+@media(max-width:560px) {
+ .binder-rings { width:17px; }
+ .binder-rings i { width:10px; height:6px; }
+ .promo-guide .promo-copy { left:25px; width:65%; }
+ .bookmark-tab { right:14px; width:19px; height:36px; }
+ .guide-modal { padding:19px; }
+ .guide-modal-heading h2 { font-size:21px; }
+ .guide-steps { gap:10px; margin:16px 0; }
 }
