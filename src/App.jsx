@@ -231,6 +231,39 @@ function LoadingScreen({ assets, onComplete }) {
 }
 
 
+
+async function prepareTestimonialPhoto(file) {
+  if (!file) return '';
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) throw new Error('Gunakan foto JPG, PNG, atau WEBP.');
+  if (file.size > 5 * 1024 * 1024) throw new Error('Ukuran foto maksimal 5 MB.');
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    const image = await new Promise((resolve, reject) => {
+      const element = new window.Image();
+      element.onload = () => resolve(element);
+      element.onerror = () => reject(new Error('Foto tidak dapat dibaca.'));
+      element.src = objectUrl;
+    });
+    const scale = Math.min(1, 1200 / Math.max(image.naturalWidth, image.naturalHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('Browser tidak mendukung pemrosesan foto.');
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    let dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+    let byteLength = Math.ceil((dataUrl.length - dataUrl.indexOf(',') - 1) * 0.75);
+    if (byteLength > 700 * 1024) {
+      dataUrl = canvas.toDataURL('image/jpeg', 0.62);
+      byteLength = Math.ceil((dataUrl.length - dataUrl.indexOf(',') - 1) * 0.75);
+    }
+    if (byteLength > 700 * 1024) throw new Error('Foto terlalu besar setelah dikompres. Pilih foto lain.');
+    return dataUrl;
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
+}
+
 export default function App() {
   const [query, setQuery] = useState('');
   const { data: authSession, isPending: authPending } = authClient.useSession();
@@ -244,10 +277,18 @@ export default function App() {
   const [slides, setSlides] = useState(()=>{try{const saved=JSON.parse(localStorage.getItem('locusz-slides')||'null');return Array.isArray(saved)?saved.map((item,i)=>({...initialSlides[i],...item,title:typeof item.title==='string'?item.title:initialSlides[i]?.title||''})):initialSlides;}catch{return initialSlides;}});
   const [adminTab,setAdminTab]=useState('products');
   const [testimonials, setTestimonials] = useState([]);
+  const [adminTestimonials, setAdminTestimonials] = useState([]);
   const [testimonialIndex, setTestimonialIndex] = useState(0);
   const [testimonialsLoading, setTestimonialsLoading] = useState(true);
+  const [testimonialAdminLoading, setTestimonialAdminLoading] = useState(false);
   const [editingTestimonial, setEditingTestimonial] = useState(null);
   const [testimonialSaving, setTestimonialSaving] = useState(false);
+  const [testimonialForm, setTestimonialForm] = useState({ name: '', rating: 5, message: '' });
+  const [testimonialPhotoData, setTestimonialPhotoData] = useState('');
+  const [testimonialPhotoPreview, setTestimonialPhotoPreview] = useState('');
+  const [testimonialConsent, setTestimonialConsent] = useState(false);
+  const [testimonialSending, setTestimonialSending] = useState(false);
+  const [testimonialSubmitted, setTestimonialSubmitted] = useState(false);
   const [selectedCategory,setSelectedCategory]=useState('all');
   const [showGuideModal,setShowGuideModal]=useState(false);
   const [categoryVisibility,setCategoryVisibility]=useState(()=>{
@@ -305,6 +346,27 @@ export default function App() {
     return () => { active = false; };
   }, []);
   useEffect(() => {
+    if (page !== 'admin' || adminTab !== 'testimonials' || !adminAccess) return undefined;
+    let active = true;
+    setTestimonialAdminLoading(true);
+    fetch('/api/testimonials?admin=1', { credentials: 'include', cache: 'no-store' })
+      .then(async (response) => {
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.message || 'Daftar testimoni admin gagal dimuat.');
+        return result;
+      })
+      .then((result) => {
+        if (active) setAdminTestimonials(Array.isArray(result?.testimonials) ? result.testimonials : []);
+      })
+      .catch((error) => {
+        if (active) setToast(error.message || 'Daftar testimoni admin gagal dimuat.');
+      })
+      .finally(() => {
+        if (active) setTestimonialAdminLoading(false);
+      });
+    return () => { active = false; };
+  }, [page, adminTab, adminAccess]);
+  useEffect(() => {
     localStorage.setItem('pim-locusz-theme', theme);
     document.documentElement.dataset.theme = theme;
   }, [theme]);
@@ -342,6 +404,7 @@ export default function App() {
   const scrollToProducts = () => { document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   const goSlide = (index) => setSlide((index + slides.length) % slides.length);
   const goHome = () => { setPage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const goTestimonials = () => { setPage('testimonials'); setTestimonialSubmitted(false); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const goAdmin=()=>{if(adminAccess && authSession?.user){setPage('admin');}else if(authSession?.user){setToast('Akun ini tidak memiliki akses admin');}else{setLoginError('');setPage('login');}window.scrollTo({top:0,behavior:'smooth'});};
   const handleAdminLogin = async (event) => {
     event.preventDefault();
@@ -384,10 +447,76 @@ export default function App() {
     if (testimonials.length < 2) return;
     setTestimonialIndex((index) => (index + direction + testimonials.length) % testimonials.length);
   };
+
+  const refreshPublicTestimonials = async () => {
+    try {
+      const response = await fetch('/api/testimonials', { cache: 'no-store' });
+      if (!response.ok) throw new Error('Testimoni publik gagal diperbarui.');
+      const result = await response.json();
+      setTestimonials(Array.isArray(result?.testimonials) ? result.testimonials : []);
+      setTestimonialIndex(0);
+    } catch (error) {
+      setToast(error.message || 'Testimoni publik gagal diperbarui.');
+    }
+  };
+  const handlePublicTestimonialSubmit = async (event) => {
+    event.preventDefault();
+    const name = String(testimonialForm.name || '').trim();
+    const message = String(testimonialForm.message || '').trim();
+    const rating = Number(testimonialForm.rating);
+    if (!name || !message || !testimonialConsent) {
+      setToast('Lengkapi nama, testimoni, dan persetujuan publikasi.');
+      return;
+    }
+    setTestimonialSending(true);
+    try {
+      const response = await fetch('/api/testimonials', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ source: 'public', name, message, rating, photoData: testimonialPhotoData || '' }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message || 'Testimoni gagal dikirim.');
+      setTestimonialForm({ name: '', rating: 5, message: '' });
+      setTestimonialPhotoData('');
+      setTestimonialPhotoPreview('');
+      setTestimonialConsent(false);
+      setTestimonialSubmitted(true);
+      setToast('Testimoni berhasil dikirim untuk ditinjau admin.');
+    } catch (error) {
+      setToast(error.message || 'Testimoni gagal dikirim.');
+    } finally {
+      setTestimonialSending(false);
+    }
+  };
+  const handlePublicTestimonialPhoto = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    try {
+      const dataUrl = await prepareTestimonialPhoto(file);
+      setTestimonialPhotoData(dataUrl);
+      setTestimonialPhotoPreview(dataUrl);
+    } catch (error) {
+      setToast(error.message || 'Foto gagal diproses.');
+    }
+  };
+  const handleAdminTestimonialPhoto = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    try {
+      const dataUrl = await prepareTestimonialPhoto(file);
+      setEditingTestimonial((current) => ({ ...current, photoData: dataUrl, photoPreview: dataUrl, photoChanged: true }));
+    } catch (error) {
+      setToast(error.message || 'Foto gagal diproses.');
+    }
+  };
   const saveTestimonial = async () => {
     const name = String(editingTestimonial?.name || '').trim();
     const message = String(editingTestimonial?.message || '').trim();
     const rating = Number(editingTestimonial?.rating);
+    const status = editingTestimonial?.status || 'approved';
     if (!name || !message) {
       setToast('Nama dan isi testimoni wajib diisi');
       return;
@@ -399,19 +528,21 @@ export default function App() {
     setTestimonialSaving(true);
     try {
       const isEditing = editingTestimonial.id != null;
+      const payload = { ...(isEditing ? { id: editingTestimonial.id } : {}), name, message, rating, status };
+      if (editingTestimonial.photoChanged) payload.photoData = editingTestimonial.photoData || '';
       const response = await fetch('/api/testimonials', {
         method: isEditing ? 'PATCH' : 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...(isEditing ? { id: editingTestimonial.id } : {}), name, message, rating }),
+        body: JSON.stringify(payload),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.message || 'Testimoni gagal disimpan.');
-      setTestimonials((items) => isEditing
+      setAdminTestimonials((items) => isEditing
         ? items.map((item) => String(item.id) === String(result.testimonial.id) ? result.testimonial : item)
         : [result.testimonial, ...items]);
-      setTestimonialIndex(0);
       setEditingTestimonial(null);
+      await refreshPublicTestimonials();
       setToast('Testimoni berhasil disimpan');
     } catch (error) {
       setToast(error.message || 'Testimoni gagal disimpan.');
@@ -419,8 +550,25 @@ export default function App() {
       setTestimonialSaving(false);
     }
   };
+  const changeTestimonialStatus = async (item, status) => {
+    try {
+      const response = await fetch('/api/testimonials', {
+        method: 'PATCH',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: item.id, name: item.name, message: item.message, rating: item.rating, status }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message || 'Status testimoni gagal diubah.');
+      setAdminTestimonials((items) => items.map((current) => String(current.id) === String(item.id) ? result.testimonial : current));
+      await refreshPublicTestimonials();
+      setToast(status === 'approved' ? 'Testimoni dipublikasikan' : status === 'rejected' ? 'Testimoni ditolak' : 'Testimoni disembunyikan');
+    } catch (error) {
+      setToast(error.message || 'Status testimoni gagal diubah.');
+    }
+  };
   const deleteTestimonial = async (id) => {
-    if (!window.confirm('Hapus testimoni ini?')) return;
+    if (!window.confirm('Hapus testimoni ini secara permanen?')) return;
     try {
       const response = await fetch('/api/testimonials', {
         method: 'DELETE',
@@ -430,16 +578,17 @@ export default function App() {
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.message || 'Testimoni gagal dihapus.');
-      setTestimonials((items) => items.filter((item) => String(item.id) !== String(id)));
-      setTestimonialIndex(0);
+      setAdminTestimonials((items) => items.filter((item) => String(item.id) !== String(id)));
       if (String(editingTestimonial?.id) === String(id)) setEditingTestimonial(null);
+      await refreshPublicTestimonials();
       setToast('Testimoni berhasil dihapus');
     } catch (error) {
       setToast(error.message || 'Testimoni gagal dihapus.');
     }
   };
 
-  const Header = () => <header className="topbar"><button className="brand-mark brand-button" onClick={goHome}><SparkleFour color="#fff" outline="#c18cf0" /><span>locusz</span></button><div className="top-actions"><button className="admin-shortcut" onClick={goAdmin} title="Admin panel">⚙</button><button className="icon-btn cart-btn" aria-label="Keranjang" onClick={goCart}><CartIcon className="icon" />{totalQty > 0 && <b>{totalQty}</b>}</button><button className={`theme-toggle ${theme === 'dark' ? 'is-dark' : ''}`} role="switch" aria-checked={theme === 'dark'} aria-label="Toggle dark mode" onClick={() => setTheme(t => t === 'dark' ? 'light' : 'dark')}><span className="theme-toggle-track"><span className="theme-toggle-thumb">{theme === 'dark' ? <MoonIcon /> : <SunIcon />}</span></span></button></div></header>;
+
+  const Header = () => <header className="topbar"><button className="brand-mark brand-button" onClick={goHome}><SparkleFour color="#fff" outline="#c18cf0" /><span>locusz</span></button><div className="top-actions"><button className="testimonials-shortcut" onClick={goTestimonials}>Testimoni</button><button className="admin-shortcut" onClick={goAdmin} title="Admin panel">⚙</button><button className="icon-btn cart-btn" aria-label="Keranjang" onClick={goCart}><CartIcon className="icon" />{totalQty > 0 && <b>{totalQty}</b>}</button><button className={`theme-toggle ${theme === 'dark' ? 'is-dark' : ''}`} role="switch" aria-checked={theme === 'dark'} aria-label="Toggle dark mode" onClick={() => setTheme(t => t === 'dark' ? 'light' : 'dark')}><span className="theme-toggle-track"><span className="theme-toggle-thumb">{theme === 'dark' ? <MoonIcon /> : <SunIcon />}</span></span></button></div></header>;
   const Breadcrumb = ({ current }) => <div className="crumb"><button onClick={goHome}>Home</button><span>›</span><b>{current}</b></div>;
   const Summary = ({ compact = false }) => <aside className={`order-summary ${compact ? 'compact' : ''}`}><h2>Ringkasan pesanan <span>♡</span></h2><div className="summary-lines"><div><span>Subtotal ({totalQty} item)</span><b>{rupiah(subtotal)}</b></div><div><span>Pengiriman</span><b>{rupiah(shipping)}</b></div></div><div className="summary-total"><span>Total pembayaran</span><strong>{rupiah(total)}</strong></div>{!compact && <p className="summary-note">♡ Gratis ongkir untuk pembelian di atas Rp150.000</p>}</aside>;
 
@@ -479,9 +628,10 @@ export default function App() {
           ) : (
             <>
               <div className="promo-copy testimonial-empty"><span className="promo-kicker">CUSTOMER STORIES</span><h2>Testimoni<br/>Pelanggan</h2><p>Belum ada cerita pelanggan. Jadilah yang pertama berbagi pengalaman!</p></div>
-              <a className="promo-arrow" href={`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent('Halo Admin Locusz! Saya ingin mengirimkan testimoni tentang pengalaman berbelanja.')}`} target="_blank" rel="noopener noreferrer" aria-label="Kirim testimoni melalui WhatsApp"><ChevronIcon/></a>
+
             </>
           )}
+          <button type="button" className="promo-arrow" onClick={goTestimonials} aria-label="Buka halaman testimoni"><ChevronIcon/></button>
         </article>
       </section>
       <section className="catalog-section"><div className="catalog-search-row"><label className="search"><SparkleFour className="search-star" color="#ffde86" outline="#f6c25f" /><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search for products..." aria-label="Cari produk" /><SearchIcon className="search-icon" /></label><div className="view-switch"><button className={view==='grid'?'view-btn selected':'view-btn'} onClick={()=>setView('grid')} aria-label="Tampilan kisi"><GridIcon /></button><button className={view==='list'?'view-btn selected':'view-btn'} onClick={()=>setView('list')} aria-label="Tampilan daftar"><ListIcon /></button></div></div><nav className="category-bar" aria-label="Kategori produk">
@@ -504,6 +654,56 @@ export default function App() {
         </div>
       </footer>
     </>}
+
+    {page === 'testimonials' && <section className="testimonials-page flow-page">
+      <Breadcrumb current="Testimoni pelanggan"/>
+      <div className="page-heading testimonials-heading">
+        <span className="heading-kicker">REAL STORIES, REAL EXPERIENCES</span>
+        <h1>Cerita dari pelanggan <span>♡</span></h1>
+        <p>Pengalaman yang dibagikan pelanggan Locusz. Baca ulasan mereka atau ceritakan pengalamanmu sendiri.</p>
+      </div>
+      <div className="testimonials-layout">
+        <section className="testimonial-wall" aria-label="Daftar testimoni pelanggan">
+          <div className="testimonial-wall-heading"><div><span className="heading-kicker">CUSTOMER LOVE</span><h2>Ulasan pelanggan</h2></div><span className="testimonial-count">{testimonials.length} ulasan</span></div>
+          {testimonialsLoading ? <div className="testimonial-page-empty"><span>✧</span><b>Memuat testimoni...</b><p>Sebentar, kami sedang menyiapkan cerita pelanggan.</p></div> : testimonials.length ? (
+            <div className="testimonial-card-grid">
+              {testimonials.map((item) => <article className="testimonial-card" key={item.id}>
+                {item.photoUrl ? <a className="testimonial-photo" href={item.photoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Lihat foto dari ${item.name}`}><img src={item.photoUrl} alt={`Foto testimoni dari ${item.name}`} loading="lazy"/></a> : <div className="testimonial-photo-placeholder" aria-hidden="true"><span>♡</span><small>LOCUSZ CUSTOMER STORY</small></div>}
+                <div className="testimonial-card-body">
+                  <div className="testimonial-card-rating" aria-label={`Rating ${item.rating} dari 5`}>{'★'.repeat(Number(item.rating)||5)}<span>{'☆'.repeat(5-(Number(item.rating)||5))}</span></div>
+                  <blockquote>“{item.message}”</blockquote>
+                  <div className="testimonial-card-meta"><b>{item.name}</b><time>{item.createdAt ? new Date(item.createdAt).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}) : 'Pelanggan Locusz'}</time></div>
+                </div>
+              </article>)}
+            </div>
+          ) : <div className="testimonial-page-empty"><span>♡</span><b>Belum ada testimoni yang dipublikasikan</b><p>Jadilah salah satu pelanggan pertama yang berbagi pengalaman di sini.</p></div>}
+        </section>
+        <aside className="testimonial-form-panel">
+          <div className="testimonial-form-heading"><span className="testimonial-form-icon">✎</span><span className="heading-kicker">SHARE YOUR STORY</span><h2>Ceritakan pengalamanmu</h2><p>Ulasanmu membantu pelanggan lain mengenal layanan Locusz.</p></div>
+          {testimonialSubmitted ? <div className="testimonial-submit-success" role="status"><span>✓</span><b>Terima kasih sudah berbagi!</b><p>Testimoni berhasil dikirim dan sedang menunggu persetujuan admin sebelum ditampilkan kepada pengunjung.</p><button type="button" onClick={()=>setTestimonialSubmitted(false)}>Kirim testimoni lain</button></div> : (
+            <form className="testimonial-form" onSubmit={handlePublicTestimonialSubmit}>
+              <label>Nama tampilan<input type="text" maxLength={80} value={testimonialForm.name} onChange={event=>setTestimonialForm({...testimonialForm,name:event.target.value})} placeholder="Contoh: N***a" required/></label>
+              <label>Rating pengalaman<select value={testimonialForm.rating} onChange={event=>setTestimonialForm({...testimonialForm,rating:Number(event.target.value)})}><option value={5}>★★★★★  Sangat puas</option><option value={4}>★★★★☆  Puas</option><option value={3}>★★★☆☆  Cukup</option><option value={2}>★★☆☆☆  Kurang puas</option><option value={1}>★☆☆☆☆  Tidak puas</option></select></label>
+              <label>Ceritakan pengalamanmu<textarea rows={5} maxLength={300} value={testimonialForm.message} onChange={event=>setTestimonialForm({...testimonialForm,message:event.target.value})} placeholder="Apa yang paling kamu sukai dari pengalaman berbelanja di Locusz?" required/></label>
+              <small className="testimonial-char-count">{testimonialForm.message.length}/300 karakter</small>
+              <div className="testimonial-upload">
+                <span className="testimonial-upload-label">Foto pendukung <small>Opsional</small></span>
+                <label className="testimonial-upload-control" htmlFor="testimonial-photo">
+                  {testimonialPhotoPreview ? <><img src={testimonialPhotoPreview} alt="Preview foto testimoni"/><span><b>Ganti foto</b><small>JPG, PNG, WEBP</small></span></> : <><span className="testimonial-upload-plus">＋</span><span><b>Tambahkan foto</b><small>JPG, PNG, WEBP · Maks. 5 MB</small></span></>}
+                  <input id="testimonial-photo" type="file" accept="image/jpeg,image/png,image/webp" onChange={handlePublicTestimonialPhoto}/>
+                </label>
+                {testimonialPhotoPreview && <button className="testimonial-photo-remove" type="button" onClick={()=>{setTestimonialPhotoData('');setTestimonialPhotoPreview('');}}>Hapus foto</button>}
+              </div>
+              <label className="testimonial-consent"><input type="checkbox" checked={testimonialConsent} onChange={event=>setTestimonialConsent(event.target.checked)} required/><span>Saya menyetujui testimoni dan foto (jika ada) ditampilkan setelah ditinjau oleh admin.</span></label>
+              <button className="primary-action testimonial-submit" type="submit" disabled={testimonialSending}>{testimonialSending ? 'Mengirim testimoni...' : 'Kirim testimoni'} <span>♡</span></button>
+              <p className="testimonial-moderation-note">Setiap kiriman akan ditinjau terlebih dahulu sebelum dipublikasikan.</p>
+            </form>
+          )}
+        </aside>
+      </div>
+      <button type="button" className="continue-shopping testimonials-back" onClick={goHome}>← Kembali ke toko</button>
+    </section>}
+
     {page === 'login' && <section className="admin-login-page flow-page">
       <div className="login-card">
         <button className="login-back" type="button" onClick={goHome}>← Kembali ke toko</button>
@@ -553,22 +753,39 @@ export default function App() {
   </div>
   <p className="admin-category-note">Perubahan tersimpan otomatis pada browser ini dan langsung diterapkan ke katalog.</p>
 </div>}
-{adminTab==='testimonials' && <div className={`admin-content testimonial-admin-content ${editingTestimonial ? 'is-editing' : ''}`}>
-  <div className="admin-list">
-    <div className="admin-list-head"><h2>Testimoni pelanggan</h2><button type="button" className="admin-add" onClick={()=>setEditingTestimonial({id:null,name:'',message:'',rating:5})}>＋ Tambah testimoni</button></div>
-    <p className="admin-category-note">Tampilkan hanya ulasan pelanggan yang sudah mendapat izin untuk dipublikasikan. Nama yang digunakan sebaiknya nama tampilan.</p>
-    {testimonials.length ? testimonials.map((item)=><article className="admin-testimonial-row" key={item.id}><div><b>{item.name}</b><small><span className="admin-testimonial-stars">{'★'.repeat(Number(item.rating)||5)}</span> {item.message}</small></div><button type="button" onClick={()=>setEditingTestimonial({...item})}>Edit</button><button type="button" className="admin-delete" onClick={()=>deleteTestimonial(item.id)}>Hapus</button></article>) : <p className="admin-testimonial-empty">Belum ada testimoni. Tambahkan ulasan pelanggan yang sudah mendapat persetujuan untuk ditampilkan.</p>}
-  </div>
-  {editingTestimonial && <div className="admin-editor">
-    <div className="admin-list-head"><h2>{editingTestimonial.id != null ? 'Edit testimoni' : 'Testimoni baru'}</h2><button type="button" onClick={()=>setEditingTestimonial(null)} aria-label="Tutup editor">×</button></div>
+
+{adminTab==='testimonials' && <div className="testimonial-admin-panel">
+  <div className="testimonial-admin-intro"><div><span className="heading-kicker">CUSTOMER STORIES</span><h2>Kelola testimoni</h2><p>Tinjau kiriman pelanggan, publikasikan ulasan yang layak ditampilkan, atau sembunyikan dan hapus testimoni.</p></div><button type="button" className="admin-add" onClick={()=>setEditingTestimonial({id:null,name:'',message:'',rating:5,status:'approved',photoData:'',photoPreview:'',photoChanged:false})}>＋ Tambah testimoni</button></div>
+  {testimonialAdminLoading ? <p className="admin-testimonial-empty">Memuat daftar testimoni...</p> : adminTestimonials.length ? <div className="testimonial-admin-list">
+    {adminTestimonials.map(item=><article className="testimonial-admin-card" key={item.id}>
+      {item.photoUrl ? <img className="testimonial-admin-thumb" src={item.photoUrl} alt="" loading="lazy"/> : <div className="testimonial-admin-thumb testimonial-admin-thumb-empty">♡</div>}
+      <div className="testimonial-admin-card-copy"><div className="testimonial-admin-name-row"><b>{item.name}</b><span className={`testimonial-status status-${item.status}`}>{item.status==='approved'?'Dipublikasikan':item.status==='rejected'?'Ditolak':'Menunggu'}</span></div><div className="admin-testimonial-stars">{'★'.repeat(Number(item.rating)||5)}</div><p>{item.message}</p></div>
+      <div className="testimonial-admin-actions">
+        {item.status!=='approved' && <button type="button" className="testimonial-approve" onClick={()=>changeTestimonialStatus(item,'approved')}>Setujui</button>}
+        {item.status==='approved' && <button type="button" className="testimonial-hide" onClick={()=>changeTestimonialStatus(item,'pending')}>Sembunyikan</button>}
+        <button type="button" onClick={()=>setEditingTestimonial({...item,photoData:'',photoPreview:item.photoUrl||'',photoChanged:false})}>Edit</button>
+        <button type="button" className="admin-delete" onClick={()=>deleteTestimonial(item.id)}>Hapus</button>
+      </div>
+    </article>)}
+  </div> : <p className="admin-testimonial-empty">Belum ada kiriman testimoni. Testimoni yang dikirim dari halaman publik akan muncul di sini untuk ditinjau.</p>}
+  {editingTestimonial && <div className="admin-editor testimonial-admin-editor">
+    <div className="admin-list-head"><h2>{editingTestimonial.id != null ? 'Edit testimoni' : 'Tambah testimoni'}</h2><button type="button" onClick={()=>setEditingTestimonial(null)} aria-label="Tutup editor">×</button></div>
     <label>Nama tampilan pelanggan<input maxLength={80} value={editingTestimonial.name} onChange={event=>setEditingTestimonial({...editingTestimonial,name:event.target.value})} placeholder="Contoh: N***a"/></label>
     <label>Rating<select value={editingTestimonial.rating} onChange={event=>setEditingTestimonial({...editingTestimonial,rating:Number(event.target.value)})}>{[5,4,3,2,1].map(value=><option key={value} value={value}>{value} dari 5 bintang</option>)}</select></label>
     <label>Isi testimoni<textarea rows={4} maxLength={300} value={editingTestimonial.message} onChange={event=>setEditingTestimonial({...editingTestimonial,message:event.target.value})} placeholder="Tulis ulasan pelanggan..."/></label>
     <small className="admin-help">{String(editingTestimonial.message || '').length}/300 karakter</small>
+    <label>Status publikasi<select value={editingTestimonial.status||'approved'} onChange={event=>setEditingTestimonial({...editingTestimonial,status:event.target.value})}><option value="pending">Menunggu</option><option value="approved">Dipublikasikan</option><option value="rejected">Ditolak</option></select></label>
+    <div className="testimonial-upload">
+      <span className="testimonial-upload-label">Foto testimoni <small>Opsional</small></span>
+      {editingTestimonial.photoPreview && <img className="testimonial-admin-preview" src={editingTestimonial.photoPreview} alt="Preview foto testimoni"/>}
+      <label className="testimonial-upload-control" htmlFor="admin-testimonial-photo"><span className="testimonial-upload-plus">＋</span><span><b>{editingTestimonial.photoPreview?'Ganti foto':'Tambahkan foto'}</b><small>JPG, PNG, WEBP · Maks. 5 MB</small></span><input id="admin-testimonial-photo" type="file" accept="image/jpeg,image/png,image/webp" onChange={handleAdminTestimonialPhoto}/></label>
+      {editingTestimonial.photoPreview && <button className="testimonial-photo-remove" type="button" onClick={()=>setEditingTestimonial({...editingTestimonial,photoData:'',photoPreview:'',photoChanged:true})}>Hapus foto</button>}
+    </div>
     <button type="button" className="primary-action" onClick={saveTestimonial} disabled={testimonialSaving}>{testimonialSaving ? 'Menyimpan...' : 'Simpan testimoni'}</button>
     <button type="button" className="admin-cancel" onClick={()=>setEditingTestimonial(null)}>Batal</button>
   </div>}
 </div>}
+
 {adminTab==='slides' && <div className="admin-content"><div className="admin-list"><h2>Banner carousel</h2>{slides.map((sl,i)=><article className="admin-slide-row" key={i}><img src={sl.image} alt=""/><div><b>Slide {i+1}</b><small>{sl.caption}</small></div><button onClick={()=>setEditingSlide(i)}>Edit</button></article>)}</div><div className="admin-editor"><h2>Edit banner</h2><label>Slide<select value={editingSlide} onChange={e=>setEditingSlide(Number(e.target.value))}>{slides.map((_,i)=><option value={i}>Slide {i+1}</option>)}</select></label><label>Caption<input value={slides[editingSlide]?.caption||''} onChange={e=>setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,caption:e.target.value}:x))}/></label><label>Judul banner<input value={slides[editingSlide]?.adminTitle||''} onChange={e=>setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,adminTitle:e.target.value}:x))} placeholder="Discover | the Best Deals!"/></label><label>Google Drive / Image URL<input value={slides[editingSlide]?.image||''} onChange={e=>setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,image:e.target.value}:x))} placeholder="Paste link Google Drive di sini"/></label><p className="image-url-help">Upload banner ke Google Drive, aktifkan <b>Anyone with the link</b>, lalu paste link di sini.</p>{slides[editingSlide]?.image&&<div className="admin-image-preview banner-preview"><span>Preview banner</span><img src={getImageSrc(slides[editingSlide].image)} alt="Preview banner" onError={e=>{e.currentTarget.style.display='none'}}/></div>}<button className="primary-action" onClick={()=>{setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,adminTitle:(x.adminTitle||'').trim()}:x));setToast('Carousel tersimpan')}}>Simpan carousel</button></div></div>}</section>}
     {showGuideModal && <div className="modal-backdrop" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)setShowGuideModal(false);}}><section className="option-modal guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title"><button className="modal-close" onClick={()=>setShowGuideModal(false)} aria-label="Tutup panduan">×</button><div className="guide-modal-heading"><span className="heading-kicker">SHOPPING GUIDE</span><h2 id="guide-modal-title">Panduan Pembelian</h2><p>Ikuti langkah berikut untuk menyelesaikan pesanan di Locusz.</p></div><ol className="guide-steps"><li><span>01</span><div><b>Pilih produk</b><p>Temukan produk yang kamu inginkan, lalu buka pilihan paket atau variannya.</p></div></li><li><span>02</span><div><b>Tentukan varian dan jumlah</b><p>Pilih durasi atau varian yang sesuai, kemudian tambahkan produk ke keranjang.</p></div></li><li><span>03</span><div><b>Periksa keranjang</b><p>Pastikan produk, varian, jumlah, dan total pesanan sudah benar sebelum checkout.</p></div></li><li><span>04</span><div><b>Lakukan pembayaran</b><p>Ikuti instruksi checkout dan selesaikan pembayaran melalui QRIS sesuai nominal pesanan.</p></div></li><li><span>05</span><div><b>Konfirmasi ke admin</b><p>Kirim bukti pembayaran melalui WhatsApp admin dan sertakan informasi pesanan agar dapat diproses.</p></div></li></ol><button className="primary-action guide-modal-action" onClick={()=>setShowGuideModal(false)}>Mengerti, mulai belanja <span>♡</span></button></section></div>}{optionProduct && <div className="modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setOptionProduct(null)}}><section className="option-modal" role="dialog" aria-modal="true" aria-labelledby="option-title"><button className="modal-close" onClick={()=>setOptionProduct(null)} aria-label="Tutup">×</button><div className="option-product-head"><img src={getImageSrc(optionProduct.image)} alt={optionProduct.name}/><div><span className="heading-kicker">PILIH PAKET</span><h2 id="option-title">{optionProduct.name}</h2><p>Pilih durasi subscription yang kamu inginkan.</p></div></div><div className="variant-list">{(optionProduct.variants||[{label:'1 bulan',price:optionProduct.price}]).map(v=><button type="button" className={selectedVariant===v.label?'variant-option selected':'variant-option'} key={v.label} onClick={()=>setSelectedVariant(v.label)}><span className="variant-radio"/><span className="variant-label"><b>{v.label}</b><small>{v.description||'Akses premium'}</small></span><strong>{rupiah(v.price)}</strong></button>)}</div><div className="modal-bottom"><div><small>Total per item</small><b>{rupiah(optionProduct.variants?.find(v=>v.label===selectedVariant)?.price||optionProduct.price)}</b></div><button className="primary-action" onClick={addSelectedToCart}>Tambah ke cart <span>♡</span></button></div></section></div>}
     <img className="cloud cloud-bottom-left" src={cloudBottomLeftImg} alt="" aria-hidden="true" />
