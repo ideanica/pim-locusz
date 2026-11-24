@@ -1892,8 +1892,8 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   color: #9b69b6; font-size: 16px; line-height: 1; cursor: pointer;
 }
 .testimonial-controls button:disabled { opacity: .45; cursor: default; }
-.testimonial-empty .promo-copy h2 { font-size: 20px; }
-.testimonial-empty .promo-copy p { max-width: 205px; }
+.promo-copy.testimonial-empty h2 { font-size: 20px; }
+.promo-copy.testimonial-empty p { max-width: 205px; }
 .promo-testimonials .promo-arrow { text-decoration: none; }
 .site-footer {
   position: relative;
@@ -1958,9 +1958,9 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   .testimonial-promo-footer > b { font-size: 8px; }
   .testimonial-controls { gap: 3px; }
   .testimonial-controls button { width: 19px; height: 19px; font-size: 14px; }
-  .testimonial-empty .promo-copy { left: 13px; width: 73%; }
-  .testimonial-empty .promo-copy h2 { font-size: 16px; }
-  .testimonial-empty .promo-copy p { max-width: 150px; font-size: 8px; }
+  .promo-copy.testimonial-empty { left: 13px; width: 73%; }
+  .promo-copy.testimonial-empty h2 { font-size: 16px; }
+  .promo-copy.testimonial-empty p { max-width: 150px; font-size: 8px; }
   .site-footer { margin-top: 30px; padding: 18px; border-radius: 19px; }
   .site-footer-contact { align-items: flex-start; flex-direction: column; gap: 12px; }
   .footer-contact-copy h2 { font-size: 16px; }
