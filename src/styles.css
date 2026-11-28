@@ -79,7 +79,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .dot.active { width:25px;border-radius:9px;background:var(--accent);border-color:var(--accent); }
 .promos { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:30px; }
 .promos { transform: translateY(-5px); }
-.promo { position:relative;min-height:145px;border:2px solid #fff;border-radius:24px;overflow:hidden;box-shadow:inset 0 0 0 1px #f1b5e2,0 5px 0 #e5d0fa,0 12px 22px #ba8bd51c; }
+.promo { position:relative;min-height:135px;border:2px solid #fff;border-radius:24px;overflow:hidden;box-shadow:inset 0 0 0 1px #f1b5e2,0 5px 0 #e5d0fa,0 12px 22px #ba8bd51c; }
 .promo-pink { background:linear-gradient(145deg,#fbd8f1,#ffeaf8); }
 .promo-cream { background:linear-gradient(145deg,#fff7e5,#fcebd1);box-shadow:inset 0 0 0 1px #f3d29c,0 5px 0 #e5d0fa,0 12px 22px #ba8bd51c; }
 .promo-art { position:absolute;right:7%;top:8%;width:43%;height:76%;object-fit:contain; }
@@ -127,7 +127,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
  .app-shell { padding-top:32px; }
  .hero-section { margin-top:30px; }
  .promos { gap:22px; }
- .promo { min-height:175px; }
+ .promo { min-height:165px; }
  .promo h2 { font-size:24px;left:26px;bottom:20px; }
  .promo-arrow { right:20px;bottom:20px;width:36px;height:36px; }
  .products.grid { gap:18px; }
@@ -2083,12 +2083,12 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 /* Keep both homepage promo cards side by side at every viewport width. */
 .promos {
   grid-template-columns:repeat(2,minmax(0,1fr));
-  grid-auto-rows:minmax(123px,1fr);
+  grid-auto-rows:minmax(113px,1fr);
 }
 .promos > .promo { min-width:0; height:100%; }
 @media (max-width:560px) {
   .promos { gap:10px; }
-  .promos > .promo { min-height:123px; }
+  .promos > .promo { min-height:113px; }
   .promo-guide .promo-copy { left:25px; width:calc(100% - 55px); }
   .promo-testimonials .testimonial-promo-content { inset:13px 30px 10px 12px; }
   .promo-testimonials .testimonial-quote { font-size:8px; line-height:1.2; }
