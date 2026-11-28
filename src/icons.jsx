@@ -17,18 +17,8 @@ export function CartIcon({ className = '' }) {
 export function GearIcon({ className = '' }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M12 8.7a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Z"
-        stroke="currentColor"
-        strokeWidth="1.8"
-      />
-      <path
-        d="M19.4 13.5a7.8 7.8 0 0 0 0-3l1.5-1.15-1.6-2.78-1.82.7a7.9 7.9 0 0 0-2.6-1.5L14.6 3.8h-3.2l-.28 1.97a7.9 7.9 0 0 0-2.6 1.5l-1.82-.7-1.6 2.78L6.6 10.5a7.8 7.8 0 0 0 0 3l-1.5 1.15 1.6 2.78 1.82-.7a7.9 7.9 0 0 0 2.6 1.5l.28 1.97h3.2l.28-1.97a7.9 7.9 0 0 0 2.6-1.5l1.82.7 1.6-2.78-1.5-1.15Z"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <path d="M12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Z" stroke="currentColor" strokeWidth="1.8" />
+      <path d="m19.4 13.45 1.05.82-1.55 2.68-1.25-.48a7.8 7.8 0 0 1-1.78 1.03l-.2 1.34h-3.1l-.2-1.34a7.8 7.8 0 0 1-1.78-1.03l-1.25.48-1.55-2.68 1.05-.82a7.7 7.7 0 0 1 0-2.9l-1.05-.82 1.55-2.68 1.25.48a7.8 7.8 0 0 1 1.78-1.03l.2-1.34h3.1l.2 1.34a7.8 7.8 0 0 1 1.78 1.03l1.25-.48 1.55 2.68-1.05.82a7.7 7.7 0 0 1 0 2.9Z" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
