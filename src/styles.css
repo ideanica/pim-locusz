@@ -26,7 +26,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 [data-theme="dark"] .ambient { opacity:.18; }
 .cloud { position:absolute;z-index:-1;pointer-events:none;user-select:none; }
 .cloud-top { top:14px;left:-18px;width:clamp(112px,22vw,205px);height:auto;opacity:.88; }
-.cloud-bottom-left,.cloud-bottom-right { bottom:-2px;width:clamp(190px,39vw,410px);height:auto;opacity:.72; }
+.cloud-bottom-left,.cloud-bottom-right { bottom:calc(1rem - 2px);width:clamp(190px,39vw,410px);height:auto;opacity:.72; }
 .cloud-bottom-left { left:-42px; }
 .cloud-bottom-right { right:-42px; }
 [data-theme="dark"] .cloud { opacity:.38; filter:saturate(.78) brightness(.86); }
@@ -382,7 +382,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   flex-direction: column; align-items: center; text-align: center; transform: translateY(-4px);
   transition: opacity 350ms ease, transform 500ms ease;
 }
-.loading-screen.is-leaving .loader-content { opacity: .18; transform: translateY(-18px) scale(.98); }
+.loading-screen.is-leaving .loader-content { opacity: 0; transform: translateY(-8px) scale(.99); }
 .loader-brand { margin-bottom: 3px; color: var(--loader-ink); font: 800 31px/1 "Baloo 2", cursive; letter-spacing: -.7px; }
 .loader-brand span { color: #f18bc7; }
 .loader-scene { position: relative; width: min(100%, 430px); height: 190px; margin: 4px auto 0; }
@@ -451,39 +451,6 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .loading-screen.is-leaving .loader-stars {
   opacity: 0;
 }
-.cloud-wipe {
-  position: absolute;
-  z-index: 8;
-  inset: 0;
-  overflow: visible;
-  background: var(--page);
-  transform: translateY(0);
-  animation: cloud-sweep-up 1.45s cubic-bezier(.68, 0, .22, 1) forwards;
-  will-change: transform;
-  pointer-events: none;
-}
-.cloud-wipe-image {
-  position: absolute;
-  bottom: clamp(-320px, -22vw, -135px);
-  width: clamp(620px, 76vw, 1120px);
-  max-width: none;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 10px 18px rgba(128, 104, 164, .12));
-  user-select: none;
-}
-.cloud-wipe-image-one {
-  left: -9vw;
-  transform: rotate(-1.5deg);
-}
-.cloud-wipe-image-two {
-  right: -9vw;
-  transform: scaleX(-1) rotate(-1.5deg);
-}
-@keyframes cloud-sweep-up {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(-105%); }
-}
 @media (max-width: 520px) {
   .loader-scene { height: 174px; }
   .loader-cloud-left { left: calc(50% - 139px); top: 54%; width: clamp(96px, 34vw, 138px); }
@@ -497,7 +464,6 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 }
 @media (prefers-reduced-motion: reduce) {
   .loader-cloud, .loader-celestial.sun .celestial-icon { animation: none !important; }
-  .cloud-wipe { animation-duration: .01ms; }
   .loading-screen, .loader-content, .loader-cloud, .loader-star, .loader-scene::before,
   .loader-message span, .loader-footnote, .loader-meter-track i { transition: none !important; }
 }
@@ -544,38 +510,6 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .loader-celestial .celestial-icon { animation-duration: 1.4s; }
 
 
-/* Full-width cloud curtain: two cloud.png layers meet at the center and sweep upward. */
-.cloud-wipe {
-  background: var(--page);
-  overflow: hidden;
-  animation: cloud-sweep-up 1.45s cubic-bezier(.66, 0, .24, 1) forwards;
-}
-.cloud-wipe-image {
-  bottom: -7vw;
-  width: 58vw;
-  max-width: none;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 10px 18px rgba(128, 104, 164, .12));
-}
-.cloud-wipe-image-one {
-  left: -8vw;
-  transform: rotate(-1deg);
-}
-.cloud-wipe-image-two {
-  right: -8vw;
-  transform: scaleX(-1) rotate(-1deg);
-}
-@media (max-width: 520px) {
-  .cloud-wipe-image {
-    bottom: -8vw;
-    width: 70vw;
-  }
-  .cloud-wipe-image-one { left: -20vw; }
-  .cloud-wipe-image-two { right: -20vw; }
-}
-
-
 /* Keep grid cards compact and evenly inset across all screen sizes. */
 .products.grid > .product {
   width: calc(100% - 4px);
@@ -607,34 +541,6 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .login-footnote{margin:22px 0 0;text-align:center;color:var(--muted);font-size:12px}
 @media(max-width:520px){.admin-top-actions{width:100%}.admin-top-actions button{flex:1}.login-card{border-radius:22px}}
 
-
-/* Simple animated loading indicator beneath the store preparation message */
-.loader-spinner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 18px;
-  margin-top: 15px;
-}
-.loader-spinner i {
-  display: block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: .45;
-  animation: loader-dot-bounce 900ms ease-in-out infinite;
-}
-.loader-spinner i:nth-child(2) { animation-delay: 150ms; }
-.loader-spinner i:nth-child(3) { animation-delay: 300ms; }
-@keyframes loader-dot-bounce {
-  0%, 60%, 100% { opacity: .4; transform: translateY(0); }
-  30% { opacity: 1; transform: translateY(-5px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .loader-spinner i { animation: none; opacity: .8; }
-}
 
 /* Homepage promo card content */
 @media (max-width: 520px) {
@@ -1973,7 +1879,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .testimonials-heading { max-width:720px; margin:25px auto 28px; }
 .testimonials-heading h1 { font-size:clamp(26px,4vw,38px); }
 .testimonials-heading p { max-width:610px; margin-inline:auto; }
-.testimonials-layout { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(290px,.75fr); align-items:start; gap:20px; }
+.testimonials-layout { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:20px; }
 .testimonial-wall,.testimonial-form-panel { min-width:0; padding:20px; border:1.5px solid var(--border); border-radius:22px; background:var(--surface); box-shadow:var(--shadow); }
 .testimonial-wall-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:15px; }
 .testimonial-wall-heading h2,.testimonial-form-heading h2 { margin:3px 0 0; color:var(--text); font:800 22px 'Baloo 2',cursive; }
@@ -2073,4 +1979,18 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 @media(max-width:400px) {
   .testimonials-shortcut { padding:7px; font-size:9px; }
   .top-actions { gap:6px; }
+}
+
+
+/* Consistent inline SVG controls and loading-screen fade. */
+.inline-action-icon { display:inline-block; width:14px; height:14px; flex:none; vertical-align:middle; }
+.admin-shortcut-icon { display:block; width:18px; height:18px; }
+.crumb-separator { display:inline-flex; align-items:center; color:var(--muted); }
+.crumb-separator svg { width:12px; height:12px; }
+.testimonial-controls button .inline-action-icon { width:12px; height:12px; }
+.testimonial-controls button .is-prev { transform:rotate(180deg); }
+.footer-link-arrow { display:inline-flex; align-items:center; margin-left:2px; }
+.loading-screen.is-leaving { opacity:0; pointer-events:none; transition:opacity 650ms ease; }
+@media (prefers-reduced-motion: reduce) {
+  .loading-screen.is-leaving { transition-duration:.01ms; }
 }
