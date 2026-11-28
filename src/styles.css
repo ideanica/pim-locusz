@@ -910,14 +910,14 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   height: clamp(187px, calc(29vw - 18px), 252px);
 }
 .promos .promo {
-  min-height: 127px;
+  min-height: 121px;
 }
 @media (min-width: 760px) {
-  .promos .promo { min-height: 157px; }
+  .promos .promo { min-height: 151px; }
 }
 @media (max-width: 560px) {
   .carousel-stage { height: 187px; }
-  .promos .promo { min-height: 104px; }
+  .promos .promo { min-height: 98px; }
 }
 
 
@@ -2083,12 +2083,12 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 /* Keep both homepage promo cards side by side at every viewport width. */
 .promos {
   grid-template-columns:repeat(2,minmax(0,1fr));
-  grid-auto-rows:minmax(135px,1fr);
+  grid-auto-rows:minmax(129px,1fr);
 }
 .promos > .promo { min-width:0; height:100%; }
 @media (max-width:560px) {
   .promos { gap:10px; }
-  .promos > .promo { min-height:135px; }
+  .promos > .promo { min-height:129px; }
   .promo-guide .promo-copy { left:25px; width:calc(100% - 55px); }
   .promo-testimonials .testimonial-promo-content { inset:13px 30px 10px 12px; }
   .promo-testimonials .testimonial-quote { font-size:8px; line-height:1.2; }
