@@ -4,7 +4,7 @@ This project uses Better Auth with Neon PostgreSQL. Email/password login is enab
 
 ## 1. Configure environment variables
 
-Add these variables in Vercel Project Settings → Environment Variables (Production, and Preview only if needed):
+Add these variables in Vercel Project Settings, under Environment Variables (Production, and Preview only if needed):
 
 - `DATABASE_URL`: Neon PostgreSQL pooled connection string. Keep it server-side only.
 - `BETTER_AUTH_SECRET`: at least 32 random bytes, for example generated with `openssl rand -base64 32`.
