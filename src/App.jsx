@@ -277,7 +277,6 @@ export default function App() {
   const [adminTab,setAdminTab]=useState('products');
   const [testimonials, setTestimonials] = useState([]);
   const [adminTestimonials, setAdminTestimonials] = useState([]);
-  const [testimonialIndex, setTestimonialIndex] = useState(0);
   const [testimonialsLoading, setTestimonialsLoading] = useState(true);
   const [testimonialAdminLoading, setTestimonialAdminLoading] = useState(false);
   const [editingTestimonial, setEditingTestimonial] = useState(null);
@@ -439,13 +438,6 @@ export default function App() {
   const sendOrderWhatsApp = (e) => { e.preventDefault(); if(!proofFile)return; const lines=['Halo Locusz! Saya ingin konfirmasi pesanan:','',...cartItems.map(p=>`- ${p.name} x${p.qty} = ${rupiah(p.price*p.qty)}`),'',`Subtotal: ${rupiah(subtotal)}`,`Ongkir: ${rupiah(shipping)}`,`TOTAL: ${rupiah(total)}`,'','Metode pembayaran: QRIS','Bukti pembayaran: (akan saya lampirkan di chat ini)']; const message=encodeURIComponent(lines.join('\\n')); window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${message}`,'_blank','noopener,noreferrer'); };
   const askAdminWhatsApp = () => { const lines=['Halo Admin Locusz! Saya ingin bertanya mengenai pesanan ini:','',...cartItems.map(p=>`- ${p.name} (${p.variant}) x${p.qty} = ${rupiah(p.price*p.qty)}`),'',`Subtotal: ${rupiah(subtotal)}`,`Ongkir: ${rupiah(shipping)}`,`Estimasi total: ${rupiah(total)}`,'','Apakah produk/paket tersebut masih tersedia? Saya juga ingin bertanya lebih lanjut sebelum melakukan checkout.']; const message=encodeURIComponent(lines.join('\\n')); window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${message}`,'_blank','noopener,noreferrer'); };
 
-  const currentTestimonial = testimonials.length
-    ? testimonials[testimonialIndex % testimonials.length]
-    : null;
-  const changeTestimonial = (direction) => {
-    if (testimonials.length < 2) return;
-    setTestimonialIndex((index) => (index + direction + testimonials.length) % testimonials.length);
-  };
 
   const refreshPublicTestimonials = async () => {
     try {
@@ -453,7 +445,6 @@ export default function App() {
       if (!response.ok) throw new Error('Testimoni publik gagal diperbarui.');
       const result = await response.json();
       setTestimonials(Array.isArray(result?.testimonials) ? result.testimonials : []);
-      setTestimonialIndex(0);
     } catch (error) {
       setToast(error.message || 'Testimoni publik gagal diperbarui.');
     }
@@ -556,40 +547,13 @@ export default function App() {
     <Header />
     {page === 'home' && <>
       <section className="hero-section" aria-label="Promo utama"><div className="carousel-stage">{slides.map((item,index) => { const position = index === slide ? 'active' : index === (slide+1)%slides.length ? 'right' : 'left'; return <article key={index} className={`hero-card ${item.tone} ${position}`} aria-hidden={index !== slide}><div className="hero-copy"><span className="eyebrow"><SparkleFour /> NEW SEASON · NEW FINDS</span><h1>{(item.adminTitle || item.title || '').split('|').map((line,i)=><span key={i}>{i>0&&<br/>}{line}</span>)}</h1><button className="hero-pill" onClick={scrollToProducts}>{item.caption}<HeartIcon className="tiny-heart" /></button></div><img className="hero-art" src={getImageSrc(item.image)} alt="" /><span className="hero-spark spark-a">✦</span><span className="hero-spark spark-b">✧</span></article>;})}<button className="carousel-arrow prev" aria-label="Banner sebelumnya" onClick={() => goSlide(slide-1)}><ChevronIcon /></button><button className="carousel-arrow next" aria-label="Banner berikutnya" onClick={() => goSlide(slide+1)}><ChevronIcon /></button></div><div className="dots" role="tablist">{slides.map((_,n)=><button key={n} className={slide===n?'dot active':'dot'} onClick={()=>goSlide(n)} aria-label={`Slide ${n+1}`} />)}</div></section>
-      <section className="promos" aria-label="Panduan pembelian dan testimoni pelanggan">
+      <section className="promos" aria-label="Panduan pembelian">
         <article className="promo promo-cream promo-guide" role="button" tabIndex={0} onClick={()=>setShowGuideModal(true)} onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();setShowGuideModal(true);}}} aria-label="Buka panduan pembelian">
           <div className="binder-rings" aria-hidden="true"><i/><i/><i/><i/><i/></div>
           <div className="promo-copy"><span className="promo-kicker">SHOPPING GUIDE</span><h2>Panduan<br/>Pembelian</h2><p>Ketuk untuk melihat langkah pembelian.</p></div>
           <button type="button" className="promo-arrow" onClick={event=>{event.stopPropagation();setShowGuideModal(true);}} aria-label="Buka panduan pembelian"><ChevronIcon/></button>
         </article>
-        <article className="promo promo-pink promo-testimonials" aria-label="Testimoni pelanggan">
-          <span className="bookmark-tab" aria-hidden="true"/>
-          {testimonialsLoading ? (
-            <div className="promo-copy testimonial-empty"><span className="promo-kicker">CUSTOMER STORIES</span><h2>Testimoni<br/>Pelanggan</h2><p>Memuat cerita pelanggan...</p></div>
-          ) : currentTestimonial ? (
-            <div className="testimonial-promo-content">
-              <span className="promo-kicker">CUSTOMER STORIES</span>
-              <div className="testimonial-stars" aria-label={`Rating ${Number(currentTestimonial.rating) || 5} dari 5`}>
-                {Array.from({ length: 5 }, (_, index) => <span key={index} className={index < (Number(currentTestimonial.rating) || 5) ? 'is-filled' : ''}>★</span>)}
-              </div>
-              <p className="testimonial-quote">“{currentTestimonial.message}”</p>
-              <div className="testimonial-promo-footer">
-                <b>{currentTestimonial.name}</b>
-                <div className="testimonial-controls">
-                  <span>{(testimonialIndex % testimonials.length) + 1}/{testimonials.length}</span>
-                  <button type="button" onClick={() => changeTestimonial(-1)} disabled={testimonials.length < 2} aria-label="Testimoni sebelumnya"><ChevronIcon className="inline-action-icon is-prev" /></button>
-                  <button type="button" onClick={() => changeTestimonial(1)} disabled={testimonials.length < 2} aria-label="Testimoni berikutnya"><ChevronIcon className="inline-action-icon" /></button>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <>
-              <div className="promo-copy testimonial-empty"><span className="promo-kicker">CUSTOMER STORIES</span><h2>Testimoni<br/>Pelanggan</h2><p>Cerita pelanggan yang ditambahkan admin akan tampil di sini.</p></div>
 
-            </>
-          )}
-          <button type="button" className="promo-arrow" onClick={goTestimonials} aria-label="Buka halaman testimoni"><ChevronIcon/></button>
-        </article>
       </section>
       <section className="catalog-section"><div className="catalog-search-row"><label className="search"><SparkleFour className="search-star" color="#ffde86" outline="#f6c25f" /><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search for products..." aria-label="Cari produk" /><SearchIcon className="search-icon" /></label><div className="view-switch"><button className={view==='grid'?'view-btn selected':'view-btn'} onClick={()=>setView('grid')} aria-label="Tampilan kisi"><GridIcon /></button><button className={view==='list'?'view-btn selected':'view-btn'} onClick={()=>setView('list')} aria-label="Tampilan daftar"><ListIcon /></button></div></div><nav className="category-bar" aria-label="Kategori produk">
         <div className="category-track">
