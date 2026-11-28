@@ -17,8 +17,8 @@ export function CartIcon({ className = '' }) {
 export function GearIcon({ className = '' }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Z" stroke="currentColor" strokeWidth="1.8" />
-      <path d="m19.4 13.45 1.05.82-1.55 2.68-1.25-.48a7.8 7.8 0 0 1-1.78 1.03l-.2 1.34h-3.1l-.2-1.34a7.8 7.8 0 0 1-1.78-1.03l-1.25.48-1.55-2.68 1.05-.82a7.7 7.7 0 0 1 0-2.9l-1.05-.82 1.55-2.68 1.25.48a7.8 7.8 0 0 1 1.78-1.03l.2-1.34h3.1l.2 1.34a7.8 7.8 0 0 1 1.78 1.03l1.25-.48 1.55 2.68-1.05.82a7.7 7.7 0 0 1 0 2.9Z" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M 9.17 5.16 L 10.21 4.82 L 9.75 2.98 L 14.25 2.98 L 13.79 4.82 L 14.83 5.16 L 14.83 5.16 L 15.81 5.66 L 16.79 4.03 L 19.97 7.21 L 18.34 8.19 L 18.84 9.17 L 18.84 9.17 L 19.18 10.21 L 21.02 9.75 L 21.02 14.25 L 19.18 13.79 L 18.84 14.83 L 18.84 14.83 L 18.34 15.81 L 19.97 16.79 L 16.79 19.97 L 15.81 18.34 L 14.83 18.84 L 14.83 18.84 L 13.79 19.18 L 14.25 21.02 L 9.75 21.02 L 10.21 19.18 L 9.17 18.84 L 9.17 18.84 L 8.19 18.34 L 7.21 19.97 L 4.03 16.79 L 5.66 15.81 L 5.16 14.83 L 5.16 14.83 L 4.82 13.79 L 2.98 14.25 L 2.98 9.75 L 4.82 10.21 L 5.16 9.17 L 5.16 9.17 L 5.66 8.19 L 4.03 7.21 L 7.21 4.03 L 8.19 5.66 L 9.17 5.16 Z" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="12" cy="12" r="3.15" stroke="currentColor" strokeWidth="1.8" />
     </svg>
   );
 }
