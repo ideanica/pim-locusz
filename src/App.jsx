@@ -9,7 +9,7 @@ import heroBagImg from './assets/hero-bag.png';
 import promoGiftImg from './assets/promo-gift.png';
 import promoCalendarImg from './assets/promo-calendar.png';
 import { ShopArt } from './illustrations';
-import { CartIcon, ChevronIcon, SunIcon, GridIcon, HeartIcon, ListIcon, MoonIcon, SearchIcon, SparkleFour, StarFive, CategoryAllIcon, GamepadIcon, VoucherIcon, AppsIcon, PhoneCreditIcon, StreamingIcon, EducationIcon, EditingIcon, DesignIcon, MusicIcon, WalletIcon, MoreCategoryIcon, GearIcon, ArrowRightIcon, ArrowLeftIcon, ExternalLinkIcon } from './icons';
+import { CartIcon, ChevronIcon, SunIcon, GridIcon, HeartIcon, ListIcon, MoonIcon, SearchIcon, SparkleFour, CategoryAllIcon, GamepadIcon, PhoneCreditIcon, StreamingIcon, EducationIcon, EditingIcon, DesignIcon, MusicIcon, WalletIcon, MoreCategoryIcon, GearIcon, ArrowRightIcon, ArrowLeftIcon, ExternalLinkIcon } from './icons';
 
 const initialProducts = [
   { id: 101, name: 'Roblox Premium', category: 'game', price: 45000, image: 'https://drive.google.com/thumbnail?id=1CCGfutuBL1Me0g8iJ1AZWhcTXZyJazqX&sz=w1600', soldCount: 128, stockStatus: 'Tersedia', variants: [{label:'Robux 400',price:45000},{label:'Robux 800',price:89000},{label:'Robux 1.700',price:179000}] },
@@ -311,7 +311,7 @@ export default function App() {
   useEffect(() => { localStorage.setItem('locusz-products',JSON.stringify(products)); },[products]);
   useEffect(() => { localStorage.setItem('locusz-category-visibility',JSON.stringify(categoryVisibility)); },[categoryVisibility]);
   useEffect(() => {
-    if (!authSession?.user) return undefined;
+    if (!authSession?.user?.id) return undefined;
     let active = true;
     fetch('/api/admin/session', { credentials: 'include' })
       .then((response) => response.ok ? response.json() : null)
@@ -341,7 +341,9 @@ export default function App() {
   useEffect(() => {
     if (page !== 'admin' || adminTab !== 'testimonials' || !adminAccess) return undefined;
     let active = true;
-    setTestimonialAdminLoading(true);
+    const loadingTimer = window.setTimeout(() => {
+      if (active) setTestimonialAdminLoading(true);
+    }, 0);
     fetch('/api/testimonials?admin=1', { credentials: 'include', cache: 'no-store' })
       .then(async (response) => {
         const result = await response.json().catch(() => ({}));
@@ -355,9 +357,13 @@ export default function App() {
         if (active) setToast(error.message || 'Daftar testimoni admin gagal dimuat.');
       })
       .finally(() => {
+        window.clearTimeout(loadingTimer);
         if (active) setTestimonialAdminLoading(false);
       });
-    return () => { active = false; };
+    return () => {
+      active = false;
+      window.clearTimeout(loadingTimer);
+    };
   }, [page, adminTab, adminAccess]);
   useEffect(() => {
     localStorage.setItem('pim-locusz-theme', theme);
@@ -372,9 +378,9 @@ export default function App() {
     if (page !== 'home') return;
     const timer = window.setInterval(() => setSlide((current) => (current + 1) % slides.length), 5000);
     return () => window.clearInterval(timer);
-  }, [page]);
+  }, [page, slides.length]);
 
-  const cartItems = useMemo(() => Object.entries(cart).filter(([,qty])=>qty>0).map(([key,qty])=>{ const [productId,variant]=key.split('|'); const p=products.find(x=>x.id===Number(productId)); const price=p?.variants?.find(v=>v.label===variant)?.price ?? p?.price ?? 0; return {...p,cartKey:key,variant,price,qty}; }).filter(p=>p.id), [cart]);
+  const cartItems = useMemo(() => Object.entries(cart).filter(([,qty])=>qty>0).map(([key,qty])=>{ const [productId,variant]=key.split('|'); const p=products.find(x=>x.id===Number(productId)); const price=p?.variants?.find(v=>v.label===variant)?.price ?? p?.price ?? 0; return {...p,cartKey:key,variant,price,qty}; }).filter(p=>p.id), [cart, products]);
   const totalQty = cartItems.reduce((sum, p) => sum + p.qty, 0);
   const subtotal = cartItems.reduce((sum, p) => sum + p.price * p.qty, 0);
   const shipping = subtotal >= 150000 ? 0 : subtotal > 0 ? 12000 : 0;
