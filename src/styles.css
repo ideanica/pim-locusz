@@ -2080,6 +2080,52 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .admin-testimonial-stars { display:flex; align-items:center; gap:2px; white-space:nowrap; }
 .admin-testimonial-stars svg { display:block; width:10px; height:10px; flex:none; }
 .testimonial-controls button { font-size:0; }
-@media (max-width:760px) {
-  .promos { grid-template-columns:minmax(0,1fr); }
+/* Keep both homepage promo cards side by side at every viewport width. */
+.promos {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-auto-rows:minmax(145px,1fr);
+}
+.promos > .promo { min-width:0; height:100%; }
+@media (max-width:560px) {
+  .promos { gap:10px; }
+  .promos > .promo { min-height:145px; }
+  .promo-guide .promo-copy { left:25px; width:calc(100% - 55px); }
+  .promo-testimonials .testimonial-promo-content { inset:13px 30px 10px 12px; }
+  .promo-testimonials .testimonial-quote { font-size:8px; line-height:1.2; }
+  .promo-testimonials .testimonial-promo-footer > b { max-width:62px; }
+}
+
+/* Give the theme switch enough horizontal travel for a visible animation. */
+.top-actions > .theme-toggle {
+  width:56px;
+  min-width:56px;
+  flex:0 0 56px;
+  height:42px;
+  padding:4px;
+}
+.theme-toggle-track {
+  position:relative;
+  justify-content:flex-start;
+}
+.theme-toggle-thumb {
+  position:absolute;
+  left:2px;
+  top:50%;
+  transform:translateY(-50%);
+  transition:transform .24s cubic-bezier(.2,.8,.2,1), color .2s ease;
+}
+.theme-toggle.is-dark .theme-toggle-track { justify-content:flex-start; }
+.theme-toggle.is-dark .theme-toggle-thumb {
+  transform:translate(22px,-50%);
+}
+@media(max-width:520px) {
+  .top-actions > .theme-toggle {
+    width:54px;
+    min-width:54px;
+    flex-basis:54px;
+    height:40px;
+  }
+  .theme-toggle.is-dark .theme-toggle-thumb {
+    transform:translate(20px,-50%);
+  }
 }
