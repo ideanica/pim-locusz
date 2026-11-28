@@ -2070,7 +2070,8 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .testimonial-photo-placeholder span .inline-heart { width:35px; height:35px; }
 .testimonial-page-empty > span svg { display:block; width:30px; height:30px; }
 .testimonial-admin-thumb-empty .inline-heart { width:23px; height:23px; }
-.hero-spark svg { display:block; width:1em; height:1em; }
+.hero-spark { display:block; width:1em; height:1em; }
+.choice-icon .choice-sparkle-icon { display:block; width:22px; height:22px; }
 .loader-star { display:block; width:1em; height:1em; }
 .testimonial-stars { display:flex; align-items:center; gap:2px; line-height:1; }
 .testimonial-stars .rating-star { display:block; width:10px; height:10px; flex:none; }
