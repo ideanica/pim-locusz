@@ -213,3 +213,15 @@ export function DesignIcon({ className = '' }) { return <svg className={classNam
 export function MusicIcon({ className = '' }) { return <svg className={className} viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13h-2V5.7l-7 1.3V18H9Z" fill="currentColor"/><ellipse cx="6" cy="18" rx="3.5" ry="2.7" fill="currentColor"/><ellipse cx="17" cy="16" rx="3.5" ry="2.7" fill="currentColor"/></svg>; }
 export function WalletIcon({ className = '' }) { return <svg className={className} viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h15a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a3 3 0 0 1-3-3v-11a3 3 0 0 1 3-3h13v3H4Z" fill="currentColor"/><path d="M15 12h6v4h-6a2 2 0 1 1 0-4Z" fill="#fff"/><circle cx="16" cy="14" r=".8" fill="currentColor"/></svg>; }
 export function MoreCategoryIcon({ className = '' }) { return <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/></svg>; }
+
+export function ArrowRightIcon({ className = '' }) {
+  return <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+}
+
+export function ArrowLeftIcon({ className = '' }) {
+  return <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.5 12h-15m6 6-6-6 6-6" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+}
+
+export function ExternalLinkIcon({ className = '' }) {
+  return <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 5h6v6m0-6-9 9" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" /><path d="M18 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+}
