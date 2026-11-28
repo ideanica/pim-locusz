@@ -143,13 +143,13 @@ export default async function handler(req, res) {
     const body = getPayload(req);
 
     if (req.method === "POST") {
+      if (!admin) return res.status(403).json({ message: "Akses admin diperlukan untuk menambahkan testimoni." });
       const validated = validateContent(body);
       if (validated.error) return res.status(400).json({ message: validated.error });
       const photo = validatePhoto(body);
       if (photo.error) return res.status(400).json({ message: photo.error });
       const { name, message, rating } = validated.value;
-      // Public form submissions always require moderation, including when submitted in an admin browser session.
-      const status = body.source === "public" || !admin ? "pending" : "approved";
+      const status = ["pending", "approved", "rejected"].includes(body.status) ? body.status : "approved";
       const result = await pool.query(`
         INSERT INTO public.locusz_testimonials
           (customer_name, message, rating, status, photo_data, photo_mime)
