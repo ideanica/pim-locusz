@@ -2402,8 +2402,8 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .catalog-search-row .search {
   height: 37px;
   border: 2px solid #fff;
-  background: linear-gradient(135deg, #ffffff 0%, #ffe9f7 45%, #f0e2ff 100%);
-  box-shadow: inset 0 0 0 1px #f1b5e2, 0 4px 0 #e5d0fa, 0 9px 18px rgba(186, 139, 213, .16);
+  background: linear-gradient(90deg, #ffe9a8 0%, #fff7d9 26%, #ffffff 50%, #fff7d9 74%, #ffe9a8 100%);
+  box-shadow: inset 0 0 0 1px #f6d98a, 0 4px 0 #e5d0fa, 0 9px 18px rgba(186, 139, 213, .16);
 }
 .catalog-search-row .search input { color: #7a4fa8; font-weight: 700; }
 .catalog-search-row .search input::placeholder { color: #a98cc4; font-weight: 700; }
