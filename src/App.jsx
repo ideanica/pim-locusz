@@ -56,6 +56,10 @@ const initialSlides = [
   { title: 'Little Things,|Big Happiness', caption: 'Find your everyday favorites', image: promoGiftImg, tone: 'pink' },
   { title: 'Make Every Day|a Little Brighter', caption: 'Lovely picks for lovely days', image: promoCalendarImg, tone: 'cream' },
 ];
+const bannerSeedSlides = [
+  { title: 'Banner Promo', caption: 'Promo spesial Locusz', image: 'https://drive.google.com/thumbnail?id=1wYMG8hpDat4U8LFkpU9fb2_fJc4ONO4P&sz=w1600', tone: 'lavender' },
+  { title: 'Banner Promo', caption: 'Promo spesial Locusz', image: 'https://drive.google.com/thumbnail?id=111KCOgV3nUBF8lm0QQ4H8PtbfOez7IHf&sz=w1600', tone: 'pink' },
+];
 const getImageSrc = (url) => {
   if (!url) return '';
   const match = url.match(/(?:drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=|thumbnail\?id=))([a-zA-Z0-9_-]+)/);
@@ -276,7 +280,7 @@ export default function App() {
   const [loginBusy, setLoginBusy] = useState(false);
   const [loginError, setLoginError] = useState('');
   const [products, setProducts] = useState(loadInitialProducts);
-  const [slides, setSlides] = useState(()=>{try{const saved=JSON.parse(localStorage.getItem('locusz-slides')||'null');return Array.isArray(saved)?saved.map((item,i)=>({...initialSlides[i],...item,title:typeof item.title==='string'?item.title:initialSlides[i]?.title||''})):initialSlides;}catch{return initialSlides;}});
+  const [slides, setSlides] = useState(()=>{try{const saved=JSON.parse(localStorage.getItem('locusz-slides')||'null');if(Array.isArray(saved)){const existing=new Set(saved.map((item)=>item?.image));const additions=bannerSeedSlides.filter((item)=>!existing.has(item.image));return [...saved,...additions].map((item,i)=>({...initialSlides[i],...item,title:typeof item.title==='string'?item.title:initialSlides[i]?.title||item.title||''}));}return [...initialSlides,...bannerSeedSlides];}catch{return [...initialSlides,...bannerSeedSlides];}});
   const [adminTab,setAdminTab]=useState('products');
   const [testimonials, setTestimonials] = useState([]);
   const [testimonialIndex, setTestimonialIndex] = useState(0);
@@ -605,12 +609,7 @@ export default function App() {
           {staticCategories.filter(({id})=>categoryVisibility[id]!==false).map(({id,label,Icon})=><button type="button" key={id} className={selectedCategory===id?'category-chip active':'category-chip'} onClick={()=>setSelectedCategory(id)}><Icon />{label}</button>)}
         </div>
       </nav><div className="title-row" id="catalog"><ShopArt className="shop-art" /><h2>Our Products</h2><span className="title-rays"><i/><i/><i/></span></div><section className={`products ${view}`}>{visibleProducts.map(p=><article className="product" key={p.id}><div className="product-media"><span className="product-category" style={{ background: "#fff5fa", border: "1px solid #ffc4e1", color: "#d76da8" }}><span className="product-category-icon">{(staticCategories.find((category)=>category.id===normalizeCategoryId(p.category)) || staticCategories[staticCategories.length - 1]).Icon && (() => { const CategoryIcon = (staticCategories.find((category)=>category.id===normalizeCategoryId(p.category)) || staticCategories[staticCategories.length - 1]).Icon; return <CategoryIcon />; })()}</span><span>{(staticCategories.find((category)=>category.id===normalizeCategoryId(p.category)) || staticCategories[staticCategories.length - 1]).label}</span></span><img src={getImageSrc(p.image)} alt={p.name}/><span className="heart liked" aria-hidden="true"><HeartIcon filled /></span></div><div className="product-info">{view === "list" && <><span className="product-category list-product-category" style={{ background: "#fff5fa", border: "1px solid #ffc4e1", color: "#d76da8" }}>{(() => { const productCategory = staticCategories.find((item) => item.id === normalizeCategoryId(p.category)) || staticCategories[staticCategories.length - 1]; const CategoryIcon = productCategory.Icon; return <><span className="product-category-icon"><CategoryIcon /></span><span>{productCategory.label}</span></>; })()}</span><span className="heart liked list-product-like" aria-hidden="true"><HeartIcon filled /></span></>}<h3>{view === "grid" && p.name.length > 14 ? `${p.name.slice(0, 14)}...` : p.name}</h3><div className="product-price-row"><div className="product-price-copy"><strong className="price">mulai {rupiah(getStartingPrice(p))}</strong><small className="variant-count">Tersedia ({Array.isArray(p.variants) ? p.variants.length : 0} varian)</small></div>{view === "list" ? <div className="product-actions"><span className={`stock-status ${normalizeStockStatus(p.stockStatus).toLowerCase()}`}><span className="stock-label">stok</span><span className="stock-value">{normalizeStockStatus(p.stockStatus)}</span></span><button className="buy" onClick={()=>openProductOptions(p)}><CartIcon className="buy-cart"/>Tambah ke cart</button></div> : <span className={`stock-status ${normalizeStockStatus(p.stockStatus).toLowerCase()}`}><span className="stock-label">stok</span><span className="stock-value">{normalizeStockStatus(p.stockStatus)}</span></span>}</div>{view !== "list" && <button className="buy" onClick={()=>openProductOptions(p)}><CartIcon className="buy-cart"/>Tambah ke cart</button>}</div></article>)}{visibleProducts.length===0&&<p className="empty">Produk tidak ditemukan. Coba kata kunci lain.</p>}</section></section>
-      <footer className="site-footer" aria-label="Informasi dan kontak Locusz">
-        <div className="site-footer-brand">
-          <div className="footer-brand-mark"><SparkleFour color="#fff" outline="#c18cf0" /><span>locusz</span></div>
-          <p>Temukan kebutuhan digital favoritmu di satu tempat.</p>
-          <small>© {new Date().getFullYear()} Locusz</small>
-        </div>
+      <footer className="site-footer" aria-label="Kontak Locusz">
         <div className="site-footer-contact">
           <div className="footer-contact-copy"><span className="footer-kicker">LET'S CONNECT</span><h2>Ada yang ingin ditanyakan?</h2><p>Hubungi admin untuk info produk, ketersediaan, atau bantuan pesanan.</p></div>
           <div className="footer-contact-row">
@@ -618,7 +617,7 @@ export default function App() {
               <span className="footer-contact-icon"><WhatsAppIcon /></span><span className="footer-contact-meta"><b>WhatsApp</b><small>{WHATSAPP_HANDLE}</small></span>
             </a>
             <a className="footer-contact-card is-x" href={X_URL} target="_blank" rel="noopener noreferrer" aria-label="Kunjungi X (Twitter) Locusz">
-              <span className="footer-contact-icon"><XIcon /></span><span className="footer-contact-meta"><b>X</b><small>@locusz</small></span>
+              <span className="footer-contact-icon"><XIcon /></span><span className="footer-contact-meta"><b>X (Twitter)</b><small>@locusz</small></span>
             </a>
             <a className="footer-contact-card is-instagram" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Kunjungi Instagram Locusz">
               <span className="footer-contact-icon"><InstagramIcon /></span><span className="footer-contact-meta"><b>Instagram</b><small>@locusz</small></span>
