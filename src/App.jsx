@@ -59,6 +59,10 @@ const initialSlides = [
 const bannerSeedSlides = [
   { title: 'Banner Promo', caption: 'Promo spesial Locusz', image: 'https://drive.google.com/thumbnail?id=1wYMG8hpDat4U8LFkpU9fb2_fJc4ONO4P&sz=w1600', tone: 'lavender' },
   { title: 'Banner Promo', caption: 'Promo spesial Locusz', image: 'https://drive.google.com/thumbnail?id=111KCOgV3nUBF8lm0QQ4H8PtbfOez7IHf&sz=w1600', tone: 'pink' },
+  { title: 'Banner Promo', caption: 'Promo spesial Locusz', image: 'https://drive.google.com/file/d/1AnLyg9tZNADSYcrBgrqmTVQ8eeiRGTrD/view?usp=drive_link', tone: 'lavender' },
+  { title: 'Banner Promo', caption: 'Promo spesial Locusz', image: 'https://drive.google.com/file/d/1Lce1Dc5bcOdi3YmFgdjqQcIWcw8gssZt/view?usp=drive_link', tone: 'pink' },
+  { title: 'Banner Promo', caption: 'Promo spesial Locusz', image: 'https://drive.google.com/file/d/1h-vT5YcgQ_Y99hXjmPKO9lqwkDCimGjt/view?usp=drive_link', tone: 'cream' },
+  { title: 'Banner Promo', caption: 'Promo spesial Locusz', image: 'https://drive.google.com/file/d/1s22TDSyhbX3cgXIJbXGsaBcHz1bRfWE1/view?usp=drive_link', tone: 'lavender' },
 ];
 const getImageSrc = (url) => {
   if (!url) return '';

@@ -2835,10 +2835,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 
 /* Homepage hero: show the banner image alone, without any copy overlay. */
 .carousel-stage .hero-card::before {
-  display: block;
-  background: radial-gradient(ellipse 44% 82% at 50% 50%, #fff 50%, #ffffff00 84%);
-  mask-image: none;
-  -webkit-mask-image: none;
+  display: none;
 }
 .carousel-stage .hero-card .hero-art {
   position: absolute;
@@ -2848,7 +2845,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   width: 100%;
   height: 100%;
   max-width: none;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
   filter: none;
 }
