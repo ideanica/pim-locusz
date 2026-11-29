@@ -2129,3 +2129,52 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
     transform:translate(20px,-50%);
   }
 }
+
+/* Polish horizontal/list product cards only; keep the grid catalog untouched. */
+.products.list .product-info {
+  row-gap: 7px;
+}
+.products.list .product-info .list-product-category {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-sizing: border-box;
+  min-height: 18px;
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.products.list .product-info .list-product-category .product-category-icon {
+  display: inline-flex;
+  flex: 0 0 10px;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 10px;
+  line-height: 0;
+}
+.products.list .product-info .list-product-category .product-category-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  flex: none;
+}
+@media (max-width: 560px) {
+  .products.list .product-info .list-product-category {
+    font-size: 10px;
+  }
+  .products.list .product-info .list-product-category .product-category-icon {
+    width: 9px;
+    height: 9px;
+    flex-basis: 9px;
+  }
+}
