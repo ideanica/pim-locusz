@@ -2319,3 +2319,61 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   .promos .promo-testimonials .testimonial-promo-footer > b { font-size: 8px; }
   .promos .promo-testimonials .testimonial-empty { left: 13px; width: calc(100% - 58px); }
 }
+
+
+/* Decorative details from card.jpeg. Card size, grid, and placement stay untouched. */
+.promos .binder-rings {
+  width: 21px;
+  padding: 8px 0;
+  justify-content: space-evenly;
+  background: linear-gradient(90deg, #e7dbef 0%, #e0d2eb 24%, #f5eefb 58%, #e8ddf1 100%);
+  border-right: 1px solid #d9c8e7;
+  box-shadow: inset -3px 0 6px rgba(112, 84, 144, .12), inset 2px 0 3px rgba(255, 255, 255, .75);
+}
+.promos .binder-rings i {
+  width: 18px;
+  height: 9px;
+  border: 2px solid #b7a4c8;
+  border-top-color: #d3c6df;
+  border-bottom-color: #9d89b2;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff 0%, #fbf8fd 34%, #e1d7ea 60%, #faf7fc 100%);
+  box-shadow: 0 2px 3px rgba(104, 78, 132, .3), inset 0 1px 0 #fff, inset 0 -1px 1px rgba(146, 118, 168, .22);
+  transform: translateX(-1px);
+}
+/* Soft painted wave at the lower right, as in the reference. */
+.promos > .promo::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: -10%;
+  bottom: -34%;
+  width: 44%;
+  height: 78%;
+  border-radius: 50%;
+  background: #f8e6be;
+  opacity: .75;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+.promos > .promo-pink::after { background: #ffc9e6; opacity: .5; }
+/* Keep the action button above the decorative wave and give it the reference halo. */
+.promos .promo-arrow {
+  z-index: 3;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, .5), 0 3px 0 #d88bc5, 0 7px 14px rgba(189, 112, 182, .29), inset 0 1px 0 rgba(255, 255, 255, .6);
+}
+.promos .promo-arrow:hover {
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, .68), 0 4px 0 #d88bc5, 0 9px 16px rgba(189, 112, 182, .33), inset 0 1px 0 rgba(255, 255, 255, .6);
+}
+.promos .promo-arrow:active {
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, .5), 0 1px 0 #d88bc5, 0 4px 8px rgba(189, 112, 182, .27);
+}
+.promos .bookmark-tab {
+  background: linear-gradient(180deg, #c191ea, #9a68cd);
+  filter: drop-shadow(0 2px 3px rgba(125, 85, 163, .38));
+}
+@media (max-width: 560px) {
+  .promos .binder-rings { width: 17px; padding: 6px 0; }
+  .promos .binder-rings i { width: 14px; height: 7px; transform: none; }
+  .promos > .promo::after { right: -12%; bottom: -38%; width: 50%; height: 84%; }
+}
