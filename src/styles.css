@@ -2514,3 +2514,49 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   .top-actions > .theme-toggle { border-radius: 13px; }
   .theme-toggle.is-dark .theme-toggle-thumb { transform: translate(16px, -50%); }
 }
+
+
+/* Same header controls, tuned for the dark palette. */
+[data-theme="dark"] .top-actions > .admin-shortcut,
+[data-theme="dark"] .top-actions > .icon-btn,
+[data-theme="dark"] .top-actions > .theme-toggle {
+  border-color: #6d4d8b;
+  background: linear-gradient(145deg, #3b2749 0%, #452e50 55%, #3a2a54 100%);
+  color: #f0a9d4;
+  box-shadow: inset 0 0 0 1px #8d5f9f, 0 4px 0 #241a33, 0 9px 18px rgba(0, 0, 0, .3);
+}
+[data-theme="dark"] .top-actions > .admin-shortcut:hover,
+[data-theme="dark"] .top-actions > .icon-btn:hover,
+[data-theme="dark"] .top-actions > .theme-toggle:hover {
+  border-color: #9a6fb8;
+  filter: brightness(1.08);
+}
+[data-theme="dark"] .top-actions > .admin-shortcut:active,
+[data-theme="dark"] .top-actions > .icon-btn:active,
+[data-theme="dark"] .top-actions > .theme-toggle:active {
+  box-shadow: inset 0 0 0 1px #8d5f9f, 0 2px 0 #1b1327, 0 5px 10px rgba(0, 0, 0, .24);
+}
+[data-theme="dark"] .top-actions > .admin-shortcut svg,
+[data-theme="dark"] .top-actions > .icon-btn .icon { color: #f0a9d4; }
+[data-theme="dark"] .cart-btn b {
+  border-color: #30213f;
+  box-shadow: 0 2px 0 #8f4f86;
+}
+[data-theme="dark"] .theme-toggle-track {
+  background: linear-gradient(145deg, #3a2748, #4a3159);
+  box-shadow: inset 0 0 0 1px #6d4d8b;
+}
+[data-theme="dark"] .theme-toggle-thumb {
+  background: #f6e9ff;
+  color: #7e64bd;
+  box-shadow: inset 0 0 0 1px #b98fe0, 0 2px 0 #241a33;
+}
+[data-theme="dark"] .theme-toggle.is-dark .theme-toggle-track {
+  background: linear-gradient(145deg, #5a4276, #4a3563);
+  box-shadow: inset 0 0 0 1px #7a5e9c;
+}
+[data-theme="dark"] .theme-toggle.is-dark .theme-toggle-thumb {
+  background: #f6e9ff;
+  color: #7e64bd;
+  box-shadow: inset 0 0 0 1px #cfa8ec, 0 2px 0 #3a2a4f;
+}
