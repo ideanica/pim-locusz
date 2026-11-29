@@ -9,7 +9,7 @@ import heroBagImg from './assets/hero-bag.png';
 import promoGiftImg from './assets/promo-gift.png';
 import promoCalendarImg from './assets/promo-calendar.png';
 import { ShopArt } from './illustrations';
-import { CartIcon, ChevronIcon, SunIcon, GridIcon, HeartIcon, ListIcon, MoonIcon, SearchIcon, SparkleFour, StarFive, CategoryAllIcon, GamepadIcon, PhoneCreditIcon, StreamingIcon, EducationIcon, EditingIcon, DesignIcon, MusicIcon, WalletIcon, MoreCategoryIcon, GearIcon, ArrowRightIcon, ArrowLeftIcon, ExternalLinkIcon } from './icons';
+import { CartIcon, ChevronIcon, SunIcon, GridIcon, HeartIcon, ListIcon, MoonIcon, SearchIcon, SparkleFour, StarFive, CategoryAllIcon, GamepadIcon, PhoneCreditIcon, StreamingIcon, EducationIcon, EditingIcon, DesignIcon, MusicIcon, WalletIcon, MoreCategoryIcon, GearIcon, ArrowRightIcon, ArrowLeftIcon, ExternalLinkIcon, WhatsAppIcon, XIcon, InstagramIcon } from './icons';
 
 const initialProducts = [
   { id: 101, name: 'Roblox Premium', category: 'game', price: 45000, image: 'https://drive.google.com/thumbnail?id=1CCGfutuBL1Me0g8iJ1AZWhcTXZyJazqX&sz=w1600', soldCount: 128, stockStatus: 'Tersedia', variants: [{label:'Robux 400',price:45000},{label:'Robux 800',price:89000},{label:'Robux 1.700',price:179000}] },
@@ -69,6 +69,9 @@ const normalizeStockStatus = (value) => {
 };
 const rupiah = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n);
 const ADMIN_WHATSAPP = '6281234567890';
+const WHATSAPP_HANDLE = '+62 812-3456-7890';
+const INSTAGRAM_URL = 'https://instagram.com/locusz';
+const X_URL = 'https://x.com/locusz';
 
 const staticCategories = [
   { id: 'game', label: 'Game', Icon: GamepadIcon },
@@ -610,9 +613,17 @@ export default function App() {
         </div>
         <div className="site-footer-contact">
           <div className="footer-contact-copy"><span className="footer-kicker">LET'S CONNECT</span><h2>Ada yang ingin ditanyakan?</h2><p>Hubungi admin untuk info produk, ketersediaan, atau bantuan pesanan.</p></div>
-          <a className="footer-whatsapp" href={`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent('Halo Admin Locusz! Saya ingin bertanya mengenai produk.')}`} target="_blank" rel="noopener noreferrer">
-            <span className="footer-whatsapp-icon">WA</span><span className="footer-whatsapp-copy"><b>WhatsApp Admin</b><small>+62 812-3456-7890</small></span><b className="footer-link-arrow"><ExternalLinkIcon className="inline-action-icon" /></b>
-          </a>
+          <div className="footer-contact-row">
+            <a className="footer-contact-card is-whatsapp" href={`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent('Halo Admin Locusz! Saya ingin bertanya mengenai produk.')}`} target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp admin">
+              <span className="footer-contact-icon"><WhatsAppIcon /></span><span className="footer-contact-meta"><b>WhatsApp</b><small>{WHATSAPP_HANDLE}</small></span>
+            </a>
+            <a className="footer-contact-card is-x" href={X_URL} target="_blank" rel="noopener noreferrer" aria-label="Kunjungi X (Twitter) Locusz">
+              <span className="footer-contact-icon"><XIcon /></span><span className="footer-contact-meta"><b>X</b><small>@locusz</small></span>
+            </a>
+            <a className="footer-contact-card is-instagram" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Kunjungi Instagram Locusz">
+              <span className="footer-contact-icon"><InstagramIcon /></span><span className="footer-contact-meta"><b>Instagram</b><small>@locusz</small></span>
+            </a>
+          </div>
         </div>
       </footer>
     </>}
@@ -655,9 +666,7 @@ export default function App() {
         <div className="binder-rings" aria-hidden="true"><i/><i/><i/><i/></div>
         <span className="bookmark-tab bookmark-tab-login" aria-hidden="true" />
         <button className="login-back" type="button" onClick={goHome}>Kembali ke toko</button>
-        <div className="login-brand-mark"><SparkleFour color="#fff" outline="#c18cf0" /><span>locusz<span className="brand-dot">.</span></span></div>
         <span className="heading-kicker">LOCUSZ CONTROL CENTER</span>
-        <h1>Admin Sign In</h1>
         <p className="login-intro">Masuk menggunakan akun administrator untuk mengelola toko.</p>
         <form className="admin-login-form" onSubmit={handleAdminLogin}>
           <label htmlFor="admin-email">Email administrator</label>

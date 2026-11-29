@@ -1,3 +1,44 @@
+export function WhatsAppIcon({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M6.6 17.4 4 20l.6-3.5A8 8 0 1 1 12 20a8 8 0 0 1-4-1.1Z"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M9.2 9.1c.3-.5.7-.5 1-.4l.7 1.4c.1.3 0 .5-.2.7l-.5.5c.4 1 1.2 1.8 2.2 2.2l.5-.5c.2-.2.4-.3.7-.2l1.4.7c.1.3.1.7-.4 1-.6.4-1.5.5-2.5.1-1.4-.5-2.6-1.7-3.1-3.1-.4-1-.3-1.9.2-2.4Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+export function XIcon({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M5 4.5h3.1l4 5.3 4.6-5.3H20l-6.2 7 6.7 8h-3.1l-4.4-5.7L7.5 19.5H4.2l6.7-7.5L5 4.5Z"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function InstagramIcon({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5" stroke="currentColor" strokeWidth="1.9" />
+      <circle cx="12" cy="12" r="3.9" stroke="currentColor" strokeWidth="1.9" />
+      <circle cx="17" cy="7" r="1.2" fill="currentColor" />
+    </svg>
+  );
+}
+
 export function CartIcon({ className = '' }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
