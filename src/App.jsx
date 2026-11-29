@@ -652,10 +652,12 @@ export default function App() {
 
     {page === 'login' && <section className="admin-login-page flow-page">
       <div className="login-card">
-        <button className="login-back" type="button" onClick={goHome}><ArrowLeftIcon className="inline-action-icon" /> Kembali ke toko</button>
+        <div className="binder-rings" aria-hidden="true"><i/><i/><i/><i/></div>
+        <span className="bookmark-tab bookmark-tab-login" aria-hidden="true" />
+        <button className="login-back" type="button" onClick={goHome}>Kembali ke toko</button>
         <div className="login-brand-mark"><SparkleFour color="#fff" outline="#c18cf0" /><span>locusz<span className="brand-dot">.</span></span></div>
         <span className="heading-kicker">LOCUSZ CONTROL CENTER</span>
-        <h1>Admin Sign In <span><HeartIcon className="inline-heart" /></span></h1>
+        <h1>Admin Sign In</h1>
         <p className="login-intro">Masuk menggunakan akun administrator untuk mengelola toko.</p>
         <form className="admin-login-form" onSubmit={handleAdminLogin}>
           <label htmlFor="admin-email">Email administrator</label>
@@ -663,7 +665,7 @@ export default function App() {
           <label htmlFor="admin-password">Password</label>
           <div className="login-password-wrap"><input id="admin-password" type={showLoginPassword ? 'text' : 'password'} autoComplete="current-password" value={loginPassword} onChange={(event) => setLoginPassword(event.target.value)} placeholder="Masukkan password" required /><button type="button" onClick={() => setShowLoginPassword((visible) => !visible)} aria-label={showLoginPassword ? 'Sembunyikan password' : 'Tampilkan password'}>{showLoginPassword ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M9.9 5.2A10.8 10.8 0 0112 5c5 0 8.5 4.2 9.5 7-.4 1.2-1.3 2.5-2.5 3.6M6.2 6.2C4.1 7.4 2.8 9.3 2.5 12c.5 1.4 2 3.5 4.5 5a10 10 0 005 1.3c1.2 0 2.3-.2 3.3-.6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" strokeWidth="1.8"/></svg>}</button></div>
           {loginError && <p className="login-error" role="alert">{loginError}</p>}
-          <button className="primary-action login-submit" type="submit" disabled={loginBusy || authPending}>{loginBusy ? 'Memverifikasi...' : 'Masuk sebagai admin'} <span><HeartIcon className="inline-heart" /></span></button>
+          <button className="primary-action login-submit" type="submit" disabled={loginBusy || authPending}>{loginBusy ? 'Memverifikasi...' : 'Masuk sebagai admin'}</button>
         </form>
         <p className="login-footnote">Akses terbatas untuk administrator yang terdaftar.</p>
       </div>
