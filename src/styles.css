@@ -2239,9 +2239,9 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 }
 .promos .promo-arrow {
   position: absolute;
-  top: 50%;
+  top: auto;
   right: 18px;
-  bottom: auto;
+  bottom: 18px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2255,7 +2255,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   color: #fff;
   line-height: 0;
   box-shadow: 0 4px 0 #d88bc5, 0 7px 14px #bd70b64a, inset 0 1px 0 #fff9;
-  transform: translateY(-50%);
+  transform: none;
   transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
 }
 .promos .promo-arrow svg {
@@ -2269,11 +2269,11 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .promos .promo-arrow:hover {
   filter: brightness(1.04);
   box-shadow: 0 5px 0 #d88bc5, 0 9px 16px #bd70b655, inset 0 1px 0 #fff9;
-  transform: translateY(calc(-50% - 1px));
+  transform: translateY(-1px);
 }
 .promos .promo-arrow:active {
   box-shadow: 0 2px 0 #d88bc5, 0 4px 8px #bd70b644;
-  transform: translateY(calc(-50% + 2px));
+  transform: translateY(2px);
 }
 .promos .promo-guide .promo-copy { left: 31px; width: calc(100% - 112px); }
 .promos .promo-testimonials .testimonial-promo-content {
@@ -2305,6 +2305,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   .promos .promo-kicker { padding: 3px 6px; font-size: 7px; letter-spacing: .8px; }
   .promos .promo-arrow {
     right: 9px;
+    bottom: 9px;
     width: 32px;
     height: 32px;
     min-width: 32px;
