@@ -2861,27 +2861,24 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   background: linear-gradient(135deg, #ffe9b8, #fff8e9);
 }
 
-/* Soft pink checked backdrop behind the whole storefront. */
+/* Pastel purple gradient plus a light pink line grid behind the storefront. */
 body {
   background-color: var(--page);
-  background-image: conic-gradient(
-    from 90deg at 50% 50%,
-    rgba(247, 120, 200, .1) 25%,
-    transparent 0 50%,
-    rgba(247, 120, 200, .1) 0 75%,
-    transparent 0
-  );
-  background-size: 34px 34px;
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(212, 175, 255, .35) 0%, rgba(235, 200, 255, .15) 42%, transparent 75%),
+    linear-gradient(to right, rgba(247, 120, 200, .16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(247, 120, 200, .16) 1px, transparent 1px);
+  background-size: 100% 100%, 34px 34px, 34px 34px;
+  background-repeat: no-repeat, repeat, repeat;
 }
 .app-shell { background: transparent; }
 [data-theme="dark"] body {
-  background-image: conic-gradient(
-    from 90deg at 50% 50%,
-    rgba(240, 169, 212, .06) 25%,
-    transparent 0 50%,
-    rgba(240, 169, 212, .06) 0 75%,
-    transparent 0
-  );
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(180, 140, 230, .25) 0%, rgba(160, 120, 210, .1) 42%, transparent 75%),
+    linear-gradient(to right, rgba(240, 169, 212, .08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(240, 169, 212, .08) 1px, transparent 1px);
+  background-size: 100% 100%, 34px 34px, 34px 34px;
+  background-repeat: no-repeat, repeat, repeat;
 }
 
 /* Admin sign-in, styled after the pastel promo cards. */
