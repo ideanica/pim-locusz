@@ -556,7 +556,7 @@ export default function App() {
       <section className="hero-section" aria-label="Promo utama"><div className="carousel-stage">{slides.map((item,index) => { const position = index === slide ? 'active' : index === (slide+1)%slides.length ? 'right' : 'left'; return <article key={index} className={`hero-card ${item.tone} ${position}`} aria-hidden={index !== slide}><div className="hero-copy"><span className="eyebrow"><SparkleFour /> NEW SEASON · NEW FINDS</span><h1>{(item.adminTitle || item.title || '').split('|').map((line,i)=><span key={i}>{i>0&&<br/>}{line}</span>)}</h1><button className="hero-pill" onClick={scrollToProducts}>{item.caption}<HeartIcon className="tiny-heart" /></button></div><img className="hero-art" src={getImageSrc(item.image)} alt="" /><span className="hero-spark spark-a"><SparkleFour color="currentColor" outline="currentColor" className="inline-sparkle-icon" /></span><span className="hero-spark spark-b"><SparkleFour color="currentColor" outline="currentColor" className="inline-sparkle-icon" /></span></article>;})}<button className="carousel-arrow prev" aria-label="Banner sebelumnya" onClick={() => goSlide(slide-1)}><ChevronIcon /></button><button className="carousel-arrow next" aria-label="Banner berikutnya" onClick={() => goSlide(slide+1)}><ChevronIcon /></button></div><div className="dots" role="tablist">{slides.map((_,n)=><button key={n} className={slide===n?'dot active':'dot'} onClick={()=>goSlide(n)} aria-label={`Slide ${n+1}`} />)}</div></section>
       <section className="promos" aria-label="Panduan pembelian dan testimoni pelanggan">
         <article className="promo promo-cream promo-guide" role="button" tabIndex={0} onClick={()=>setShowGuideModal(true)} onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();setShowGuideModal(true);}}} aria-label="Buka panduan pembelian">
-          <div className="binder-rings" aria-hidden="true"><i/><i/><i/><i/><i/></div>
+          <div className="binder-rings" aria-hidden="true"><i/><i/><i/><i/></div>
           <div className="promo-copy"><span className="promo-kicker">SHOPPING GUIDE</span><h2>Panduan<br/>Pembelian</h2><p>Ketuk untuk melihat langkah pembelian.</p></div>
           <button type="button" className="promo-arrow" onClick={event=>{event.stopPropagation();setShowGuideModal(true);}} aria-label="Buka panduan pembelian"><ChevronIcon/></button>
         </article>
@@ -571,6 +571,7 @@ export default function App() {
           ) : currentTestimonial ? (
             <div className="testimonial-promo-content">
               <span className="promo-kicker">CUSTOMER STORIES</span>
+              <h2 className="testimonial-promo-title">Testimoni<br />Pelanggan</h2>
               <div className="testimonial-stars" aria-label="Rating pelanggan">
                 {Array.from({ length: 5 }, (_, index) => {
                   const isFilled = index < (Number(currentTestimonial.rating) || 5);
