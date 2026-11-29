@@ -2332,7 +2332,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 }
 .promos .binder-rings i {
   width: 100%;
-  height: 4px;
+  height: 5px;
   border: 0;
   border-radius: 0;
   background: #fff;
@@ -2376,7 +2376,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
     padding: 6px 0;
     background: linear-gradient(90deg, #dccdee 0 5px, #f0e5fa 5px 13px, #e5d6f3 13px 100%);
   }
-  .promos .binder-rings i { width: 100%; height: 4px; }
+  .promos .binder-rings i { width: 100%; height: 5px; }
   .promos > .promo::after { right: -12%; bottom: -38%; width: 50%; height: 84%; }
 }
 
