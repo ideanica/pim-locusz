@@ -2876,8 +2876,8 @@ body {
   background-color: var(--page);
   background-image:
     radial-gradient(ellipse 90% 55% at 50% 0%, rgba(212, 175, 255, .35) 0%, rgba(235, 200, 255, .15) 42%, transparent 75%),
-    linear-gradient(to right, rgba(247, 120, 200, .144) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(247, 120, 200, .144) 1px, transparent 1px);
+    linear-gradient(to right, rgba(247, 120, 200, .115) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(247, 120, 200, .115) 1px, transparent 1px);
   background-size: 100% 100%, 34px 34px, 34px 34px;
   background-repeat: no-repeat, repeat, repeat;
 }
@@ -2885,8 +2885,8 @@ body {
 [data-theme="dark"] body {
   background-image:
     radial-gradient(ellipse 90% 55% at 50% 0%, rgba(180, 140, 230, .25) 0%, rgba(160, 120, 210, .1) 42%, transparent 75%),
-    linear-gradient(to right, rgba(240, 169, 212, .072) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(240, 169, 212, .072) 1px, transparent 1px);
+    linear-gradient(to right, rgba(240, 169, 212, .058) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(240, 169, 212, .058) 1px, transparent 1px);
   background-size: 100% 100%, 34px 34px, 34px 34px;
   background-repeat: no-repeat, repeat, repeat;
 }
