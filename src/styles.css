@@ -2402,12 +2402,12 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .catalog-search-row .search {
   height: 37px;
   border: 2px solid #fff;
-  background: linear-gradient(145deg, #fff7e5 0%, #fcebd1 100%);
-  box-shadow: inset 0 0 0 1px #f3d29c, 0 4px 0 #e5d0fa, 0 9px 18px rgba(186, 139, 213, .16);
+  background: linear-gradient(135deg, #ffffff 0%, #ffe9f7 45%, #f0e2ff 100%);
+  box-shadow: inset 0 0 0 1px #f1b5e2, 0 4px 0 #e5d0fa, 0 9px 18px rgba(186, 139, 213, .16);
 }
 .catalog-search-row .search input { color: #7a4fa8; font-weight: 700; }
 .catalog-search-row .search input::placeholder { color: #a98cc4; font-weight: 700; }
-.catalog-search-row .search .search-icon { color: #b07fc9; }
+.catalog-search-row .search .search-icon { color: #bd6fb0; }
 .catalog-search-row .view-switch { gap: 7px; }
 .catalog-search-row .view-btn {
   width: 39px;
@@ -2433,20 +2433,20 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 }
 .category-bar .category-chip {
   border: 2px solid #fff;
-  background: linear-gradient(145deg, #fff7e5 0%, #fcebd1 100%);
-  color: #8a6c92;
-  box-shadow: inset 0 0 0 1px #f3d29c, 0 3px 0 #e5d0fa, 0 7px 14px rgba(186, 139, 213, .12);
+  background: linear-gradient(145deg, #ffffff 0%, #ffeaf8 55%, #f2e6ff 100%);
+  color: #8f6aa0;
+  box-shadow: inset 0 0 0 1px #f1b5e2, 0 3px 0 #e5d0fa, 0 7px 14px rgba(186, 139, 213, .12);
   transition: transform .16s ease, box-shadow .16s ease;
 }
-.category-bar .category-chip svg { color: #b07fc9; }
+.category-bar .category-chip svg { color: #bd6fb0; }
 .category-bar .category-chip:hover { transform: translateY(-1px); }
 .category-bar .category-chip.active {
   border-color: #fff;
-  background: linear-gradient(145deg, #fbd8f1 0%, #ffeaf8 100%);
-  color: #a35e9c;
-  box-shadow: inset 0 0 0 1px #f1b5e2, 0 3px 0 #d9b8f3, 0 8px 16px rgba(186, 139, 213, .18);
+  background: linear-gradient(135deg, #ffc9e6 0%, #e2c8ff 100%);
+  color: #8c3f8f;
+  box-shadow: inset 0 0 0 1px #d8a9e6, 0 3px 0 #d9b8f3, 0 8px 16px rgba(186, 139, 213, .18);
 }
-.category-bar .category-chip.active svg { color: #c46ba9; }
+.category-bar .category-chip.active svg { color: #b4559d; }
 @media (max-width: 560px) {
   .catalog-search-row .search { height: 34px; padding: 0 13px; gap: 9px; }
   .catalog-search-row .view-switch { gap: 5px; }
