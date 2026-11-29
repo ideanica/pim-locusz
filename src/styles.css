@@ -2134,13 +2134,13 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 /* The list layout has excess vertical space between the title and starting price.
    Pull only the price row upward; grid cards remain completely unaffected. */
 .products.list .product-info {
-  row-gap: 7px !important;
+  row-gap: 0 !important;
 }
 .products.list .product-info h3 {
   margin: 0 !important;
 }
-.products.list .product-price-row {
-  margin-top: calc(1rem - 8px) !important;
+.products.list .product-info .product-price-row {
+  margin-top: 8px !important;
 }
 .products.list .product-info .list-product-category {
   display: inline-flex;
