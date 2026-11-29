@@ -2326,19 +2326,17 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   width: 21px;
   padding: 8px 0;
   justify-content: space-evenly;
-  background: linear-gradient(90deg, #e7dbef 0%, #e0d2eb 24%, #f5eefb 58%, #e8ddf1 100%);
-  border-right: 1px solid #d9c8e7;
-  box-shadow: inset -3px 0 6px rgba(112, 84, 144, .12), inset 2px 0 3px rgba(255, 255, 255, .75);
+  background: linear-gradient(90deg, #dccdee 0 6px, #f0e5fa 6px 16px, #e5d6f3 16px 100%);
+  border-right: 2px solid #d6c1ea;
+  box-shadow: none;
 }
 .promos .binder-rings i {
   width: 18px;
   height: 9px;
-  border: 2px solid #b7a4c8;
-  border-top-color: #d3c6df;
-  border-bottom-color: #9d89b2;
+  border: 2px solid #b49dcb;
   border-radius: 999px;
-  background: linear-gradient(180deg, #ffffff 0%, #fbf8fd 34%, #e1d7ea 60%, #faf7fc 100%);
-  box-shadow: 0 2px 3px rgba(104, 78, 132, .3), inset 0 1px 0 #fff, inset 0 -1px 1px rgba(146, 118, 168, .22);
+  background: #fff;
+  box-shadow: 1px 2px 0 rgba(150, 118, 180, .28);
   transform: translateX(-1px);
 }
 /* Soft painted wave at the lower right, as in the reference. */
@@ -2373,7 +2371,11 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   filter: drop-shadow(0 2px 3px rgba(125, 85, 163, .38));
 }
 @media (max-width: 560px) {
-  .promos .binder-rings { width: 17px; padding: 6px 0; }
-  .promos .binder-rings i { width: 14px; height: 7px; transform: none; }
+  .promos .binder-rings {
+    width: 17px;
+    padding: 6px 0;
+    background: linear-gradient(90deg, #dccdee 0 5px, #f0e5fa 5px 13px, #e5d6f3 13px 100%);
+  }
+  .promos .binder-rings i { width: 14px; height: 7px; box-shadow: 1px 1px 0 rgba(150, 118, 180, .28); transform: none; }
   .promos > .promo::after { right: -12%; bottom: -38%; width: 50%; height: 84%; }
 }
