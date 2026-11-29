@@ -2140,7 +2140,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   margin: 0 !important;
 }
 .products.list .product-price-row {
-  margin-top: -76px !important;
+  margin-top: 1rem !important;
 }
 .products.list .product-info .list-product-category {
   display: inline-flex;
