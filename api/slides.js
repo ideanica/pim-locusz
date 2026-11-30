@@ -4,9 +4,6 @@ import { auth, pool } from "../src/lib/auth.js";
 let schemaPromise;
 
 const seedSlides = [
-  { title: 'Discover|the Best Deals!', caption: 'Shop smarter, live better', image: '', tone: 'lavender' },
-  { title: 'Little Things,|Big Happiness', caption: 'Find your everyday favorites', image: '', tone: 'pink' },
-  { title: 'Make Every Day|a Little Brighter', caption: 'Lovely picks for lovely days', image: '', tone: 'cream' },
   { title: 'Banner Promo', caption: 'Promo spesial Locusz', image: 'https://drive.google.com/thumbnail?id=1wYMG8hpDat4U8LFkpU9fb2_fJc4ONO4P&sz=w1600', tone: 'lavender' },
   { title: 'Banner Promo', caption: 'Promo spesial Locusz', image: 'https://drive.google.com/thumbnail?id=111KCOgV3nUBF8lm0QQ4H8PtbfOez7IHf&sz=w1600', tone: 'pink' },
   { title: 'Banner Promo', caption: 'Promo spesial Locusz', image: 'https://drive.google.com/file/d/1AnLyg9tZNADSYcrBgrqmTVQ8eeiRGTrD/view?usp=drive_link', tone: 'lavender' },
