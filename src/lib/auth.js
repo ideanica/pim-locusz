@@ -1,8 +1,16 @@
 import { betterAuth } from "better-auth";
 import { Pool } from "pg";
 
-if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is required");
-if (!process.env.BETTER_AUTH_SECRET) throw new Error("BETTER_AUTH_SECRET is required");
+if (!process.env.DATABASE_URL) {
+  throw new Error(
+    "DATABASE_URL is required. Set it in Vercel (Project Settings -> Environment Variables) for Production and Preview. Example: postgresql://USER:PASSWORD@HOST/DB?sslmode=require"
+  );
+}
+if (!process.env.BETTER_AUTH_SECRET) {
+  throw new Error(
+    "BETTER_AUTH_SECRET is required. Generate with: openssl rand -base64 32"
+  );
+}
 
 export const pool = new Pool({
   connectionString: process.env.DATABASE_URL,

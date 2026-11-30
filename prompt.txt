@@ -1,0 +1,14 @@
+Project: pim-locusz (Next.js di Vercel)
+
+Error dari Vercel Runtime Logs:
+Error: DATABASE_URL is required
+    at file:///var/task/src/lib/auth.js:4:38
+
+Semua endpoint (/api/products, /api/slides, /api/settings, /api/testimonials, /api/auth/get-session) gagal karena auth.js mewajibkan DATABASE_URL.
+
+Tolong:
+1. Tunjukkan isi file src/lib/auth.js (khususnya bagian yang melempar error DATABASE_URL).
+2. Buat checklist environment variables yang wajib diisi di Vercel (Production + Preview).
+3. Berikan contoh format DATABASE_URL untuk Neon / Supabase.
+4. Saran perbaikan di auth.js supaya error-nya lebih informatif (jangan langsung crash process, kasih response JSON yang jelas).
+5. Langkah redeploy yang benar setelah menambah env var.
