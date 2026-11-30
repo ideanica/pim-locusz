@@ -20,11 +20,13 @@ PROGRESS YANG TENGAH DIBUAT:
 - CSS reveal diperkuat (append di akhir styles.css).
 
 PROGRESS YANG BELUM DIBUAT / TERHENTI:
-- Pengujian runtime dengan database nyata (insert/seed) belum dijalankan.
 - Verifikasi visual animasi reveal dan tampilan admin belum dilakukan.
 - Migrasi data localStorage lama ke DB belum ditangani (data lama diabaikan).
 - Penanganan error/loading UI untuk data kosong belum dioptimalkan.
-- Commit/push ke main belum dilakukan untuk perubahan terbaru.
+
+SELESAI:
+- Pengujian runtime dengan database nyata (insert/seed) dijalankan: products, slides, settings OK.
+- Commit dan push ke main selesai (cefd4e2).
 
 GOALS:
 - Katalog, banner, dan kontak menjadi dinamis berbasis database.
