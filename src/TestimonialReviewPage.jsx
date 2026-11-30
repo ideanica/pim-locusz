@@ -12,7 +12,7 @@ export default function TestimonialReviewPage({ token }) {
     ? { status: 'loading', message: '', label: '' }
     : { status: 'invalid', message: 'Link testimoni tidak valid.', label: '' }));
   const [name, setName] = useState('');
-  const [rating, setRating] = useState(5);
+  const [rating, setRating] = useState(0);
   const [message, setMessage] = useState('');
   const [photoData, setPhotoData] = useState('');
   const [photoBusy, setPhotoBusy] = useState(false);
@@ -60,6 +60,7 @@ export default function TestimonialReviewPage({ token }) {
     const cleanName = name.trim();
     const cleanMessage = message.trim();
     if (!cleanName) return setError('Nama wajib diisi.');
+    if (!rating) return setError('Pilih rating bintang terlebih dahulu.');
     if (!cleanMessage) return setError('Isi testimoni wajib diisi.');
     if (cleanName.length > 80 || cleanMessage.length > 300) return setError('Periksa kembali panjang nama atau isi testimoni.');
     setSubmitting(true);

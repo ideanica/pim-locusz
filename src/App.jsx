@@ -224,7 +224,6 @@ export default function App() {
   const [inviteSaving, setInviteSaving] = useState(false);
   const [copiedToken, setCopiedToken] = useState('');
   const [testimonials, setTestimonials] = useState([]);
-  const [testimonialIndex, setTestimonialIndex] = useState(0);
   const [adminTestimonials, setAdminTestimonials] = useState([]);
   const [testimonialsLoading, setTestimonialsLoading] = useState(true);
   const [testimonialAdminLoading, setTestimonialAdminLoading] = useState(false);
@@ -632,19 +631,12 @@ export default function App() {
   const sendOrderWhatsApp = (e) => { e.preventDefault(); if(!proofFile)return; const lines=['Halo Locusz! Saya ingin konfirmasi pesanan:','',...cartItems.map(p=>`- ${p.name} x${p.qty} = ${rupiah(p.price*p.qty)}`),'',`Subtotal: ${rupiah(subtotal)}`,`Ongkir: ${rupiah(shipping)}`,`TOTAL: ${rupiah(total)}`,'','Metode pembayaran: QRIS','Bukti pembayaran: (akan saya lampirkan di chat ini)']; const message=encodeURIComponent(lines.join('\\n')); window.open(`https://wa.me/${adminWhatsApp}?text=${message}`,'_blank','noopener,noreferrer'); };
   const askAdminWhatsApp = () => { const lines=['Halo Admin Locusz! Saya ingin bertanya mengenai pesanan ini:','',...cartItems.map(p=>`- ${p.name} (${p.variant}) x${p.qty} = ${rupiah(p.price*p.qty)}`),'',`Subtotal: ${rupiah(subtotal)}`,`Ongkir: ${rupiah(shipping)}`,`Estimasi total: ${rupiah(total)}`,'','Apakah produk/paket tersebut masih tersedia? Saya juga ingin bertanya lebih lanjut sebelum melakukan checkout.']; const message=encodeURIComponent(lines.join('\\n')); window.open(`https://wa.me/${adminWhatsApp}?text=${message}`,'_blank','noopener,noreferrer'); };
 
-  const currentTestimonial = testimonials.length ? testimonials[testimonialIndex % testimonials.length] : null;
-  const changeTestimonial = (direction) => {
-    if (testimonials.length < 2) return;
-    setTestimonialIndex((index) => (index + direction + testimonials.length) % testimonials.length);
-  };
-
   const refreshPublicTestimonials = async () => {
     try {
       const response = await fetch('/api/testimonials', { cache: 'no-store' });
       if (!response.ok) throw new Error('Testimoni publik gagal diperbarui.');
       const result = await response.json();
       setTestimonials(Array.isArray(result?.testimonials) ? result.testimonials : []);
-      setTestimonialIndex(0);
     } catch (error) {
       setToast(error.message || 'Testimoni publik gagal diperbarui.');
     }
@@ -850,38 +842,11 @@ export default function App() {
         </article>
         <article className="promo promo-pink promo-testimonials" aria-label="Testimoni pelanggan">
           <span className="bookmark-tab" aria-hidden="true" />
-          {testimonialsLoading ? (
-            <div className="promo-copy testimonial-empty">
-              <span className="promo-kicker">CUSTOMER STORIES</span>
-              <h2>Testimoni<br />Pelanggan</h2>
-              <p>Memuat cerita pelanggan...</p>
-            </div>
-          ) : currentTestimonial ? (
-            <div className="testimonial-promo-content">
-              <span className="promo-kicker">CUSTOMER STORIES</span>
-              <div className="testimonial-stars" aria-label="Rating pelanggan">
-                {Array.from({ length: 5 }, (_, index) => {
-                  const isFilled = index < (Number(currentTestimonial.rating) || 5);
-                  return <StarFive key={index} className="rating-star" color={isFilled ? '#e9a64f' : '#f8eaf3'} outline={isFilled ? '#d28c36' : '#c9a9bf'} />;
-                })}
-              </div>
-              <p className="testimonial-quote">“{currentTestimonial.message}”</p>
-              <div className="testimonial-promo-footer">
-                <b>{currentTestimonial.name}</b>
-                <div className="testimonial-controls">
-                  <span>{(testimonialIndex % testimonials.length) + 1}/{testimonials.length}</span>
-                  <button type="button" onClick={() => changeTestimonial(-1)} disabled={testimonials.length < 2} aria-label="Testimoni sebelumnya"><ChevronIcon className="inline-action-icon is-prev" /></button>
-                  <button type="button" onClick={() => changeTestimonial(1)} disabled={testimonials.length < 2} aria-label="Testimoni berikutnya"><ChevronIcon className="inline-action-icon" /></button>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div className="promo-copy testimonial-empty">
-              <span className="promo-kicker">CUSTOMER STORIES</span>
-              <h2>Testimoni<br />Pelanggan</h2>
-              <p>Cerita pelanggan yang ditambahkan admin akan tampil di sini.</p>
-            </div>
-          )}
+          <div className="promo-copy testimonial-empty">
+            <span className="promo-kicker">CUSTOMER STORIES</span>
+            <h2>Testimoni<br />Pelanggan</h2>
+            <p>Cerita pelanggan Locusz yang sudah ditinjau admin.</p>
+          </div>
           <button type="button" className="promo-arrow" onClick={goTestimonials} aria-label="Buka halaman testimoni"><ChevronIcon /></button>
         </article>
       </section>
