@@ -556,8 +556,8 @@ export default function App() {
     setLoginError('');
     setLoginBusy(true);
     try {
-      const result = await authClient.signIn.email({ email: loginEmail.trim(), password: loginPassword, rememberMe: true });
-      if (result.error) throw new Error(result.error.message || 'Email atau password tidak sesuai.');
+      const result = await authClient.signIn.email({ email: loginEmail.trim().toLowerCase(), password: loginPassword, rememberMe: true });
+      if (result.error) throw new Error(result.error.message || result.error.code || 'Email atau password tidak sesuai.');
       const response = await fetch('/api/admin/session', { credentials: 'include' });
       if (!response.ok) {
         await authClient.signOut();
