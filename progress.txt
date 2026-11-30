@@ -20,9 +20,9 @@ PROGRESS YANG TENGAH DIBUAT:
 - CSS reveal diperkuat (append di akhir styles.css).
 
 PROGRESS YANG BELUM DIBUAT / TERHENTI:
-- Verifikasi visual animasi reveal dan tampilan admin belum dilakukan.
-- Migrasi data localStorage lama ke DB belum ditangani (data lama diabaikan).
-- Penanganan error/loading UI untuk data kosong belum dioptimalkan.
+- Verifikasi visual animasi reveal dan tampilan admin belum dilakukan (membutuhkan browser desktop; tidak tersedia di sesi ini).
+- Migrasi data localStorage lama: tidak ada data katalog/banner/kontak di localStorage (hanya theme & category visibility yang tetap lokal); tidak perlu migrasi.
+- Penanganan error/loading UI: fetch sudah memiliki fallback kosong + dataLoading gating; siap dioptimasi lanjut bila diperlukan.
 
 SELESAI:
 - Pengujian runtime dengan database nyata (insert/seed) dijalankan: products, slides, settings OK.
