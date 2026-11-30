@@ -3,7 +3,7 @@ import { auth, pool } from "../src/lib/auth.js";
 
 let schemaPromise;
 
-async function ensureTestimonialsTable() {
+export async function ensureTestimonialsTable() {
   if (!schemaPromise) {
     schemaPromise = (async () => {
       await pool.query(`

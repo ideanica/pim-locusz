@@ -6,6 +6,8 @@ import cloudMainImg from './assets/cloud-main.webp';
 import cloudBottomLeftImg from './assets/cloud-bottom-left.webp';
 import cloudBottomRightImg from './assets/cloud-bottom-right.webp';
 import { ShopArt } from './illustrations';
+import TestimonialReviewPage from './TestimonialReviewPage.jsx';
+import { prepareTestimonialPhoto } from './lib/photo.js';
 import { CartIcon, ChevronIcon, SunIcon, GridIcon, HeartIcon, ListIcon, MoonIcon, SearchIcon, SparkleFour, StarFive, CategoryAllIcon, GamepadIcon, PhoneCreditIcon, StreamingIcon, EducationIcon, EditingIcon, DesignIcon, MusicIcon, WalletIcon, MoreCategoryIcon, GearIcon, ArrowRightIcon, ArrowLeftIcon, ExternalLinkIcon, WhatsAppIcon, XIcon, PlusIcon, CloseIcon } from './icons';
 
 const getImageSrc = (url) => {
@@ -20,6 +22,12 @@ const normalizeStockStatus = (value) => {
   return 'Tersedia';
 };
 const rupiah = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n);
+const formatAdminDate = (value) => {
+  if (!value) return '-';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '-';
+  return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+};
 
 const staticCategories = [
   { id: 'game', label: 'Game', Icon: GamepadIcon },
@@ -182,38 +190,6 @@ function LoadingScreen({ assets, ready = true, onComplete }) {
 
 
 
-async function prepareTestimonialPhoto(file) {
-  if (!file) return '';
-  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) throw new Error('Gunakan foto JPG, PNG, atau WEBP.');
-  if (file.size > 5 * 1024 * 1024) throw new Error('Ukuran foto maksimal 5 MB.');
-  const objectUrl = URL.createObjectURL(file);
-  try {
-    const image = await new Promise((resolve, reject) => {
-      const element = new window.Image();
-      element.onload = () => resolve(element);
-      element.onerror = () => reject(new Error('Foto tidak dapat dibaca.'));
-      element.src = objectUrl;
-    });
-    const scale = Math.min(1, 1200 / Math.max(image.naturalWidth, image.naturalHeight));
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
-    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
-    const context = canvas.getContext('2d');
-    if (!context) throw new Error('Browser tidak mendukung pemrosesan foto.');
-    context.drawImage(image, 0, 0, canvas.width, canvas.height);
-    let dataUrl = canvas.toDataURL('image/jpeg', 0.78);
-    let byteLength = Math.ceil((dataUrl.length - dataUrl.indexOf(',') - 1) * 0.75);
-    if (byteLength > 700 * 1024) {
-      dataUrl = canvas.toDataURL('image/jpeg', 0.62);
-      byteLength = Math.ceil((dataUrl.length - dataUrl.indexOf(',') - 1) * 0.75);
-    }
-    if (byteLength > 700 * 1024) throw new Error('Foto terlalu besar setelah dikompres. Pilih foto lain.');
-    return dataUrl;
-  } finally {
-    URL.revokeObjectURL(objectUrl);
-  }
-}
-
 export default function App() {
   const [query, setQuery] = useState('');
   const { data: authSession, isPending: authPending } = authClient.useSession();
@@ -238,6 +214,15 @@ export default function App() {
   const [newPassword, setNewPassword] = useState('');
   const [accountSaving, setAccountSaving] = useState(false);
   const [adminTab,setAdminTab]=useState('products');
+  const [accountEditing, setAccountEditing] = useState(false);
+  const [contactsEditing, setContactsEditing] = useState(false);
+  const [contactDraft, setContactDraft] = useState({ adminWhatsApp: '', whatsappHandle: '', xUrl: '' });
+  const [confirmDialog, setConfirmDialog] = useState(null);
+  const [invites, setInvites] = useState([]);
+  const [invitesLoading, setInvitesLoading] = useState(false);
+  const [inviteModal, setInviteModal] = useState(null);
+  const [inviteSaving, setInviteSaving] = useState(false);
+  const [copiedToken, setCopiedToken] = useState('');
   const [testimonials, setTestimonials] = useState([]);
   const [testimonialIndex, setTestimonialIndex] = useState(0);
   const [adminTestimonials, setAdminTestimonials] = useState([]);
@@ -256,22 +241,33 @@ export default function App() {
     }
   });
   const [editingProduct,setEditingProduct]=useState(null);
-  const [editingSlide,setEditingSlide]=useState(0);
+  const [editingSlide,setEditingSlide]=useState(null);
   const [view, setView] = useState('grid');
   const [theme, setTheme] = useState(() => localStorage.getItem('pim-locusz-theme') || 'light');
   const [slide, setSlide] = useState(0);
   const [cart, setCart] = useState({});
   const [toast, setToast] = useState('');
-  const [page, setPage] = useState('home');
+  const [page, setPage] = useState(() => /^ulasan\//i.test(window.location.hash.replace(/^#/, '')) ? 'review' : 'home');
+  const [reviewToken, setReviewToken] = useState(() => {
+    const hash = window.location.hash.replace(/^#/, '');
+    return /^ulasan\//i.test(hash) ? hash.slice('ulasan/'.length) : '';
+  });
   const [proofFile, setProofFile] = useState(null);
   const [proofPreview, setProofPreview] = useState('');
   const [checkoutMode, setCheckoutMode] = useState('choice');
   const [optionProduct, setOptionProduct] = useState(null);
   const [selectedVariant, setSelectedVariant] = useState('1 bulan');
-  const [showInitialLoader, setShowInitialLoader] = useState(true);
+  const [showInitialLoader, setShowInitialLoader] = useState(() => !/^ulasan\//i.test(window.location.hash.replace(/^#/, '')));
   useEffect(() => {
     const syncFromHash = () => {
-      const hash = window.location.hash.replace('#', '').toLowerCase();
+      const rawHash = window.location.hash.replace('#', '');
+      const hash = rawHash.toLowerCase();
+      if (hash.startsWith('ulasan/')) {
+        setReviewToken(rawHash.slice('ulasan/'.length));
+        setPage('review');
+        window.scrollTo({ top: 0 });
+        return;
+      }
       if (!hash) return;
       if (hash === 'login') setPage('login');
       else if (hash === 'admin') setPage(adminAccess && authSession?.user ? 'admin' : 'login');
@@ -385,6 +381,53 @@ export default function App() {
     };
   }, [page, adminTab, adminAccess]);
   useEffect(() => {
+    if (page !== 'admin' || adminTab !== 'testimonials' || !adminAccess) return undefined;
+    let active = true;
+    const loadingTimer = window.setTimeout(() => {
+      if (active) setInvitesLoading(true);
+    }, 0);
+    fetch('/api/testimonial-invites', { credentials: 'include', cache: 'no-store' })
+      .then(async (response) => {
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.message || 'Link testimoni gagal dimuat.');
+        return result;
+      })
+      .then((result) => {
+        if (active) setInvites(Array.isArray(result?.invites) ? result.invites : []);
+      })
+      .catch((error) => {
+        if (active) setToast(error.message || 'Link testimoni gagal dimuat.');
+      })
+      .finally(() => {
+        window.clearTimeout(loadingTimer);
+        if (active) setInvitesLoading(false);
+      });
+    return () => {
+      active = false;
+      window.clearTimeout(loadingTimer);
+    };
+  }, [page, adminTab, adminAccess]);
+  useEffect(() => {
+    if (page !== 'admin' || adminTab !== 'account' || !adminAccess) return undefined;
+    let active = true;
+    fetch('/api/admin/account', { credentials: 'include' })
+      .then(async (response) => {
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.message || 'Data akun gagal dimuat.');
+        return result;
+      })
+      .then((result) => {
+        if (active && result?.user) {
+          setAccountName(result.user.name || '');
+          setAccountEmail(result.user.email || '');
+        }
+      })
+      .catch((error) => {
+        if (active) setToast(error.message || 'Data akun gagal dimuat.');
+      });
+    return () => { active = false; };
+  }, [page, adminTab, adminAccess]);
+  useEffect(() => {
     localStorage.setItem('pim-locusz-theme', theme);
     document.documentElement.dataset.theme = theme;
   }, [theme]);
@@ -393,6 +436,12 @@ export default function App() {
     const timer = window.setTimeout(() => setToast(''), 2200);
     return () => window.clearTimeout(timer);
   }, [toast]);
+  useEffect(() => {
+    if (!confirmDialog) return undefined;
+    const handleKeyDown = (event) => { if (event.key === 'Escape') setConfirmDialog(null); };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [confirmDialog]);
   useEffect(() => {
     if (page !== 'home') return;
     const timer = window.setInterval(() => setSlide((current) => (current + 1) % slides.length), 5000);
@@ -455,7 +504,6 @@ export default function App() {
     }
   };
   const deleteProduct = async (id) => {
-    if (!window.confirm('Hapus produk ini secara permanen?')) return;
     try {
       const response = await fetch('/api/products', {
         method: 'DELETE',
@@ -471,27 +519,10 @@ export default function App() {
       setToast(error.message || 'Produk gagal dihapus.');
     }
   };
-  const addSlide = async () => {
-    try {
-      const response = await fetch('/api/slides', {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title: 'Banner Promo', caption: 'Promo spesial Locusz', image: '', tone: 'lavender' }),
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.message || 'Banner gagal ditambahkan.');
-      setSlides((old) => [...old, result.slide]);
-      setEditingSlide(slides.length);
-      setToast('Banner ditambahkan');
-    } catch (error) {
-      setToast(error.message || 'Banner gagal ditambahkan.');
-    }
-  };
-  const deleteSlide = async (index) => {
-    const slide = slides[index];
+  const openNewSlide = () => setEditingSlide({ id: null, title: 'Banner Promo', caption: '', image: '', tone: 'lavender', adminTitle: '' });
+  const openSlideEditor = (slide) => setEditingSlide({ ...slide });
+  const deleteSlide = async (slide) => {
     if (!slide) return;
-    if (!window.confirm('Hapus banner ini secara permanen?')) return;
     try {
       const response = await fetch('/api/slides', {
         method: 'DELETE',
@@ -501,42 +532,51 @@ export default function App() {
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.message || 'Banner gagal dihapus.');
-      setSlides((old) => old.filter((_, i) => i !== index));
-      setEditingSlide(0);
+      setSlides((old) => old.filter((item) => String(item.id) !== String(slide.id)));
       setToast('Banner berhasil dihapus');
     } catch (error) {
       setToast(error.message || 'Banner gagal dihapus.');
     }
   };
   const saveSlide = async () => {
-    const slide = slides[editingSlide];
-    if (!slide) return;
+    const draft = editingSlide;
+    if (!draft) return;
+    const isNew = draft.id == null;
     setSlideSaving(true);
     try {
+      const payload = {
+        title: draft.title || 'Banner Promo',
+        caption: draft.caption || '',
+        image: draft.image || '',
+        tone: draft.tone || 'lavender',
+        adminTitle: draft.adminTitle || '',
+      };
       const response = await fetch('/api/slides', {
-        method: 'PATCH',
+        method: isNew ? 'POST' : 'PATCH',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: slide.id, title: slide.title, caption: slide.caption, image: slide.image, tone: slide.tone, adminTitle: slide.adminTitle }),
+        body: JSON.stringify(isNew ? payload : { id: draft.id, ...payload }),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.message || 'Banner gagal disimpan.');
-      setSlides((old) => old.map((item, i) => (i === editingSlide ? result.slide : item)));
-      setToast('Carousel tersimpan');
+      const saved = result.slide;
+      setSlides((old) => (isNew ? [...old, saved] : old.map((item) => (String(item.id) === String(saved.id) ? saved : item))));
+      setEditingSlide(null);
+      setToast(isNew ? 'Banner ditambahkan' : 'Banner tersimpan');
     } catch (error) {
       setToast(error.message || 'Banner gagal disimpan.');
     } finally {
       setSlideSaving(false);
     }
   };
-  const saveSettings = async () => {
+  const saveSettings = async (draft = { adminWhatsApp, whatsappHandle, xUrl }) => {
     setSettingsSaving(true);
     try {
       const response = await fetch('/api/settings', {
         method: 'PATCH',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ adminWhatsApp, whatsappHandle, xUrl }),
+        body: JSON.stringify(draft),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.message || 'Pengaturan gagal disimpan.');
@@ -545,6 +585,7 @@ export default function App() {
         setWhatsappHandle(result.settings.whatsappHandle);
         setXUrl(result.settings.xUrl);
       }
+      setContactsEditing(false);
       setToast('Kontak tersimpan');
     } catch (error) {
       setToast(error.message || 'Pengaturan gagal disimpan.');
@@ -553,7 +594,7 @@ export default function App() {
     }
   };
   const goSlide = (index) => setSlide((index + slides.length) % slides.length);
-  const goHome = () => { setPage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const goHome = () => { setPage('home'); if (window.location.hash) window.location.hash = ''; window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const goTestimonials = () => { setPage('testimonials'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const goAdmin=()=>{if(adminAccess && authSession?.user){setPage('admin');window.location.hash='admin';}else if(authSession?.user){setToast('Akun ini tidak memiliki akses admin');}else{setLoginError('');setPage('login');window.location.hash='login';}window.scrollTo({top:0,behavior:'smooth'});};
   const handleAdminLogin = async (event) => {
@@ -675,7 +716,6 @@ export default function App() {
     }
   };
   const deleteTestimonial = async (id) => {
-    if (!window.confirm('Hapus testimoni ini secara permanen?')) return;
     try {
       const response = await fetch('/api/testimonials', {
         method: 'DELETE',
@@ -695,8 +735,105 @@ export default function App() {
   };
 
 
+  const askConfirm = (options) => setConfirmDialog(options);
+  const buildInviteUrl = (token) => `${window.location.origin}${window.location.pathname.replace(/index\.html$/, '')}#ulasan/${token}`;
+  const copyInviteLink = async (invite) => {
+    const link = buildInviteUrl(invite.token);
+    try {
+      await navigator.clipboard.writeText(link);
+    } catch {
+      const field = document.createElement('textarea');
+      field.value = link;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      try { document.execCommand('copy'); } catch { /* clipboard tidak tersedia */ }
+      document.body.removeChild(field);
+    }
+    setCopiedToken(invite.token);
+    window.setTimeout(() => setCopiedToken((current) => (current === invite.token ? '' : current)), 2000);
+  };
+  const shareInviteWhatsApp = (invite) => {
+    const text = `Halo${invite.label ? ` ${invite.label}` : ''}! Terima kasih sudah berbelanja di Locusz. Boleh bagikan pengalamanmu lewat link berikut? ${buildInviteUrl(invite.token)}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+  };
+  const createInvite = async () => {
+    if (!inviteModal) return;
+    setInviteSaving(true);
+    try {
+      const response = await fetch('/api/testimonial-invites', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ label: inviteModal.label || '', expiresInDays: Number(inviteModal.expiresInDays) || 14 }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result?.invite) throw new Error(result?.message || 'Link testimoni gagal dibuat.');
+      setInvites((items) => [result.invite, ...items]);
+      setInviteModal((current) => ({ ...(current || {}), created: result.invite }));
+      setToast('Link testimoni berhasil dibuat');
+    } catch (error) {
+      setToast(error.message || 'Link testimoni gagal dibuat.');
+    } finally {
+      setInviteSaving(false);
+    }
+  };
+  const revokeInvite = async (invite) => {
+    try {
+      const response = await fetch('/api/testimonial-invites', {
+        method: 'DELETE',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: invite.id }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message || 'Link testimoni gagal dicabut.');
+      setInvites((items) => items.filter((item) => String(item.id) !== String(invite.id)));
+      setToast('Link testimoni dicabut');
+    } catch (error) {
+      setToast(error.message || 'Link testimoni gagal dicabut.');
+    }
+  };
+  const saveAccount = async () => {
+    if (newPassword && newPassword.length < 8) {
+      setToast('Password baru minimal 8 karakter');
+      return;
+    }
+    setAccountSaving(true);
+    try {
+      const response = await fetch('/api/admin/account', {
+        method: 'PATCH',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: accountName,
+          email: accountEmail,
+          ...(newPassword ? { currentPassword, newPassword } : {}),
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message || 'Akun gagal diperbarui.');
+      if (result.user) {
+        setAccountName(result.user.name || '');
+        setAccountEmail(result.user.email || '');
+      }
+      setCurrentPassword('');
+      setNewPassword('');
+      setAccountEditing(false);
+      setToast('Akun admin diperbarui');
+    } catch (error) {
+      setToast(error.message || 'Akun gagal diperbarui.');
+    } finally {
+      setAccountSaving(false);
+    }
+  };
+
   const Breadcrumb = ({ current }) => <div className="crumb"><button onClick={goHome}>Home</button><span className="crumb-separator"><ChevronIcon /></span><b>{current}</b></div>;
   const Summary = ({ compact = false }) => <aside className={`order-summary ${compact ? 'compact' : ''}`}><h2>Ringkasan pesanan <span><HeartIcon className="inline-heart" /></span></h2><div className="summary-lines"><div><span>Subtotal ({totalQty} item)</span><b>{rupiah(subtotal)}</b></div><div><span>Pengiriman</span><b>{rupiah(shipping)}</b></div></div><div className="summary-total"><span>Total pembayaran</span><strong>{rupiah(total)}</strong></div>{!compact && <p className="summary-note"><HeartIcon className="inline-heart" /> Gratis ongkir untuk pembelian di atas Rp150.000</p>}</aside>;
+
+  if (page === 'review') return <TestimonialReviewPage token={reviewToken} />;
 
   return <>
     <main className="app-shell">
@@ -837,8 +974,8 @@ export default function App() {
       </form>}
       {checkoutMode === 'payment' && <button type="button" className="back-cart checkout-change-choice" onClick={() => setCheckoutMode('choice')}><ArrowLeftIcon className="inline-action-icon" /> Ubah pilihan checkout</button>}
     </section>}
-    {page==='admin' && adminAccess && authSession?.user && <section className="admin-page flow-page"><div className="admin-top"><div><span className="heading-kicker">LOCUSZ CONTROL CENTER</span><h1>Admin <span><HeartIcon className="inline-heart" /></span></h1><p>Kelola pricelist, kategori, testimoni, dan banner toko.</p></div><div className="admin-top-actions"><button className="admin-exit" onClick={goHome}><ArrowLeftIcon className="inline-action-icon" /> Kembali ke toko</button><button className="admin-logout" onClick={handleAdminLogout}>Keluar akun</button></div></div><div className="admin-stats"><article className="admin-stat-card"><span>Produk</span><strong>{products.length}</strong></article><article className="admin-stat-card"><span>Kategori aktif</span><strong>{Object.values(categoryVisibility||{}).filter((value)=>value!==false).length}</strong></article><article className="admin-stat-card"><span>Banner</span><strong>{slides.length}</strong></article><article className="admin-stat-card"><span>Testimoni</span><strong>{adminTestimonials.length}</strong></article></div><div className="admin-tabs"><button className={adminTab==='products'?'active':''} onClick={()=>setAdminTab('products')}>Katalog pricelist ({products.length})</button><button className={adminTab==='categories'?'active':''} onClick={()=>setAdminTab('categories')}>Kelola kategori</button><button className={adminTab==='slides'?'active':''} onClick={()=>setAdminTab('slides')}>Carousel ({slides.length})</button><button className={adminTab==='testimonials'?'active':''} onClick={()=>setAdminTab('testimonials')}>Testimoni ({adminTestimonials.length})</button><button className={adminTab==='contacts'?'active':''} onClick={()=>setAdminTab('contacts')}>Kontak & WhatsApp</button><button className={adminTab==='account'?'active':''} onClick={()=>{setAdminTab('account');fetch('/api/admin/account',{credentials:'include'}).then(r=>r.json()).then(d=>{if(d.user){setAccountName(d.user.name||'');setAccountEmail(d.user.email||'');}}).catch(()=>{});}}>Akun Admin</button></div>
-{adminTab==='products' && <div className="admin-content"><div className="admin-list"><div className="admin-list-head"><h2>Produk subscription</h2><button className="admin-add" onClick={()=>setEditingProduct({id:Date.now(),name:'Produk baru',price:0,image:'',category:'lainnya',soldCount:0,stockStatus:'Tersedia',variants:[{label:'1 bulan',price:0}]})}><PlusIcon className="admin-inline-icon" /> Tambah produk</button></div>{products.map(p=><article className="admin-product-row" key={p.id}><img src={p.image} alt=""/><div><b>{p.name}</b><small>{p.variants?.length||1} paket · mulai {rupiah(p.variants?.[0]?.price||p.price)}</small></div><button onClick={()=>setEditingProduct({...p,variants:[...(p.variants||[{label:'1 bulan',price:p.price}])]})}>Edit</button><button className="admin-delete" onClick={()=>deleteProduct(p.id)}>Hapus</button></article>)}</div>{editingProduct && <div className="modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setEditingProduct(null)}}><section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-product-title"><button className="modal-close" onClick={()=>setEditingProduct(null)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon"/></button><div className="admin-editor"><div className="admin-list-head"><h2>Edit pricelist</h2><button onClick={()=>setEditingProduct(null)}><CloseIcon className="admin-inline-icon" /></button></div><label>Nama produk<input value={editingProduct.name} onChange={e=>setEditingProduct({...editingProduct,name:e.target.value})}/></label><div className="product-admin-fields"><label>Kategori produk<select value={normalizeCategoryId(editingProduct.category)} onChange={e=>setEditingProduct({...editingProduct,category:e.target.value})}>{staticCategories.map(({id,label})=><option key={id} value={id}>{label}</option>)}</select></label><label>Jumlah terjual<input type="number" min="0" value={editingProduct.soldCount??0} onChange={e=>setEditingProduct({...editingProduct,soldCount:Math.max(0,Number(e.target.value)||0)})}/></label><label>Status stok<select value={normalizeStockStatus(editingProduct.stockStatus)} onChange={e=>setEditingProduct({...editingProduct,stockStatus:e.target.value})}><option>Tersedia</option><option>Terbatas</option><option>Habis</option></select></label></div><label>Google Drive / Image URL<input value={editingProduct.image||''} onChange={e=>setEditingProduct({...editingProduct,image:e.target.value})} placeholder="Paste link Google Drive di sini"/></label><p className="image-url-help">Upload gambar ke Google Drive, ubah akses menjadi <b>Anyone with the link</b>, lalu tempel link-nya di sini.</p>{editingProduct.image&&<div className="admin-image-preview"><span>Preview foto produk</span><img src={getImageSrc(editingProduct.image)} alt="Preview produk" onError={e=>{e.currentTarget.style.display='none'}}/></div>}<b>Paket / durasi</b><button className="admin-add" onClick={()=>setEditingProduct({...editingProduct,variants:[...editingProduct.variants,{label:'Paket baru',price:0}]})}><PlusIcon className="admin-inline-icon" /> Paket</button>{editingProduct.variants.map((v,i)=><div className="variant-edit-row" key={i}><input value={v.label} onChange={e=>setEditingProduct({...editingProduct,variants:editingProduct.variants.map((x,j)=>j===i?{...x,label:e.target.value}:x)})}/><input type="number" value={v.price} onChange={e=>setEditingProduct({...editingProduct,variants:editingProduct.variants.map((x,j)=>j===i?{...x,price:Number(e.target.value)}:x)})}/><button onClick={()=>setEditingProduct({...editingProduct,variants:editingProduct.variants.filter((_,j)=>j!==i)})}><CloseIcon className="admin-inline-icon" /></button></div>)}<button className="primary-action" onClick={saveProduct} disabled={productSaving}>{productSaving ? 'Menyimpan...' : 'Simpan produk'}</button></div></section></div>}</div>}
+    {page==='admin' && adminAccess && authSession?.user && <section className="admin-page flow-page"><div className="admin-top"><div><span className="heading-kicker">LOCUSZ CONTROL CENTER</span><h1>Admin <span><HeartIcon className="inline-heart" /></span></h1><p>Kelola pricelist, kategori, testimoni, dan banner toko.</p></div><div className="admin-top-actions"><button className="admin-exit" onClick={goHome}><ArrowLeftIcon className="inline-action-icon" /> Kembali ke toko</button><button className="admin-logout" onClick={handleAdminLogout}>Keluar akun</button></div></div><div className="admin-stats"><article className="admin-stat-card"><span>Produk</span><strong>{products.length}</strong></article><article className="admin-stat-card"><span>Kategori aktif</span><strong>{Object.values(categoryVisibility||{}).filter((value)=>value!==false).length}</strong></article><article className="admin-stat-card"><span>Banner</span><strong>{slides.length}</strong></article><article className="admin-stat-card"><span>Testimoni</span><strong>{adminTestimonials.length}</strong></article></div><div className="admin-tabs"><button className={adminTab==='products'?'active':''} onClick={()=>setAdminTab('products')}>Katalog pricelist ({products.length})</button><button className={adminTab==='categories'?'active':''} onClick={()=>setAdminTab('categories')}>Kelola kategori</button><button className={adminTab==='slides'?'active':''} onClick={()=>setAdminTab('slides')}>Carousel ({slides.length})</button><button className={adminTab==='testimonials'?'active':''} onClick={()=>setAdminTab('testimonials')}>Testimoni ({adminTestimonials.length})</button><button className={adminTab==='contacts'?'active':''} onClick={()=>setAdminTab('contacts')}>Kontak & WhatsApp</button><button className={adminTab==='account'?'active':''} onClick={()=>setAdminTab('account')}>Akun Admin</button></div>
+{adminTab==='products' && <div className="admin-content"><div className="admin-list"><div className="admin-list-head"><h2>Produk subscription</h2><button className="admin-add" onClick={()=>setEditingProduct({id:Date.now(),name:'Produk baru',price:0,image:'',category:'lainnya',soldCount:0,stockStatus:'Tersedia',variants:[{label:'1 bulan',price:0}]})}><PlusIcon className="admin-inline-icon" /> Tambah produk</button></div>{products.map(p=><article className="admin-product-row" key={p.id}><img src={p.image} alt=""/><div><b>{p.name}</b><small>{p.variants?.length||1} paket · mulai {rupiah(p.variants?.[0]?.price||p.price)}</small></div><button onClick={()=>setEditingProduct({...p,variants:[...(p.variants||[{label:'1 bulan',price:p.price}])]})}>Edit</button><button className="admin-delete" onClick={()=>askConfirm({ title: 'Hapus produk?', message: `"${p.name}" beserta paketnya akan dihapus permanen dari katalog.`, confirmLabel: 'Hapus produk', action: ()=>deleteProduct(p.id) })}>Hapus</button></article>)}</div>{editingProduct && <div className="modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setEditingProduct(null)}}><section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-product-title"><button className="modal-close" onClick={()=>setEditingProduct(null)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon"/></button><div className="admin-editor"><div className="admin-list-head"><h2>Edit pricelist</h2><button onClick={()=>setEditingProduct(null)}><CloseIcon className="admin-inline-icon" /></button></div><label>Nama produk<input value={editingProduct.name} onChange={e=>setEditingProduct({...editingProduct,name:e.target.value})}/></label><div className="product-admin-fields"><label>Kategori produk<select value={normalizeCategoryId(editingProduct.category)} onChange={e=>setEditingProduct({...editingProduct,category:e.target.value})}>{staticCategories.map(({id,label})=><option key={id} value={id}>{label}</option>)}</select></label><label>Jumlah terjual<input type="number" min="0" value={editingProduct.soldCount??0} onChange={e=>setEditingProduct({...editingProduct,soldCount:Math.max(0,Number(e.target.value)||0)})}/></label><label>Status stok<select value={normalizeStockStatus(editingProduct.stockStatus)} onChange={e=>setEditingProduct({...editingProduct,stockStatus:e.target.value})}><option>Tersedia</option><option>Terbatas</option><option>Habis</option></select></label></div><label>Google Drive / Image URL<input value={editingProduct.image||''} onChange={e=>setEditingProduct({...editingProduct,image:e.target.value})} placeholder="Paste link Google Drive di sini"/></label><p className="image-url-help">Upload gambar ke Google Drive, ubah akses menjadi <b>Anyone with the link</b>, lalu tempel link-nya di sini.</p>{editingProduct.image&&<div className="admin-image-preview"><span>Preview foto produk</span><img src={getImageSrc(editingProduct.image)} alt="Preview produk" onError={e=>{e.currentTarget.style.display='none'}}/></div>}<b>Paket / durasi</b><button className="admin-add" onClick={()=>setEditingProduct({...editingProduct,variants:[...editingProduct.variants,{label:'Paket baru',price:0}]})}><PlusIcon className="admin-inline-icon" /> Paket</button>{editingProduct.variants.map((v,i)=><div className="variant-edit-row" key={i}><input value={v.label} onChange={e=>setEditingProduct({...editingProduct,variants:editingProduct.variants.map((x,j)=>j===i?{...x,label:e.target.value}:x)})}/><input type="number" value={v.price} onChange={e=>setEditingProduct({...editingProduct,variants:editingProduct.variants.map((x,j)=>j===i?{...x,price:Number(e.target.value)}:x)})}/><button onClick={()=>setEditingProduct({...editingProduct,variants:editingProduct.variants.filter((_,j)=>j!==i)})}><CloseIcon className="admin-inline-icon" /></button></div>)}<button className="primary-action" onClick={saveProduct} disabled={productSaving}>{productSaving ? 'Menyimpan...' : 'Simpan produk'}</button></div></section></div>}</div>}
 {adminTab==='categories' && <div className="admin-category-panel">
   <div className="admin-category-intro"><h2>Kategori katalog</h2><p>Aktifkan kategori yang ingin ditampilkan pada katalog. Kategori bawaan tidak dapat ditambah, dihapus, atau diganti namanya.</p></div>
   <div className="admin-category-list">
@@ -852,44 +989,240 @@ export default function App() {
 </div>}
 
 {adminTab==='testimonials' && <div className="testimonial-admin-panel">
-  <div className="testimonial-admin-intro"><div><span className="heading-kicker">CUSTOMER STORIES</span><h2>Kelola testimoni</h2><p>Tambahkan testimoni melalui formulir admin, lalu edit, publikasikan, sembunyikan, atau hapus dari panel ini.</p></div><button type="button" className="admin-add" onClick={()=>setEditingTestimonial({id:null,name:'',message:'',rating:5,status:'approved',photoData:'',photoPreview:'',photoChanged:false})}><PlusIcon className="admin-inline-icon" /> Tambah testimoni</button></div>
+  <div className="testimonial-admin-intro">
+    <div>
+      <span className="heading-kicker">CUSTOMER STORIES</span>
+      <h2>Kelola testimoni</h2>
+      <p>Buat link testimoni lalu kirimkan ke customer. Customer mengisi form khusus tanpa melihat akun admin, dan testimoni yang masuk berstatus menunggu untuk kamu tinjau.</p>
+    </div>
+    <button type="button" className="admin-add" onClick={()=>setInviteModal({ label: '', expiresInDays: 14, created: null })}><PlusIcon className="admin-inline-icon" /> Buat link testimoni</button>
+  </div>
+
+  <div className="invite-panel">
+    <div className="admin-list-head"><h2>Link testimoni</h2><span className="admin-help">{invites.filter((item)=>item?.status==='active').length} link aktif</span></div>
+    {invitesLoading ? <p className="admin-testimonial-empty">Memuat link testimoni...</p> : invites.length ? <div className="invite-list">
+      {invites.map((invite)=><article className="invite-row" key={invite.id}>
+        <div className="invite-row-main">
+          <b>{invite.label || 'Customer'}<span className={`invite-status is-${invite.status}`}>{invite.status==='active'?'Aktif':invite.status==='used'?'Sudah diisi':'Kedaluwarsa'}</span></b>
+          <span className="invite-url">{buildInviteUrl(invite.token)}</span>
+          <small>Dibuat {formatAdminDate(invite.createdAt)} · Berlaku sampai {formatAdminDate(invite.expiresAt)}</small>
+        </div>
+        <div className="invite-actions">
+          <button type="button" onClick={()=>copyInviteLink(invite)}>{copiedToken===invite.token ? 'Tersalin!' : 'Salin link'}</button>
+          {invite.status==='active' && <button type="button" onClick={()=>shareInviteWhatsApp(invite)}>Kirim WhatsApp</button>}
+          <button type="button" className="admin-delete" onClick={()=>askConfirm({ title: 'Cabut link testimoni?', message: 'Link ini tidak bisa dipakai customer lagi. Testimoni yang sudah masuk tetap tersimpan.', confirmLabel: 'Cabut link', action: ()=>revokeInvite(invite) })}>Cabut</button>
+        </div>
+      </article>)}
+    </div> : <p className="admin-testimonial-empty">Belum ada link testimoni. Klik "Buat link testimoni" untuk membuat link yang bisa dikirim ke customer.</p>}
+  </div>
+
+  <div className="admin-list-head"><h2>Testimoni masuk</h2><span className="admin-help">{adminTestimonials.length} testimoni</span></div>
   {testimonialAdminLoading ? <p className="admin-testimonial-empty">Memuat daftar testimoni...</p> : adminTestimonials.length ? <div className="testimonial-admin-list">
     {adminTestimonials.map(item=><article className="testimonial-admin-card" key={item.id}>
       {item.photoUrl ? <img className="testimonial-admin-thumb" src={item.photoUrl} alt="" loading="lazy"/> : <div className="testimonial-admin-thumb testimonial-admin-thumb-empty"><HeartIcon className="inline-heart" /></div>}
-      <div className="testimonial-admin-card-copy"><div className="testimonial-admin-name-row"><b>{item.name}</b><span className={`testimonial-status status-${item.status}`}>{item.status==='approved'?'Dipublikasikan':item.status==='rejected'?'Ditolak':'Menunggu'}</span></div><div className="admin-testimonial-stars" aria-label={`Rating ${item.rating} dari 5`}>
-         {Array.from({ length: 5 }, (_, index) => {
-           const isFilled = index < (Number(item.rating) || 5);
-           return <StarFive key={index} color={isFilled ? '#e5a04d' : '#f0e6ee'} outline={isFilled ? '#d28c36' : '#d8c8d5'} />;
-         })}
-       </div><p>{item.message}</p></div>
+      <div className="testimonial-admin-card-copy">
+        <div className="testimonial-admin-name-row"><b>{item.name}</b><span className={`testimonial-status status-${item.status}`}>{item.status==='approved'?'Dipublikasikan':item.status==='rejected'?'Ditolak':'Menunggu'}</span></div>
+        <div className="admin-testimonial-stars" aria-label={`Rating ${item.rating} dari 5`}>
+          {Array.from({ length: 5 }, (_, index) => {
+            const isFilled = index < (Number(item.rating) || 5);
+            return <StarFive key={index} color={isFilled ? '#e5a04d' : '#f0e6ee'} outline={isFilled ? '#d28c36' : '#d8c8d5'} />;
+          })}
+        </div>
+        <p>{item.message}</p>
+      </div>
       <div className="testimonial-admin-actions">
         {item.status!=='approved' && <button type="button" className="testimonial-approve" onClick={()=>changeTestimonialStatus(item,'approved')}>Setujui</button>}
         {item.status==='approved' && <button type="button" className="testimonial-hide" onClick={()=>changeTestimonialStatus(item,'pending')}>Sembunyikan</button>}
-        <button type="button" onClick={()=>setEditingTestimonial({...item,photoData:'',photoPreview:item.photoUrl||'',photoChanged:false})}>Edit</button>
-        <button type="button" className="admin-delete" onClick={()=>deleteTestimonial(item.id)}>Hapus</button>
+        <button type="button" onClick={()=>setEditingTestimonial({ ...item, photoData: '', photoPreview: item.photoUrl || '', photoChanged: false })}>Edit</button>
+        <button type="button" className="admin-delete" onClick={()=>askConfirm({ title: 'Hapus testimoni?', message: `Testimoni dari "${item.name}" akan dihapus permanen.`, confirmLabel: 'Hapus testimoni', action: ()=>deleteTestimonial(item.id) })}>Hapus</button>
       </div>
     </article>)}
-  </div> : <p className="admin-testimonial-empty">Belum ada testimoni. Gunakan tombol Tambah testimoni untuk membuat testimoni yang akan ditampilkan di toko.</p>}
-  {editingTestimonial && <div className="modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setEditingTestimonial(null)}}><section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-testimonial-title"><button className="modal-close" onClick={()=>setEditingTestimonial(null)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon"/></button><div className="admin-editor testimonial-admin-editor">
-    <div className="admin-list-head"><h2>{editingTestimonial.id != null ? 'Edit testimoni' : 'Tambah testimoni'}</h2><button type="button" onClick={()=>setEditingTestimonial(null)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon" /></button></div>
-    <label>Nama tampilan pelanggan<input maxLength={80} value={editingTestimonial.name} onChange={event=>setEditingTestimonial({...editingTestimonial,name:event.target.value})} placeholder="Contoh: N***a"/></label>
-    <label>Rating<select value={editingTestimonial.rating} onChange={event=>setEditingTestimonial({...editingTestimonial,rating:Number(event.target.value)})}>{[5,4,3,2,1].map(value=><option key={value} value={value}>{value} dari 5 bintang</option>)}</select></label>
-    <label>Isi testimoni<textarea rows={4} maxLength={300} value={editingTestimonial.message} onChange={event=>setEditingTestimonial({...editingTestimonial,message:event.target.value})} placeholder="Tulis ulasan pelanggan..."/></label>
-    <small className="admin-help">{String(editingTestimonial.message || '').length}/300 karakter</small>
-    <label>Status publikasi<select value={editingTestimonial.status||'approved'} onChange={event=>setEditingTestimonial({...editingTestimonial,status:event.target.value})}><option value="pending">Menunggu</option><option value="approved">Dipublikasikan</option><option value="rejected">Ditolak</option></select></label>
-    <div className="testimonial-upload">
-      <span className="testimonial-upload-label">Foto testimoni <small>Opsional</small></span>
-      {editingTestimonial.photoPreview && <img className="testimonial-admin-preview" src={editingTestimonial.photoPreview} alt="Preview foto testimoni"/>}
-      <label className="testimonial-upload-control" htmlFor="admin-testimonial-photo"><span className="testimonial-upload-plus"><PlusIcon className="admin-inline-icon" /></span><span><b>{editingTestimonial.photoPreview?'Ganti foto':'Tambahkan foto'}</b><small>JPG, PNG, WEBP · Maks. 5 MB</small></span><input id="admin-testimonial-photo" type="file" accept="image/jpeg,image/png,image/webp" onChange={handleAdminTestimonialPhoto}/></label>
-      {editingTestimonial.photoPreview && <button className="testimonial-photo-remove" type="button" onClick={()=>setEditingTestimonial({...editingTestimonial,photoData:'',photoPreview:'',photoChanged:true})}>Hapus foto</button>}
+  </div> : <p className="admin-testimonial-empty">Belum ada testimoni. Testimoni yang dikirim customer lewat link akan muncul di sini.</p>}
+
+  {editingTestimonial && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setEditingTestimonial(null); }}>
+    <section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-testimonial-title">
+      <button className="modal-close" onClick={()=>setEditingTestimonial(null)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon" /></button>
+      <div className="admin-editor testimonial-admin-editor">
+        <div className="admin-list-head"><h2 id="admin-testimonial-title">Edit testimoni</h2><button type="button" onClick={()=>setEditingTestimonial(null)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon" /></button></div>
+        <label>Nama tampilan pelanggan<input maxLength={80} value={editingTestimonial.name} onChange={(event)=>setEditingTestimonial({...editingTestimonial,name:event.target.value})} placeholder="Contoh: N***a" /></label>
+        <label>Rating<select value={editingTestimonial.rating} onChange={(event)=>setEditingTestimonial({...editingTestimonial,rating:Number(event.target.value)})}>{[5,4,3,2,1].map((value)=><option key={value} value={value}>{value} dari 5 bintang</option>)}</select></label>
+        <label>Isi testimoni<textarea rows={4} maxLength={300} value={editingTestimonial.message} onChange={(event)=>setEditingTestimonial({...editingTestimonial,message:event.target.value})} placeholder="Tulis ulasan pelanggan..." /></label>
+        <small className="admin-help">{String(editingTestimonial.message || '').length}/300 karakter</small>
+        <label>Status publikasi<select value={editingTestimonial.status || 'approved'} onChange={(event)=>setEditingTestimonial({...editingTestimonial,status:event.target.value})}><option value="pending">Menunggu</option><option value="approved">Dipublikasikan</option><option value="rejected">Ditolak</option></select></label>
+        <div className="testimonial-upload">
+          <span className="testimonial-upload-label">Foto testimoni <small>Opsional</small></span>
+          {editingTestimonial.photoPreview && <img className="testimonial-admin-preview" src={editingTestimonial.photoPreview} alt="Preview foto testimoni" />}
+          <label className="testimonial-upload-control" htmlFor="admin-testimonial-photo">
+            <span className="testimonial-upload-plus"><PlusIcon className="admin-inline-icon" /></span>
+            <span><b>{editingTestimonial.photoPreview?'Ganti foto':'Tambahkan foto'}</b><small>JPG, PNG, WEBP · Maks. 5 MB</small></span>
+            <input id="admin-testimonial-photo" type="file" accept="image/jpeg,image/png,image/webp" onChange={handleAdminTestimonialPhoto} />
+          </label>
+          {editingTestimonial.photoPreview && <button className="testimonial-photo-remove" type="button" onClick={()=>setEditingTestimonial({...editingTestimonial,photoData:'',photoPreview:'',photoChanged:true})}>Hapus foto</button>}
+        </div>
+        <button type="button" className="primary-action" onClick={saveTestimonial} disabled={testimonialSaving}>{testimonialSaving ? 'Menyimpan...' : 'Simpan testimoni'}</button>
+        <button type="button" className="admin-cancel" onClick={()=>setEditingTestimonial(null)}>Batal</button>
+      </div>
+    </section>
+  </div>}
+</div>}
+{adminTab==='slides' && <div className="admin-content">
+  <div className="admin-list">
+    <div className="admin-list-head"><h2>Banner carousel</h2><button type="button" className="admin-add" onClick={openNewSlide}><PlusIcon className="admin-inline-icon" /> Tambah banner</button></div>
+    {slides.length ? <div className="admin-slide-grid">
+      {slides.map((sl,i)=><article className="admin-slide-card" key={sl.id}>
+        <div className="admin-slide-art">
+          {sl.image ? <img src={getImageSrc(sl.image)} alt={sl.adminTitle || `Banner ${i+1}`} onError={(event)=>{event.currentTarget.style.display='none';}} /> : <span className="admin-slide-art-empty">Belum ada gambar</span>}
+        </div>
+        <div className="admin-slide-copy">
+          <span className="admin-slide-order">Slide {i+1}</span>
+          <b>{sl.adminTitle || sl.caption || 'Tanpa judul'}</b>
+          <small>{sl.caption || 'Belum ada caption'}</small>
+        </div>
+        <div className="admin-slide-actions">
+          <button type="button" onClick={()=>openSlideEditor(sl)}>Edit</button>
+          <button type="button" className="admin-delete" onClick={()=>askConfirm({ title: 'Hapus banner?', message: `Slide ${i+1} akan dihapus permanen dari carousel.`, confirmLabel: 'Hapus banner', action: ()=>deleteSlide(sl) })}>Hapus</button>
+        </div>
+      </article>)}
+    </div> : <p className="admin-testimonial-empty">Belum ada banner. Tambahkan banner supaya carousel di halaman utama terisi.</p>}
+  </div>
+
+  {editingSlide && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setEditingSlide(null); }}>
+    <section className="option-modal admin-modal admin-modal--banner" role="dialog" aria-modal="true" aria-labelledby="admin-slide-title">
+      <button className="modal-close" onClick={()=>setEditingSlide(null)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon" /></button>
+      <div className="admin-editor">
+        <div className="admin-modal-body">
+          <div className="admin-list-head"><h2 id="admin-slide-title">{editingSlide.id==null ? 'Tambah banner' : 'Edit banner'}</h2></div>
+          <label>Judul banner<input value={editingSlide.adminTitle || ''} onChange={(event)=>setEditingSlide({...editingSlide,adminTitle:event.target.value})} placeholder="Discover | the Best Deals!" /></label>
+          <label>Caption<input value={editingSlide.caption || ''} onChange={(event)=>setEditingSlide({...editingSlide,caption:event.target.value})} placeholder="Promo spesial Locusz" /></label>
+          <label>Warna latar<select value={editingSlide.tone || 'lavender'} onChange={(event)=>setEditingSlide({...editingSlide,tone:event.target.value})}><option value="lavender">Lavender</option><option value="pink">Pink</option><option value="cream">Cream</option></select></label>
+          <label>Google Drive / Image URL<input value={editingSlide.image || ''} onChange={(event)=>setEditingSlide({...editingSlide,image:event.target.value})} placeholder="Paste link Google Drive di sini" /></label>
+          <p className="image-url-help">Upload banner ke Google Drive, aktifkan <b>Anyone with the link</b>, lalu paste link di sini.</p>
+          {editingSlide.image && <div className="admin-image-preview banner-preview"><span>Preview banner</span><img src={getImageSrc(editingSlide.image)} alt="Preview banner" onError={(event)=>{event.currentTarget.style.display='none';}} /></div>}
+        </div>
+        <div className="admin-modal-footer">
+          <button type="button" className="primary-action" onClick={saveSlide} disabled={slideSaving}>{slideSaving ? 'Menyimpan...' : editingSlide.id==null ? 'Tambahkan banner' : 'Simpan banner'}</button>
+          <button type="button" className="admin-cancel" onClick={()=>setEditingSlide(null)}>Batal</button>
+        </div>
+      </div>
+    </section>
+  </div>}
+</div>}
+{adminTab==='contacts' && <div className="admin-content admin-detail-content">
+  <article className="admin-detail-card">
+    <div className="admin-detail-head">
+      <span className="admin-detail-icon"><WhatsAppIcon /></span>
+      <div className="admin-detail-heading">
+        <span className="heading-kicker">KONTAK TOKO</span>
+        <h2>Kontak & WhatsApp</h2>
+        <p>Nomor ini dipakai untuk redirect pesanan dan tombol kontak di footer.</p>
+      </div>
+      <button type="button" className="admin-add" onClick={()=>{ setContactDraft({ adminWhatsApp, whatsappHandle, xUrl }); setContactsEditing(true); }}>Edit kontak</button>
     </div>
-    <button type="button" className="primary-action" onClick={saveTestimonial} disabled={testimonialSaving}>{testimonialSaving ? 'Menyimpan...' : 'Simpan testimoni'}</button>
-    <button type="button" className="admin-cancel" onClick={()=>setEditingTestimonial(null)}>Batal</button>
-  </div></section></div>}
+    <div className="admin-detail-grid">
+      <div>
+        <span>Nomor WhatsApp admin</span>
+        <b>{adminWhatsApp || '-'}</b>
+        <a href={`https://wa.me/${adminWhatsApp}`} target="_blank" rel="noopener noreferrer">Buka WhatsApp <ExternalLinkIcon className="inline-action-icon" /></a>
+      </div>
+      <div>
+        <span>Tampilan nomor di footer</span>
+        <b>{whatsappHandle || '-'}</b>
+        <small>Dilihat pengunjung di footer</small>
+      </div>
+      <div>
+        <span>Link X (Twitter)</span>
+        <b>{xUrl || '-'}</b>
+        <a href={xUrl} target="_blank" rel="noopener noreferrer">Buka profil <ExternalLinkIcon className="inline-action-icon" /></a>
+      </div>
+    </div>
+  </article>
+
+  {contactsEditing && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setContactsEditing(false); }}>
+    <section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-contact-title">
+      <button className="modal-close" onClick={()=>setContactsEditing(false)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon" /></button>
+      <div className="admin-editor">
+        <div className="admin-list-head"><h2 id="admin-contact-title">Edit kontak & WhatsApp</h2><button type="button" onClick={()=>setContactsEditing(false)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon" /></button></div>
+        <label>Nomor WhatsApp admin (tanpa +, contoh 628xxx)<input value={contactDraft.adminWhatsApp} onChange={(event)=>setContactDraft({...contactDraft,adminWhatsApp:event.target.value})} placeholder="6281234567890" /></label>
+        <label>Tampilan nomor WhatsApp di footer<input value={contactDraft.whatsappHandle} onChange={(event)=>setContactDraft({...contactDraft,whatsappHandle:event.target.value})} placeholder="+62 812-3456-7890" /></label>
+        <label>Link X (Twitter)<input value={contactDraft.xUrl} onChange={(event)=>setContactDraft({...contactDraft,xUrl:event.target.value})} placeholder="https://x.com/locusz" /></label>
+        <button type="button" className="primary-action" onClick={()=>saveSettings(contactDraft)} disabled={settingsSaving}>{settingsSaving ? 'Menyimpan...' : 'Simpan kontak'}</button>
+        <button type="button" className="admin-cancel" onClick={()=>setContactsEditing(false)}>Batal</button>
+      </div>
+    </section>
+  </div>}
 </div>}
 
-{adminTab==='slides' && <div className="admin-content"><div className="admin-list"><h2>Banner carousel</h2><button className="admin-add" onClick={addSlide}><PlusIcon className="admin-inline-icon" /> Tambah banner</button>{slides.map((sl,i)=><article className="admin-slide-row" key={i}><img src={sl.image} alt=""/><div><b>Slide {i+1}</b><small>{sl.caption}</small></div><button onClick={()=>setEditingSlide(i)}>Edit</button><button className="admin-delete" onClick={()=>deleteSlide(i)}>Hapus</button></article>)}</div><div className="admin-editor"><h2>Edit banner</h2><label>Slide<select value={editingSlide} onChange={e=>setEditingSlide(Number(e.target.value))}>{slides.map((_,i)=><option value={i}>Slide {i+1}</option>)}</select></label><label>Caption<input value={slides[editingSlide]?.caption||''} onChange={e=>setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,caption:e.target.value}:x))}/></label><label>Judul banner<input value={slides[editingSlide]?.adminTitle||''} onChange={e=>setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,adminTitle:e.target.value}:x))} placeholder="Discover | the Best Deals!"/></label><label>Google Drive / Image URL<input value={slides[editingSlide]?.image||''} onChange={e=>setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,image:e.target.value}:x))} placeholder="Paste link Google Drive di sini"/></label><p className="image-url-help">Upload banner ke Google Drive, aktifkan <b>Anyone with the link</b>, lalu paste link di sini.</p>{slides[editingSlide]?.image&&<div className="admin-image-preview banner-preview"><span>Preview banner</span><img src={getImageSrc(slides[editingSlide].image)} alt="Preview banner" onError={e=>{e.currentTarget.style.display='none'}}/></div>}<button className="primary-action" onClick={saveSlide} disabled={slideSaving}>{slideSaving ? 'Menyimpan...' : 'Simpan carousel'}</button></div></div>}</section>}
-    {adminTab==='contacts' && <div className="admin-content"><div className="admin-list"><h2>Kontak & WhatsApp</h2><p className="admin-category-note">Nomor WhatsApp digunakan untuk redirect pesanan dan kontak footer. Link X (Twitter) ditampilkan di footer.</p></div><div className="admin-editor"><label>Nomor WhatsApp admin (tanpa +, contoh 628xxx)<input value={adminWhatsApp} onChange={e=>setAdminWhatsApp(e.target.value)} placeholder="6281234567890"/></label><label>Tampilan nomor WhatsApp di footer<input value={whatsappHandle} onChange={e=>setWhatsappHandle(e.target.value)} placeholder="+62 812-3456-7890"/></label><label>Link X (Twitter)<input value={xUrl} onChange={e=>setXUrl(e.target.value)} placeholder="https://x.com/locusz"/></label><button className="primary-action" onClick={saveSettings} disabled={settingsSaving}>{settingsSaving ? 'Menyimpan...' : 'Simpan kontak'}</button></div></div>}{adminTab==='account' && <div className="admin-content"><div className="admin-editor"><h2>Akun Admin</h2><label>Nama<input value={accountName} onChange={e=>setAccountName(e.target.value)} /></label><label>Email<input value={accountEmail} onChange={e=>setAccountEmail(e.target.value)} /></label><label>Password saat ini<input type="password" value={currentPassword} onChange={e=>setCurrentPassword(e.target.value)} /></label><label>Password baru<input type="password" value={newPassword} onChange={e=>setNewPassword(e.target.value)} placeholder="Minimal 8 karakter" /></label><button className="primary-action" disabled={accountSaving} onClick={async()=>{setAccountSaving(true);try{const r=await fetch('/api/admin/account',{method:'PATCH',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:accountName,email:accountEmail,currentPassword,newPassword:newPassword||undefined})});const d=await r.json();if(!r.ok) throw new Error(d.message||'Gagal');setToast('Akun diperbarui');setCurrentPassword('');setNewPassword('');}catch(e){setToast(e.message);}finally{setAccountSaving(false);}}}>{accountSaving?'Menyimpan...':'Simpan akun'}</button></div></div>}
+{adminTab==='account' && <div className="admin-content admin-detail-content">
+  <article className="admin-detail-card">
+    <div className="admin-detail-head">
+      <span className="admin-account-avatar">{(accountName || accountEmail || 'A').trim().charAt(0).toUpperCase()}</span>
+      <div className="admin-detail-heading">
+        <span className="heading-kicker">AKUN ADMINISTRATOR</span>
+        <h2>{accountName || 'Administrator'}</h2>
+        <p>{accountEmail || '-'}</p>
+      </div>
+      <button type="button" className="admin-add" onClick={()=>setAccountEditing(true)}>Edit akun</button>
+    </div>
+    <div className="admin-detail-grid">
+      <div><span>Nama tampilan</span><b>{accountName || '-'}</b></div>
+      <div><span>Email login</span><b>{accountEmail || '-'}</b></div>
+      <div><span>Peran</span><b>Administrator</b><small>Akses penuh ke panel admin</small></div>
+      <div><span>Keamanan</span><b>Password aktif</b><small>Ganti lewat tombol Edit akun</small></div>
+    </div>
+    <p className="admin-detail-note">Detail akun hanya ditampilkan sebagai ringkasan. Klik Edit akun bila ingin mengganti nama, email, atau password.</p>
+  </article>
+
+  {accountEditing && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setAccountEditing(false); }}>
+    <section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-account-title">
+      <button className="modal-close" onClick={()=>setAccountEditing(false)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon" /></button>
+      <div className="admin-editor">
+        <div className="admin-list-head"><h2 id="admin-account-title">Edit akun admin</h2><button type="button" onClick={()=>setAccountEditing(false)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon" /></button></div>
+        <label>Nama<input value={accountName} onChange={(event)=>setAccountName(event.target.value)} autoComplete="name" /></label>
+        <label>Email<input type="email" value={accountEmail} onChange={(event)=>setAccountEmail(event.target.value)} autoComplete="email" /></label>
+        <p className="admin-help">Kosongkan bagian password bila tidak ingin menggantinya.</p>
+        <label>Password saat ini<input type="password" value={currentPassword} onChange={(event)=>setCurrentPassword(event.target.value)} autoComplete="current-password" /></label>
+        <label>Password baru<input type="password" value={newPassword} onChange={(event)=>setNewPassword(event.target.value)} placeholder="Minimal 8 karakter" autoComplete="new-password" /></label>
+        <button type="button" className="primary-action" onClick={saveAccount} disabled={accountSaving}>{accountSaving ? 'Menyimpan...' : 'Simpan akun'}</button>
+        <button type="button" className="admin-cancel" onClick={()=>setAccountEditing(false)}>Batal</button>
+      </div>
+    </section>
+  </div>}
+</div>}
+</section>}
+
+{inviteModal && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setInviteModal(null); }}>
+  <section className="option-modal admin-modal invite-modal" role="dialog" aria-modal="true" aria-labelledby="invite-modal-title">
+    <button className="modal-close" onClick={()=>setInviteModal(null)} aria-label="Tutup"><CloseIcon className="admin-inline-icon" /></button>
+    <div className="admin-editor">
+      <div className="admin-list-head"><h2 id="invite-modal-title">{inviteModal.created ? 'Link siap dikirim' : 'Buat link testimoni'}</h2><button type="button" onClick={()=>setInviteModal(null)} aria-label="Tutup"><CloseIcon className="admin-inline-icon" /></button></div>
+      {inviteModal.created ? <>
+        <p className="admin-detail-note">Kirim link berikut ke customer. Link hanya bisa dipakai satu kali dan berlaku sampai {formatAdminDate(inviteModal.created.expiresAt)}.</p>
+        <div className="invite-result"><span>{buildInviteUrl(inviteModal.created.token)}</span></div>
+        <button type="button" className="primary-action" onClick={()=>copyInviteLink(inviteModal.created)}>{copiedToken===inviteModal.created.token ? 'Link tersalin' : 'Salin link'}</button>
+        <button type="button" className="admin-cancel" onClick={()=>shareInviteWhatsApp(inviteModal.created)}>Kirim via WhatsApp</button>
+        <button type="button" className="admin-cancel" onClick={()=>setInviteModal(null)}>Selesai</button>
+      </> : <>
+        <p className="admin-detail-note">Customer akan membuka halaman form testimoni khusus. Mereka tidak melihat akun atau panel admin.</p>
+        <label>Nama customer (opsional)<input value={inviteModal.label} onChange={(event)=>setInviteModal({...inviteModal,label:event.target.value})} maxLength={80} placeholder="Contoh: Nabila" /></label>
+        <label>Masa berlaku<select value={inviteModal.expiresInDays} onChange={(event)=>setInviteModal({...inviteModal,expiresInDays:Number(event.target.value)})}><option value={7}>7 hari</option><option value={14}>14 hari</option><option value={30}>30 hari</option><option value={90}>90 hari</option></select></label>
+        <button type="button" className="primary-action" onClick={createInvite} disabled={inviteSaving}>{inviteSaving ? 'Membuat link...' : 'Buat link testimoni'}</button>
+        <button type="button" className="admin-cancel" onClick={()=>setInviteModal(null)}>Batal</button>
+      </>}
+    </div>
+  </section>
+</div>}
+
+{confirmDialog && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setConfirmDialog(null); }}>
+  <section className="option-modal confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirm-dialog-title" aria-describedby="confirm-dialog-message">
+    <span className="confirm-dialog-icon"><CloseIcon className="confirm-dialog-glyph" /></span>
+    <h2 id="confirm-dialog-title">{confirmDialog.title}</h2>
+    <p id="confirm-dialog-message">{confirmDialog.message}</p>
+    <div className="confirm-dialog-actions">
+      <button type="button" className="admin-cancel" onClick={()=>setConfirmDialog(null)}>Batal</button>
+      <button type="button" className="confirm-dialog-delete" onClick={()=>{ const run = confirmDialog.action; setConfirmDialog(null); if (run) run(); }}>{confirmDialog.confirmLabel || 'Hapus'}</button>
+    </div>
+  </section>
+</div>}
 {showGuideModal && <div className="modal-backdrop" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)setShowGuideModal(false);}}><section className="option-modal guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title"><button className="modal-close" onClick={()=>setShowGuideModal(false)} aria-label="Tutup panduan"><CloseIcon className="admin-inline-icon" /></button><div className="guide-modal-heading"><span className="heading-kicker">SHOPPING GUIDE</span><h2 id="guide-modal-title">Panduan Pembelian</h2><p>Ikuti langkah berikut untuk menyelesaikan pesanan di Locusz.</p></div><ol className="guide-steps"><li><span>01</span><div><b>Pilih produk</b><p>Temukan produk yang kamu inginkan, lalu buka pilihan paket atau variannya.</p></div></li><li><span>02</span><div><b>Tentukan varian dan jumlah</b><p>Pilih durasi atau varian yang sesuai, kemudian tambahkan produk ke keranjang.</p></div></li><li><span>03</span><div><b>Periksa keranjang</b><p>Pastikan produk, varian, jumlah, dan total pesanan sudah benar sebelum checkout.</p></div></li><li><span>04</span><div><b>Lakukan pembayaran</b><p>Ikuti instruksi checkout dan selesaikan pembayaran melalui QRIS sesuai nominal pesanan.</p></div></li><li><span>05</span><div><b>Konfirmasi ke admin</b><p>Kirim bukti pembayaran melalui WhatsApp admin dan sertakan informasi pesanan agar dapat diproses.</p></div></li></ol><button className="primary-action guide-modal-action" onClick={()=>setShowGuideModal(false)}>Mengerti, mulai belanja <span><HeartIcon className="inline-heart" /></span></button></section></div>}{optionProduct && <div className="modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setOptionProduct(null)}}><section className="option-modal" role="dialog" aria-modal="true" aria-labelledby="option-title"><button className="modal-close" onClick={()=>setOptionProduct(null)} aria-label="Tutup"><CloseIcon className="admin-inline-icon" /></button><div className="option-product-head"><img src={getImageSrc(optionProduct.image)} alt={optionProduct.name}/><div><span className="heading-kicker">PILIH PAKET</span><h2 id="option-title">{optionProduct.name}</h2><p>Pilih durasi subscription yang kamu inginkan.</p></div></div><div className="variant-list">{(optionProduct.variants||[{label:'1 bulan',price:optionProduct.price}]).map(v=><button type="button" className={selectedVariant===v.label?'variant-option selected':'variant-option'} key={v.label} onClick={()=>setSelectedVariant(v.label)}><span className="variant-radio"/><span className="variant-label"><b>{v.label}</b><small>{v.description||'Akses premium'}</small></span><strong>{rupiah(v.price)}</strong></button>)}</div><div className="modal-bottom"><div><small>Total per item</small><b>{rupiah(optionProduct.variants?.find(v=>v.label===selectedVariant)?.price||optionProduct.price)}</b></div><button className="primary-action" onClick={addSelectedToCart}>Tambah ke cart <span><HeartIcon className="inline-heart" /></span></button></div></section></div>}
       <img className="cloud cloud-bottom-left reveal" src={cloudBottomLeftImg} alt="" aria-hidden="true" />
       <img className="cloud cloud-bottom-right reveal" src={cloudBottomRightImg} alt="" aria-hidden="true" /><div className={toast?'toast show':'toast'} role="status" aria-live="polite">{toast}</div>
