@@ -272,9 +272,9 @@ export default function App() {
   useEffect(() => {
     const syncFromHash = () => {
       const hash = window.location.hash.replace('#', '').toLowerCase();
+      if (!hash) return;
       if (hash === 'login') setPage('login');
       else if (hash === 'admin') setPage(adminAccess && authSession?.user ? 'admin' : 'login');
-      else setPage('home');
     };
     window.addEventListener('hashchange', syncFromHash);
     syncFromHash();
@@ -555,7 +555,7 @@ export default function App() {
   const goSlide = (index) => setSlide((index + slides.length) % slides.length);
   const goHome = () => { setPage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const goTestimonials = () => { setPage('testimonials'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
-  const goAdmin=()=>{if(adminAccess && authSession?.user){setPage('admin');}else if(authSession?.user){setToast('Akun ini tidak memiliki akses admin');}else{setLoginError('');setPage('login');}window.scrollTo({top:0,behavior:'smooth'});};
+  const goAdmin=()=>{if(adminAccess && authSession?.user){setPage('admin');window.location.hash='admin';}else if(authSession?.user){setToast('Akun ini tidak memiliki akses admin');}else{setLoginError('');setPage('login');window.location.hash='login';}window.scrollTo({top:0,behavior:'smooth'});};
   const handleAdminLogin = async (event) => {
     event.preventDefault();
     setLoginError('');
@@ -571,6 +571,7 @@ export default function App() {
       setAdminAccess(true);
       setLoginPassword('');
       setPage('admin');
+      window.location.hash = 'admin';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (error) {
       setLoginError(error.message || 'Login gagal. Periksa koneksi dan coba lagi.');
