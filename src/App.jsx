@@ -159,7 +159,7 @@ function LoadingScreen({ assets, onComplete }) {
     Promise.all([...imagePromises, fontPromise, paintPromise]).then(() => {
       if (cancelled) return;
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const minimumDuration = reducedMotion ? 500 : 2200;
+      const minimumDuration = reducedMotion ? 800 : 4000;
       const remaining = Math.max(0, minimumDuration - (Date.now() - startedAt));
       const finishTimer = window.setTimeout(() => {
         if (cancelled) return;
@@ -630,7 +630,7 @@ export default function App() {
           <button type="button" className="promo-arrow" onClick={goTestimonials} aria-label="Buka halaman testimoni"><ChevronIcon /></button>
         </article>
       </section>
-      <section className="catalog-section"><div className="catalog-search-row"><label className="search"><SparkleFour className="search-star" color="#ffde86" outline="#f6c25f" /><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search for products..." aria-label="Cari produk" /><SearchIcon className="search-icon" /></label><div className="view-switch"><button className={view==='grid'?'view-btn selected':'view-btn'} onClick={()=>setView('grid')} aria-label="Tampilan kisi"><GridIcon /></button><button className={view==='list'?'view-btn selected':'view-btn'} onClick={()=>setView('list')} aria-label="Tampilan daftar"><ListIcon /></button></div></div><nav className="category-bar" aria-label="Kategori produk">
+      <section className="catalog-section"><div className="catalog-search-row reveal"><label className="search"><SparkleFour className="search-star" color="#ffde86" outline="#f6c25f" /><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search for products..." aria-label="Cari produk" /><SearchIcon className="search-icon" /></label><div className="view-switch"><button className={view==='grid'?'view-btn selected':'view-btn'} onClick={()=>setView('grid')} aria-label="Tampilan kisi"><GridIcon /></button><button className={view==='list'?'view-btn selected':'view-btn'} onClick={()=>setView('list')} aria-label="Tampilan daftar"><ListIcon /></button></div></div><nav className="category-bar reveal" aria-label="Kategori produk">
         <div className="category-track">
           <button type="button" className={selectedCategory==='all'?'category-chip active':'category-chip'} onClick={()=>setSelectedCategory('all')}><CategoryAllIcon />Semua</button>
           {staticCategories.filter(({id})=>categoryVisibility[id]!==false).map(({id,label,Icon})=><button type="button" key={id} className={selectedCategory===id?'category-chip active':'category-chip'} onClick={()=>setSelectedCategory(id)}><Icon />{label}</button>)}
