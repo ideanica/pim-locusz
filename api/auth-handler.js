@@ -1,8 +1,6 @@
+import { toNodeHandler } from "better-auth/node";
 import { auth } from "../src/lib/auth.js";
+const nodeHandler = toNodeHandler(auth);
 export default async function handler(req, res) {
-  const path = req.query?.path ? "/api/auth/" + req.query.path : req.url;
-  const host = req.headers?.host || "pim-locusz.vercel.app";
-  const proto = req.headers?.["x-forwarded-proto"] || "https";
-  req.url = `${proto}://${host}${path}`;
-  return auth.handler(req, res);
+  return nodeHandler(req, res);
 }
