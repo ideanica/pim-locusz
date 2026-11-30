@@ -5,65 +5,9 @@ import cloudTopImg from './assets/cloud-top-left.webp';
 import cloudMainImg from './assets/cloud-main.webp';
 import cloudBottomLeftImg from './assets/cloud-bottom-left.webp';
 import cloudBottomRightImg from './assets/cloud-bottom-right.webp';
-import heroBagImg from './assets/hero-bag.png';
-import promoGiftImg from './assets/promo-gift.png';
-import promoCalendarImg from './assets/promo-calendar.png';
 import { ShopArt } from './illustrations';
 import { CartIcon, ChevronIcon, SunIcon, GridIcon, HeartIcon, ListIcon, MoonIcon, SearchIcon, SparkleFour, StarFive, CategoryAllIcon, GamepadIcon, PhoneCreditIcon, StreamingIcon, EducationIcon, EditingIcon, DesignIcon, MusicIcon, WalletIcon, MoreCategoryIcon, GearIcon, ArrowRightIcon, ArrowLeftIcon, ExternalLinkIcon, WhatsAppIcon, XIcon, PlusIcon, CloseIcon } from './icons';
 
-const initialProducts = [
-  { id: 101, name: 'Roblox Premium', category: 'game', price: 45000, image: 'https://drive.google.com/thumbnail?id=1CCGfutuBL1Me0g8iJ1AZWhcTXZyJazqX&sz=w1600', soldCount: 128, stockStatus: 'Tersedia', variants: [{label:'Robux 400',price:45000},{label:'Robux 800',price:89000},{label:'Robux 1.700',price:179000}] },
-  { id: 102, name: 'Mobile Legends Diamonds', category: 'game', price: 16000, image: 'https://drive.google.com/thumbnail?id=1m-Sjwh3yprDdYAZ_tl-EOqAuOyQnD1Qc&sz=w1600', soldCount: 246, stockStatus: 'Tersedia', variants: [{label:'86 Diamonds',price:16000},{label:'172 Diamonds',price:32000},{label:'257 Diamonds',price:47000},{label:'Weekly Diamond Pass',price:30000}] },
-  { id: 103, name: 'Free Fire Diamonds', category: 'game', price: 10000, image: 'https://drive.google.com/thumbnail?id=1pfJtQVGJ-qdcQyng9NtyF2Kslohi9DWb&sz=w1600', soldCount: 184, stockStatus: 'Tersedia', variants: [{label:'70 Diamonds',price:10000},{label:'140 Diamonds',price:20000},{label:'355 Diamonds',price:49000}] },
-  { id: 104, name: 'Valorant Points', category: 'game', price: 15000, image: 'https://drive.google.com/thumbnail?id=19DXwp5bai5nNWEvFQwVCcY3IVXoAtqf4&sz=w1600', soldCount: 76, stockStatus: 'Terbatas', variants: [{label:'125 VP',price:15000},{label:'420 VP',price:49000},{label:'700 VP',price:79000}] },
-  { id: 105, name: 'Spotify Premium', category: 'musik', price: 22000, image: 'https://drive.google.com/thumbnail?id=1CbT53nNHWMky_4PuPt7_bXOuGd7ljaue&sz=w1600', soldCount: 312, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:22000},{label:'3 bulan',price:60000},{label:'6 bulan',price:115000},{label:'12 bulan',price:220000}] },
-  { id: 106, name: 'YouTube Music Premium', category: 'musik', price: 25000, image: 'https://drive.google.com/thumbnail?id=1beeMH1IBH59we5ChjF3msXCnFBhd0PPk&sz=w1600', soldCount: 93, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:25000},{label:'3 bulan',price:69000},{label:'12 bulan',price:260000}] },
-  { id: 107, name: 'Apple Music', category: 'musik', price: 30000, image: 'https://drive.google.com/thumbnail?id=1NPmre9kpeaNMG_-cRqqe1bPPuqdFVclF&sz=w1600', soldCount: 58, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:30000},{label:'3 bulan',price:85000},{label:'12 bulan',price:330000}] },
-  { id: 108, name: 'ChatGPT Plus', category: 'edukasi', price: 75000, image: 'https://drive.google.com/thumbnail?id=1gLmfJOzoxn4dxtUZqWPf9pKcMoNiA71l&sz=w1600', soldCount: 142, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:75000},{label:'3 bulan',price:215000}] },
-  { id: 109, name: 'Claude Pro', category: 'edukasi', price: 85000, image: 'https://drive.google.com/thumbnail?id=1MO5Qhz31mVvHm2ksDUA39WIEnW9Jodbd&sz=w1600', soldCount: 41, stockStatus: 'Terbatas', variants: [{label:'1 bulan',price:85000},{label:'3 bulan',price:245000}] },
-  { id: 110, name: 'Google Gemini Advanced', category: 'edukasi', price: 79000, image: 'https://drive.google.com/thumbnail?id=1ILeYDIXeRVlq8-1IXMiQgl3ZMuK9vvLW&sz=w1600', soldCount: 67, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:79000},{label:'3 bulan',price:225000}] },
-  { id: 111, name: 'Netflix Premium', category: 'streaming', price: 35000, image: 'https://drive.google.com/thumbnail?id=10geXvRXcT-TIy_vwvs0joyynCRTk74AW&sz=w1600', soldCount: 205, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:35000},{label:'3 bulan',price:99000}] },
-  { id: 112, name: 'Disney+ Hotstar', category: 'streaming', price: 28000, image: 'https://drive.google.com/thumbnail?id=1VBOYOj3LI8NEm_vgXw8HnvgQK45FFosA&sz=w1600', soldCount: 88, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:28000},{label:'3 bulan',price:79000}] },
-  { id: 113, name: 'Canva Pro', category: 'desain', price: 20000, image: 'https://drive.google.com/thumbnail?id=1eZ-Sup_NTNNOm3LsO_rDbX-ASELCrnXz&sz=w1600', soldCount: 119, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:20000},{label:'3 bulan',price:55000},{label:'12 bulan',price:200000}] },
-  { id: 114, name: 'CapCut Pro', category: 'editing', price: 25000, image: 'https://drive.google.com/thumbnail?id=1htEgFgzv9Bp-IAN71_8lKnClyFH3Slh0&sz=w1600', soldCount: 97, stockStatus: 'Tersedia', variants: [{label:'1 bulan',price:25000},{label:'3 bulan',price:69000}] },
-  { id: 115, name: 'Picsart Gold', category: 'editing', price: 18000, image: '', soldCount: 54, stockStatus: 'Terbatas', variants: [{label:'1 bulan',price:18000},{label:'3 bulan',price:49000}] },
-];
-const loadInitialProducts = () => {
-  try {
-    const saved = JSON.parse(localStorage.getItem('locusz-products') || 'null');
-    const isOldPlaceholder = Array.isArray(saved) && saved.length === 3
-      && saved.some((item) => ['Cute Bunny Plush', 'Pastel Tumbler', 'Cat Cushion'].includes(item.name));
-    if (!Array.isArray(saved) || isOldPlaceholder) return initialProducts;
-    const initialById = new Map(initialProducts.map((product) => [product.id, product]));
-    const seededImageUrls = new Set(initialProducts.map((product) => product.image).filter(Boolean));
-    return saved.map((product) => {
-      const initial = initialById.get(product.id);
-      const hasLegacyImage = typeof product.image === 'string'
-        && /(?:cdn\\.simpleicons\\.org|commons\\.wikimedia\\.org)/i.test(product.image);
-      // Re-align known catalog seed images by product ID. This repairs older
-      // localStorage data where the correct Drive links were assigned to the wrong products.
-      const hasSeededCatalogImage = seededImageUrls.has(product.image);
-      return initial && (hasLegacyImage || hasSeededCatalogImage)
-        ? { ...product, image: initial.image }
-        : product;
-    });
-  } catch {
-    return initialProducts;
-  }
-};
-const initialSlides = [
-  { title: 'Discover|the Best Deals!', caption: 'Shop smarter, live better', image: heroBagImg, tone: 'lavender' },
-  { title: 'Little Things,|Big Happiness', caption: 'Find your everyday favorites', image: promoGiftImg, tone: 'pink' },
-  { title: 'Make Every Day|a Little Brighter', caption: 'Lovely picks for lovely days', image: promoCalendarImg, tone: 'cream' },
-];
-const bannerSeedSlides = [
-  { title: 'Banner Promo', caption: 'Promo spesial Locusz', image: 'https://drive.google.com/thumbnail?id=1wYMG8hpDat4U8LFkpU9fb2_fJc4ONO4P&sz=w1600', tone: 'lavender' },
-  { title: 'Banner Promo', caption: 'Promo spesial Locusz', image: 'https://drive.google.com/thumbnail?id=111KCOgV3nUBF8lm0QQ4H8PtbfOez7IHf&sz=w1600', tone: 'pink' },
-  { title: 'Banner Promo', caption: 'Promo spesial Locusz', image: 'https://drive.google.com/file/d/1AnLyg9tZNADSYcrBgrqmTVQ8eeiRGTrD/view?usp=drive_link', tone: 'lavender' },
-  { title: 'Banner Promo', caption: 'Promo spesial Locusz', image: 'https://drive.google.com/file/d/1Lce1Dc5bcOdi3YmFgdjqQcIWcw8gssZt/view?usp=drive_link', tone: 'pink' },
-  { title: 'Banner Promo', caption: 'Promo spesial Locusz', image: 'https://drive.google.com/file/d/1h-vT5YcgQ_Y99hXjmPKO9lqwkDCimGjt/view?usp=drive_link', tone: 'cream' },
-  { title: 'Banner Promo', caption: 'Promo spesial Locusz', image: 'https://drive.google.com/file/d/1s22TDSyhbX3cgXIJbXGsaBcHz1bRfWE1/view?usp=drive_link', tone: 'lavender' },
-];
 const getImageSrc = (url) => {
   if (!url) return '';
   const match = url.match(/(?:drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=|thumbnail\?id=))([a-zA-Z0-9_-]+)/);
@@ -76,9 +20,6 @@ const normalizeStockStatus = (value) => {
   return 'Tersedia';
 };
 const rupiah = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n);
-const ADMIN_WHATSAPP = '6281234567890';
-const WHATSAPP_HANDLE = '+62 812-3456-7890';
-const X_URL = 'https://x.com/locusz';
 
 const staticCategories = [
   { id: 'game', label: 'Game', Icon: GamepadIcon },
@@ -98,7 +39,7 @@ const normalizeCategoryId = (value) => {
 };
 
 
-function LoadingScreen({ assets, onComplete }) {
+function LoadingScreen({ assets, ready = true, onComplete }) {
   const [isNight, setIsNight] = useState(false);
   const [progress, setProgress] = useState(0);
   const [isLeaving, setIsLeaving] = useState(false);
@@ -179,10 +120,10 @@ function LoadingScreen({ assets, onComplete }) {
   }, [assets]);
 
   useEffect(() => {
-    if (!isLeaving) return undefined;
+    if (!isLeaving || !ready) return undefined;
     const timer = window.setTimeout(onComplete, 750);
     return () => window.clearTimeout(timer);
-  }, [isLeaving, onComplete]);
+  }, [isLeaving, ready, onComplete]);
 
   const segments = Array.from({ length: 18 }, (_, index) => index < Math.ceil((progress / 100) * 18));
 
@@ -282,8 +223,15 @@ export default function App() {
   const [showLoginPassword, setShowLoginPassword] = useState(false);
   const [loginBusy, setLoginBusy] = useState(false);
   const [loginError, setLoginError] = useState('');
-  const [products, setProducts] = useState(loadInitialProducts);
-  const [slides, setSlides] = useState(()=>{try{const saved=JSON.parse(localStorage.getItem('locusz-slides')||'null');if(Array.isArray(saved)){const existing=new Set(saved.map((item)=>item?.image));const additions=bannerSeedSlides.filter((item)=>!existing.has(item.image));return [...saved,...additions].map((item,i)=>({...initialSlides[i],...item,title:typeof item.title==='string'?item.title:initialSlides[i]?.title||item.title||''}));}return [...initialSlides,...bannerSeedSlides];}catch{return [...initialSlides,...bannerSeedSlides];}});
+  const [products, setProducts] = useState([]);
+  const [slides, setSlides] = useState([]);
+  const [adminWhatsApp, setAdminWhatsApp] = useState('6281234567890');
+  const [whatsappHandle, setWhatsappHandle] = useState('+62 812-3456-7890');
+  const [xUrl, setXUrl] = useState('https://x.com/locusz');
+  const [dataLoading, setDataLoading] = useState(true);
+  const [productSaving, setProductSaving] = useState(false);
+  const [slideSaving, setSlideSaving] = useState(false);
+  const [settingsSaving, setSettingsSaving] = useState(false);
   const [adminTab,setAdminTab]=useState('products');
   const [testimonials, setTestimonials] = useState([]);
   const [testimonialIndex, setTestimonialIndex] = useState(0);
@@ -316,9 +264,8 @@ export default function App() {
   const [optionProduct, setOptionProduct] = useState(null);
   const [selectedVariant, setSelectedVariant] = useState('1 bulan');
   const [showInitialLoader, setShowInitialLoader] = useState(true);
-  const loadingAssets = useMemo(() => [cloudTopImg, cloudMainImg, cloudBottomLeftImg, cloudBottomRightImg, ...products.map((product) => getImageSrc(product.image)), ...slides.map((item) => getImageSrc(item.image))], [products, slides]);
+  const loadingAssets = useMemo(() => [cloudTopImg, cloudMainImg, cloudBottomLeftImg, cloudBottomRightImg], []);
 
-  useEffect(() => { localStorage.setItem('locusz-products',JSON.stringify(products)); },[products]);
   useEffect(() => { localStorage.setItem('locusz-category-visibility',JSON.stringify(categoryVisibility)); },[categoryVisibility]);
   useEffect(() => {
     if (!authSession?.user?.id) return undefined;
@@ -329,7 +276,26 @@ export default function App() {
       .catch(() => { if (active) setAdminAccess(false); });
     return () => { active = false; };
   }, [authSession?.user?.id]);
-  useEffect(() => { localStorage.setItem('locusz-slides',JSON.stringify(slides)); },[slides]);
+  useEffect(() => {
+    let active = true;
+    Promise.all([
+      fetch('/api/products', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({ products: [] })),
+      fetch('/api/slides', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({ slides: [] })),
+      fetch('/api/settings', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({ settings: null })),
+    ]).then(([productsResult, slidesResult, settingsResult]) => {
+      if (!active) return;
+      if (Array.isArray(productsResult?.products)) setProducts(productsResult.products);
+      if (Array.isArray(slidesResult?.slides)) setSlides(slidesResult.slides);
+      if (settingsResult?.settings) {
+        setAdminWhatsApp(settingsResult.settings.adminWhatsApp || '6281234567890');
+        setWhatsappHandle(settingsResult.settings.whatsappHandle || '+62 812-3456-7890');
+        setXUrl(settingsResult.settings.xUrl || 'https://x.com/locusz');
+      }
+    }).finally(() => {
+      if (active) setDataLoading(false);
+    });
+    return () => { active = false; };
+  }, []);
   useEffect(() => {
     if (showInitialLoader) return;
     const elements = Array.from(document.querySelectorAll('.reveal'));
@@ -434,6 +400,139 @@ export default function App() {
   const openProductOptions = (product) => { setOptionProduct(product); setSelectedVariant(product.variants?.[0]?.label || '1 bulan'); };
   const addSelectedToCart = () => { if(!optionProduct)return; const key=optionProduct.id+'|'+selectedVariant; setCart(old=>({...old,[key]:(old[key]||0)+1})); setToast(optionProduct.name+' · '+selectedVariant+' ditambahkan'); setOptionProduct(null); };
   const changeQty = (key, delta) => setCart(old => { const next = (old[key] || 0) + delta; if (next <= 0) { const copy = { ...old }; delete copy[key]; return copy; } return { ...old, [key]: next }; });
+  const saveProduct = async () => {
+    if (!editingProduct) return;
+    const product = editingProduct;
+    const payload = {
+      name: product.name,
+      category: product.category,
+      price: product.price,
+      image: product.image,
+      soldCount: product.soldCount,
+      stockStatus: product.stockStatus,
+      variants: product.variants,
+    };
+    const exists = products.some((item) => item.id === product.id);
+    setProductSaving(true);
+    try {
+      const response = await fetch('/api/products', {
+        method: exists ? 'PATCH' : 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(exists ? { id: product.id, ...payload } : payload),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message || 'Produk gagal disimpan.');
+      const saved = result.product;
+      setProducts((old) => exists
+        ? old.map((item) => (item.id === saved.id ? saved : item))
+        : [...old, saved]);
+      setEditingProduct(null);
+      setToast('Pricelist tersimpan');
+    } catch (error) {
+      setToast(error.message || 'Produk gagal disimpan.');
+    } finally {
+      setProductSaving(false);
+    }
+  };
+  const deleteProduct = async (id) => {
+    if (!window.confirm('Hapus produk ini secara permanen?')) return;
+    try {
+      const response = await fetch('/api/products', {
+        method: 'DELETE',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message || 'Produk gagal dihapus.');
+      setProducts((old) => old.filter((item) => item.id !== id));
+      setToast('Produk berhasil dihapus');
+    } catch (error) {
+      setToast(error.message || 'Produk gagal dihapus.');
+    }
+  };
+  const addSlide = async () => {
+    try {
+      const response = await fetch('/api/slides', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: 'Banner Promo', caption: 'Promo spesial Locusz', image: '', tone: 'lavender' }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message || 'Banner gagal ditambahkan.');
+      setSlides((old) => [...old, result.slide]);
+      setEditingSlide(slides.length);
+      setToast('Banner ditambahkan');
+    } catch (error) {
+      setToast(error.message || 'Banner gagal ditambahkan.');
+    }
+  };
+  const deleteSlide = async (index) => {
+    const slide = slides[index];
+    if (!slide) return;
+    if (!window.confirm('Hapus banner ini secara permanen?')) return;
+    try {
+      const response = await fetch('/api/slides', {
+        method: 'DELETE',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: slide.id }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message || 'Banner gagal dihapus.');
+      setSlides((old) => old.filter((_, i) => i !== index));
+      setEditingSlide(0);
+      setToast('Banner berhasil dihapus');
+    } catch (error) {
+      setToast(error.message || 'Banner gagal dihapus.');
+    }
+  };
+  const saveSlide = async () => {
+    const slide = slides[editingSlide];
+    if (!slide) return;
+    setSlideSaving(true);
+    try {
+      const response = await fetch('/api/slides', {
+        method: 'PATCH',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: slide.id, title: slide.title, caption: slide.caption, image: slide.image, tone: slide.tone, adminTitle: slide.adminTitle }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message || 'Banner gagal disimpan.');
+      setSlides((old) => old.map((item, i) => (i === editingSlide ? result.slide : item)));
+      setToast('Carousel tersimpan');
+    } catch (error) {
+      setToast(error.message || 'Banner gagal disimpan.');
+    } finally {
+      setSlideSaving(false);
+    }
+  };
+  const saveSettings = async () => {
+    setSettingsSaving(true);
+    try {
+      const response = await fetch('/api/settings', {
+        method: 'PATCH',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ adminWhatsApp, whatsappHandle, xUrl }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message || 'Pengaturan gagal disimpan.');
+      if (result.settings) {
+        setAdminWhatsApp(result.settings.adminWhatsApp);
+        setWhatsappHandle(result.settings.whatsappHandle);
+        setXUrl(result.settings.xUrl);
+      }
+      setToast('Kontak tersimpan');
+    } catch (error) {
+      setToast(error.message || 'Pengaturan gagal disimpan.');
+    } finally {
+      setSettingsSaving(false);
+    }
+  };
   const goSlide = (index) => setSlide((index + slides.length) % slides.length);
   const goHome = () => { setPage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const goTestimonials = () => { setPage('testimonials'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
@@ -469,8 +568,8 @@ export default function App() {
   const goCart = () => { setPage('cart'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const goCheckout = () => { if (!cartItems.length) return; setCheckoutMode('choice'); setPage('checkout'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const handleProofUpload = (e) => { const file=e.target.files?.[0]; if(!file)return; setProofFile(file); setProofPreview(URL.createObjectURL(file)); };
-  const sendOrderWhatsApp = (e) => { e.preventDefault(); if(!proofFile)return; const lines=['Halo Locusz! Saya ingin konfirmasi pesanan:','',...cartItems.map(p=>`- ${p.name} x${p.qty} = ${rupiah(p.price*p.qty)}`),'',`Subtotal: ${rupiah(subtotal)}`,`Ongkir: ${rupiah(shipping)}`,`TOTAL: ${rupiah(total)}`,'','Metode pembayaran: QRIS','Bukti pembayaran: (akan saya lampirkan di chat ini)']; const message=encodeURIComponent(lines.join('\\n')); window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${message}`,'_blank','noopener,noreferrer'); };
-  const askAdminWhatsApp = () => { const lines=['Halo Admin Locusz! Saya ingin bertanya mengenai pesanan ini:','',...cartItems.map(p=>`- ${p.name} (${p.variant}) x${p.qty} = ${rupiah(p.price*p.qty)}`),'',`Subtotal: ${rupiah(subtotal)}`,`Ongkir: ${rupiah(shipping)}`,`Estimasi total: ${rupiah(total)}`,'','Apakah produk/paket tersebut masih tersedia? Saya juga ingin bertanya lebih lanjut sebelum melakukan checkout.']; const message=encodeURIComponent(lines.join('\\n')); window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${message}`,'_blank','noopener,noreferrer'); };
+  const sendOrderWhatsApp = (e) => { e.preventDefault(); if(!proofFile)return; const lines=['Halo Locusz! Saya ingin konfirmasi pesanan:','',...cartItems.map(p=>`- ${p.name} x${p.qty} = ${rupiah(p.price*p.qty)}`),'',`Subtotal: ${rupiah(subtotal)}`,`Ongkir: ${rupiah(shipping)}`,`TOTAL: ${rupiah(total)}`,'','Metode pembayaran: QRIS','Bukti pembayaran: (akan saya lampirkan di chat ini)']; const message=encodeURIComponent(lines.join('\\n')); window.open(`https://wa.me/${adminWhatsApp}?text=${message}`,'_blank','noopener,noreferrer'); };
+  const askAdminWhatsApp = () => { const lines=['Halo Admin Locusz! Saya ingin bertanya mengenai pesanan ini:','',...cartItems.map(p=>`- ${p.name} (${p.variant}) x${p.qty} = ${rupiah(p.price*p.qty)}`),'',`Subtotal: ${rupiah(subtotal)}`,`Ongkir: ${rupiah(shipping)}`,`Estimasi total: ${rupiah(total)}`,'','Apakah produk/paket tersebut masih tersedia? Saya juga ingin bertanya lebih lanjut sebelum melakukan checkout.']; const message=encodeURIComponent(lines.join('\\n')); window.open(`https://wa.me/${adminWhatsApp}?text=${message}`,'_blank','noopener,noreferrer'); };
 
   const currentTestimonial = testimonials.length ? testimonials[testimonialIndex % testimonials.length] : null;
   const changeTestimonial = (direction) => {
@@ -640,10 +739,10 @@ export default function App() {
         <div className="site-footer-contact">
           <div className="footer-contact-copy"><span className="footer-kicker">LET'S CONNECT</span><h2>Ada yang ingin ditanyakan?</h2><p>Hubungi admin untuk info produk, ketersediaan, atau bantuan pesanan.</p></div>
           <div className="footer-contact-row">
-            <a className="footer-contact-card is-whatsapp" href={`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent('Halo Admin Locusz! Saya ingin bertanya mengenai produk.')}`} target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp admin">
-              <span className="footer-contact-icon"><WhatsAppIcon /></span><span className="footer-contact-meta"><b>WhatsApp</b><small>{WHATSAPP_HANDLE}</small></span>
+            <a className="footer-contact-card is-whatsapp" href={`https://wa.me/${adminWhatsApp}?text=${encodeURIComponent('Halo Admin Locusz! Saya ingin bertanya mengenai produk.')}`} target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp admin">
+              <span className="footer-contact-icon"><WhatsAppIcon /></span><span className="footer-contact-meta"><b>WhatsApp</b><small>{whatsappHandle}</small></span>
             </a>
-            <a className="footer-contact-card is-x" href={X_URL} target="_blank" rel="noopener noreferrer" aria-label="Kunjungi X (Twitter) Locusz">
+            <a className="footer-contact-card is-x" href={xUrl} target="_blank" rel="noopener noreferrer" aria-label="Kunjungi X (Twitter) Locusz">
               <span className="footer-contact-icon"><XIcon /></span><span className="footer-contact-meta"><b>X (Twitter)</b><small>@locusz</small></span>
             </a>
           </div>
@@ -720,8 +819,8 @@ export default function App() {
       </form>}
       {checkoutMode === 'payment' && <button type="button" className="back-cart checkout-change-choice" onClick={() => setCheckoutMode('choice')}><ArrowLeftIcon className="inline-action-icon" /> Ubah pilihan checkout</button>}
     </section>}
-    {page==='admin' && adminAccess && authSession?.user && <section className="admin-page flow-page"><div className="admin-top"><div><span className="heading-kicker">LOCUSZ CONTROL CENTER</span><h1>Admin <span><HeartIcon className="inline-heart" /></span></h1><p>Kelola pricelist, kategori, testimoni, dan banner toko.</p></div><div className="admin-top-actions"><button className="admin-exit" onClick={goHome}><ArrowLeftIcon className="inline-action-icon" /> Kembali ke toko</button><button className="admin-logout" onClick={handleAdminLogout}>Keluar akun</button></div></div><div className="admin-stats"><article className="admin-stat-card"><span>Produk</span><strong>{products.length}</strong></article><article className="admin-stat-card"><span>Kategori aktif</span><strong>{Object.values(categoryVisibility||{}).filter((value)=>value!==false).length}</strong></article><article className="admin-stat-card"><span>Banner</span><strong>{slides.length}</strong></article><article className="admin-stat-card"><span>Testimoni</span><strong>{adminTestimonials.length}</strong></article></div><div className="admin-tabs"><button className={adminTab==='products'?'active':''} onClick={()=>setAdminTab('products')}>Katalog pricelist ({products.length})</button><button className={adminTab==='categories'?'active':''} onClick={()=>setAdminTab('categories')}>Kelola kategori</button><button className={adminTab==='slides'?'active':''} onClick={()=>setAdminTab('slides')}>Carousel ({slides.length})</button><button className={adminTab==='testimonials'?'active':''} onClick={()=>setAdminTab('testimonials')}>Testimoni ({adminTestimonials.length})</button></div>
-{adminTab==='products' && <div className="admin-content"><div className="admin-list"><div className="admin-list-head"><h2>Produk subscription</h2><button className="admin-add" onClick={()=>setEditingProduct({id:Date.now(),name:'Produk baru',price:0,image:'',category:'lainnya',soldCount:0,stockStatus:'Tersedia',variants:[{label:'1 bulan',price:0}]})}><PlusIcon className="admin-inline-icon" /> Tambah produk</button></div>{products.map(p=><article className="admin-product-row" key={p.id}><img src={p.image} alt=""/><div><b>{p.name}</b><small>{p.variants?.length||1} paket · mulai {rupiah(p.variants?.[0]?.price||p.price)}</small></div><button onClick={()=>setEditingProduct({...p,variants:[...(p.variants||[{label:'1 bulan',price:p.price}])]})}>Edit</button><button className="admin-delete" onClick={()=>setProducts(old=>old.filter(x=>x.id!==p.id))}>Hapus</button></article>)}</div>{editingProduct && <div className="modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setEditingProduct(null)}}><section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-product-title"><button className="modal-close" onClick={()=>setEditingProduct(null)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon"/></button><div className="admin-editor"><div className="admin-list-head"><h2>Edit pricelist</h2><button onClick={()=>setEditingProduct(null)}><CloseIcon className="admin-inline-icon" /></button></div><label>Nama produk<input value={editingProduct.name} onChange={e=>setEditingProduct({...editingProduct,name:e.target.value})}/></label><div className="product-admin-fields"><label>Kategori produk<select value={normalizeCategoryId(editingProduct.category)} onChange={e=>setEditingProduct({...editingProduct,category:e.target.value})}>{staticCategories.map(({id,label})=><option key={id} value={id}>{label}</option>)}</select></label><label>Jumlah terjual<input type="number" min="0" value={editingProduct.soldCount??0} onChange={e=>setEditingProduct({...editingProduct,soldCount:Math.max(0,Number(e.target.value)||0)})}/></label><label>Status stok<select value={normalizeStockStatus(editingProduct.stockStatus)} onChange={e=>setEditingProduct({...editingProduct,stockStatus:e.target.value})}><option>Tersedia</option><option>Terbatas</option><option>Habis</option></select></label></div><label>Google Drive / Image URL<input value={editingProduct.image||''} onChange={e=>setEditingProduct({...editingProduct,image:e.target.value})} placeholder="Paste link Google Drive di sini"/></label><p className="image-url-help">Upload gambar ke Google Drive, ubah akses menjadi <b>Anyone with the link</b>, lalu tempel link-nya di sini.</p>{editingProduct.image&&<div className="admin-image-preview"><span>Preview foto produk</span><img src={getImageSrc(editingProduct.image)} alt="Preview produk" onError={e=>{e.currentTarget.style.display='none'}}/></div>}<b>Paket / durasi</b><button className="admin-add" onClick={()=>setEditingProduct({...editingProduct,variants:[...editingProduct.variants,{label:'Paket baru',price:0}]})}><PlusIcon className="admin-inline-icon" /> Paket</button>{editingProduct.variants.map((v,i)=><div className="variant-edit-row" key={i}><input value={v.label} onChange={e=>setEditingProduct({...editingProduct,variants:editingProduct.variants.map((x,j)=>j===i?{...x,label:e.target.value}:x)})}/><input type="number" value={v.price} onChange={e=>setEditingProduct({...editingProduct,variants:editingProduct.variants.map((x,j)=>j===i?{...x,price:Number(e.target.value)}:x)})}/><button onClick={()=>setEditingProduct({...editingProduct,variants:editingProduct.variants.filter((_,j)=>j!==i)})}><CloseIcon className="admin-inline-icon" /></button></div>)}<button className="primary-action" onClick={()=>{setProducts(old=>old.some(p=>p.id===editingProduct.id)?old.map(p=>p.id===editingProduct.id?editingProduct:p):[...old,editingProduct]);setEditingProduct(null);setToast('Pricelist tersimpan')}}>Simpan produk</button></div></section></div>}</div>}
+    {page==='admin' && adminAccess && authSession?.user && <section className="admin-page flow-page"><div className="admin-top"><div><span className="heading-kicker">LOCUSZ CONTROL CENTER</span><h1>Admin <span><HeartIcon className="inline-heart" /></span></h1><p>Kelola pricelist, kategori, testimoni, dan banner toko.</p></div><div className="admin-top-actions"><button className="admin-exit" onClick={goHome}><ArrowLeftIcon className="inline-action-icon" /> Kembali ke toko</button><button className="admin-logout" onClick={handleAdminLogout}>Keluar akun</button></div></div><div className="admin-stats"><article className="admin-stat-card"><span>Produk</span><strong>{products.length}</strong></article><article className="admin-stat-card"><span>Kategori aktif</span><strong>{Object.values(categoryVisibility||{}).filter((value)=>value!==false).length}</strong></article><article className="admin-stat-card"><span>Banner</span><strong>{slides.length}</strong></article><article className="admin-stat-card"><span>Testimoni</span><strong>{adminTestimonials.length}</strong></article></div><div className="admin-tabs"><button className={adminTab==='products'?'active':''} onClick={()=>setAdminTab('products')}>Katalog pricelist ({products.length})</button><button className={adminTab==='categories'?'active':''} onClick={()=>setAdminTab('categories')}>Kelola kategori</button><button className={adminTab==='slides'?'active':''} onClick={()=>setAdminTab('slides')}>Carousel ({slides.length})</button><button className={adminTab==='testimonials'?'active':''} onClick={()=>setAdminTab('testimonials')}>Testimoni ({adminTestimonials.length})</button><button className={adminTab==='contacts'?'active':''} onClick={()=>setAdminTab('contacts')}>Kontak & WhatsApp</button></div>
+{adminTab==='products' && <div className="admin-content"><div className="admin-list"><div className="admin-list-head"><h2>Produk subscription</h2><button className="admin-add" onClick={()=>setEditingProduct({id:Date.now(),name:'Produk baru',price:0,image:'',category:'lainnya',soldCount:0,stockStatus:'Tersedia',variants:[{label:'1 bulan',price:0}]})}><PlusIcon className="admin-inline-icon" /> Tambah produk</button></div>{products.map(p=><article className="admin-product-row" key={p.id}><img src={p.image} alt=""/><div><b>{p.name}</b><small>{p.variants?.length||1} paket · mulai {rupiah(p.variants?.[0]?.price||p.price)}</small></div><button onClick={()=>setEditingProduct({...p,variants:[...(p.variants||[{label:'1 bulan',price:p.price}])]})}>Edit</button><button className="admin-delete" onClick={()=>deleteProduct(p.id)}>Hapus</button></article>)}</div>{editingProduct && <div className="modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setEditingProduct(null)}}><section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-product-title"><button className="modal-close" onClick={()=>setEditingProduct(null)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon"/></button><div className="admin-editor"><div className="admin-list-head"><h2>Edit pricelist</h2><button onClick={()=>setEditingProduct(null)}><CloseIcon className="admin-inline-icon" /></button></div><label>Nama produk<input value={editingProduct.name} onChange={e=>setEditingProduct({...editingProduct,name:e.target.value})}/></label><div className="product-admin-fields"><label>Kategori produk<select value={normalizeCategoryId(editingProduct.category)} onChange={e=>setEditingProduct({...editingProduct,category:e.target.value})}>{staticCategories.map(({id,label})=><option key={id} value={id}>{label}</option>)}</select></label><label>Jumlah terjual<input type="number" min="0" value={editingProduct.soldCount??0} onChange={e=>setEditingProduct({...editingProduct,soldCount:Math.max(0,Number(e.target.value)||0)})}/></label><label>Status stok<select value={normalizeStockStatus(editingProduct.stockStatus)} onChange={e=>setEditingProduct({...editingProduct,stockStatus:e.target.value})}><option>Tersedia</option><option>Terbatas</option><option>Habis</option></select></label></div><label>Google Drive / Image URL<input value={editingProduct.image||''} onChange={e=>setEditingProduct({...editingProduct,image:e.target.value})} placeholder="Paste link Google Drive di sini"/></label><p className="image-url-help">Upload gambar ke Google Drive, ubah akses menjadi <b>Anyone with the link</b>, lalu tempel link-nya di sini.</p>{editingProduct.image&&<div className="admin-image-preview"><span>Preview foto produk</span><img src={getImageSrc(editingProduct.image)} alt="Preview produk" onError={e=>{e.currentTarget.style.display='none'}}/></div>}<b>Paket / durasi</b><button className="admin-add" onClick={()=>setEditingProduct({...editingProduct,variants:[...editingProduct.variants,{label:'Paket baru',price:0}]})}><PlusIcon className="admin-inline-icon" /> Paket</button>{editingProduct.variants.map((v,i)=><div className="variant-edit-row" key={i}><input value={v.label} onChange={e=>setEditingProduct({...editingProduct,variants:editingProduct.variants.map((x,j)=>j===i?{...x,label:e.target.value}:x)})}/><input type="number" value={v.price} onChange={e=>setEditingProduct({...editingProduct,variants:editingProduct.variants.map((x,j)=>j===i?{...x,price:Number(e.target.value)}:x)})}/><button onClick={()=>setEditingProduct({...editingProduct,variants:editingProduct.variants.filter((_,j)=>j!==i)})}><CloseIcon className="admin-inline-icon" /></button></div>)}<button className="primary-action" onClick={saveProduct} disabled={productSaving}>{productSaving ? 'Menyimpan...' : 'Simpan produk'}</button></div></section></div>}</div>}
 {adminTab==='categories' && <div className="admin-category-panel">
   <div className="admin-category-intro"><h2>Kategori katalog</h2><p>Aktifkan kategori yang ingin ditampilkan pada katalog. Kategori bawaan tidak dapat ditambah, dihapus, atau diganti namanya.</p></div>
   <div className="admin-category-list">
@@ -771,11 +870,12 @@ export default function App() {
   </div></section></div>}
 </div>}
 
-{adminTab==='slides' && <div className="admin-content"><div className="admin-list"><h2>Banner carousel</h2><button className="admin-add" onClick={()=>{setSlides(old=>[...old,{title:'Banner Promo',caption:'Promo spesial Locusz',image:'',tone:'lavender'}]);setEditingSlide(slides.length);}}><PlusIcon className="admin-inline-icon" /> Tambah banner</button>{slides.map((sl,i)=><article className="admin-slide-row" key={i}><img src={sl.image} alt=""/><div><b>Slide {i+1}</b><small>{sl.caption}</small></div><button onClick={()=>setEditingSlide(i)}>Edit</button><button className="admin-delete" onClick={()=>{setSlides(old=>old.filter((_,idx)=>idx!==i));setEditingSlide(0);}}>Hapus</button></article>)}</div><div className="admin-editor"><h2>Edit banner</h2><label>Slide<select value={editingSlide} onChange={e=>setEditingSlide(Number(e.target.value))}>{slides.map((_,i)=><option value={i}>Slide {i+1}</option>)}</select></label><label>Caption<input value={slides[editingSlide]?.caption||''} onChange={e=>setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,caption:e.target.value}:x))}/></label><label>Judul banner<input value={slides[editingSlide]?.adminTitle||''} onChange={e=>setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,adminTitle:e.target.value}:x))} placeholder="Discover | the Best Deals!"/></label><label>Google Drive / Image URL<input value={slides[editingSlide]?.image||''} onChange={e=>setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,image:e.target.value}:x))} placeholder="Paste link Google Drive di sini"/></label><p className="image-url-help">Upload banner ke Google Drive, aktifkan <b>Anyone with the link</b>, lalu paste link di sini.</p>{slides[editingSlide]?.image&&<div className="admin-image-preview banner-preview"><span>Preview banner</span><img src={getImageSrc(slides[editingSlide].image)} alt="Preview banner" onError={e=>{e.currentTarget.style.display='none'}}/></div>}<button className="primary-action" onClick={()=>{setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,adminTitle:(x.adminTitle||'').trim()}:x));setToast('Carousel tersimpan')}}>Simpan carousel</button></div></div>}</section>}
-    {showGuideModal && <div className="modal-backdrop" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)setShowGuideModal(false);}}><section className="option-modal guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title"><button className="modal-close" onClick={()=>setShowGuideModal(false)} aria-label="Tutup panduan"><CloseIcon className="admin-inline-icon" /></button><div className="guide-modal-heading"><span className="heading-kicker">SHOPPING GUIDE</span><h2 id="guide-modal-title">Panduan Pembelian</h2><p>Ikuti langkah berikut untuk menyelesaikan pesanan di Locusz.</p></div><ol className="guide-steps"><li><span>01</span><div><b>Pilih produk</b><p>Temukan produk yang kamu inginkan, lalu buka pilihan paket atau variannya.</p></div></li><li><span>02</span><div><b>Tentukan varian dan jumlah</b><p>Pilih durasi atau varian yang sesuai, kemudian tambahkan produk ke keranjang.</p></div></li><li><span>03</span><div><b>Periksa keranjang</b><p>Pastikan produk, varian, jumlah, dan total pesanan sudah benar sebelum checkout.</p></div></li><li><span>04</span><div><b>Lakukan pembayaran</b><p>Ikuti instruksi checkout dan selesaikan pembayaran melalui QRIS sesuai nominal pesanan.</p></div></li><li><span>05</span><div><b>Konfirmasi ke admin</b><p>Kirim bukti pembayaran melalui WhatsApp admin dan sertakan informasi pesanan agar dapat diproses.</p></div></li></ol><button className="primary-action guide-modal-action" onClick={()=>setShowGuideModal(false)}>Mengerti, mulai belanja <span><HeartIcon className="inline-heart" /></span></button></section></div>}{optionProduct && <div className="modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setOptionProduct(null)}}><section className="option-modal" role="dialog" aria-modal="true" aria-labelledby="option-title"><button className="modal-close" onClick={()=>setOptionProduct(null)} aria-label="Tutup"><CloseIcon className="admin-inline-icon" /></button><div className="option-product-head"><img src={getImageSrc(optionProduct.image)} alt={optionProduct.name}/><div><span className="heading-kicker">PILIH PAKET</span><h2 id="option-title">{optionProduct.name}</h2><p>Pilih durasi subscription yang kamu inginkan.</p></div></div><div className="variant-list">{(optionProduct.variants||[{label:'1 bulan',price:optionProduct.price}]).map(v=><button type="button" className={selectedVariant===v.label?'variant-option selected':'variant-option'} key={v.label} onClick={()=>setSelectedVariant(v.label)}><span className="variant-radio"/><span className="variant-label"><b>{v.label}</b><small>{v.description||'Akses premium'}</small></span><strong>{rupiah(v.price)}</strong></button>)}</div><div className="modal-bottom"><div><small>Total per item</small><b>{rupiah(optionProduct.variants?.find(v=>v.label===selectedVariant)?.price||optionProduct.price)}</b></div><button className="primary-action" onClick={addSelectedToCart}>Tambah ke cart <span><HeartIcon className="inline-heart" /></span></button></div></section></div>}
+{adminTab==='slides' && <div className="admin-content"><div className="admin-list"><h2>Banner carousel</h2><button className="admin-add" onClick={addSlide}><PlusIcon className="admin-inline-icon" /> Tambah banner</button>{slides.map((sl,i)=><article className="admin-slide-row" key={i}><img src={sl.image} alt=""/><div><b>Slide {i+1}</b><small>{sl.caption}</small></div><button onClick={()=>setEditingSlide(i)}>Edit</button><button className="admin-delete" onClick={()=>deleteSlide(i)}>Hapus</button></article>)}</div><div className="admin-editor"><h2>Edit banner</h2><label>Slide<select value={editingSlide} onChange={e=>setEditingSlide(Number(e.target.value))}>{slides.map((_,i)=><option value={i}>Slide {i+1}</option>)}</select></label><label>Caption<input value={slides[editingSlide]?.caption||''} onChange={e=>setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,caption:e.target.value}:x))}/></label><label>Judul banner<input value={slides[editingSlide]?.adminTitle||''} onChange={e=>setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,adminTitle:e.target.value}:x))} placeholder="Discover | the Best Deals!"/></label><label>Google Drive / Image URL<input value={slides[editingSlide]?.image||''} onChange={e=>setSlides(old=>old.map((x,i)=>i===editingSlide?{...x,image:e.target.value}:x))} placeholder="Paste link Google Drive di sini"/></label><p className="image-url-help">Upload banner ke Google Drive, aktifkan <b>Anyone with the link</b>, lalu paste link di sini.</p>{slides[editingSlide]?.image&&<div className="admin-image-preview banner-preview"><span>Preview banner</span><img src={getImageSrc(slides[editingSlide].image)} alt="Preview banner" onError={e=>{e.currentTarget.style.display='none'}}/></div>}<button className="primary-action" onClick={saveSlide} disabled={slideSaving}>{slideSaving ? 'Menyimpan...' : 'Simpan carousel'}</button></div></div>}</section>}
+    {adminTab==='contacts' && <div className="admin-content"><div className="admin-list"><h2>Kontak & WhatsApp</h2><p className="admin-category-note">Nomor WhatsApp digunakan untuk redirect pesanan dan kontak footer. Link X (Twitter) ditampilkan di footer.</p></div><div className="admin-editor"><label>Nomor WhatsApp admin (tanpa +, contoh 628xxx)<input value={adminWhatsApp} onChange={e=>setAdminWhatsApp(e.target.value)} placeholder="6281234567890"/></label><label>Tampilan nomor WhatsApp di footer<input value={whatsappHandle} onChange={e=>setWhatsappHandle(e.target.value)} placeholder="+62 812-3456-7890"/></label><label>Link X (Twitter)<input value={xUrl} onChange={e=>setXUrl(e.target.value)} placeholder="https://x.com/locusz"/></label><button className="primary-action" onClick={saveSettings} disabled={settingsSaving}>{settingsSaving ? 'Menyimpan...' : 'Simpan kontak'}</button></div></div>}
+{showGuideModal && <div className="modal-backdrop" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)setShowGuideModal(false);}}><section className="option-modal guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title"><button className="modal-close" onClick={()=>setShowGuideModal(false)} aria-label="Tutup panduan"><CloseIcon className="admin-inline-icon" /></button><div className="guide-modal-heading"><span className="heading-kicker">SHOPPING GUIDE</span><h2 id="guide-modal-title">Panduan Pembelian</h2><p>Ikuti langkah berikut untuk menyelesaikan pesanan di Locusz.</p></div><ol className="guide-steps"><li><span>01</span><div><b>Pilih produk</b><p>Temukan produk yang kamu inginkan, lalu buka pilihan paket atau variannya.</p></div></li><li><span>02</span><div><b>Tentukan varian dan jumlah</b><p>Pilih durasi atau varian yang sesuai, kemudian tambahkan produk ke keranjang.</p></div></li><li><span>03</span><div><b>Periksa keranjang</b><p>Pastikan produk, varian, jumlah, dan total pesanan sudah benar sebelum checkout.</p></div></li><li><span>04</span><div><b>Lakukan pembayaran</b><p>Ikuti instruksi checkout dan selesaikan pembayaran melalui QRIS sesuai nominal pesanan.</p></div></li><li><span>05</span><div><b>Konfirmasi ke admin</b><p>Kirim bukti pembayaran melalui WhatsApp admin dan sertakan informasi pesanan agar dapat diproses.</p></div></li></ol><button className="primary-action guide-modal-action" onClick={()=>setShowGuideModal(false)}>Mengerti, mulai belanja <span><HeartIcon className="inline-heart" /></span></button></section></div>}{optionProduct && <div className="modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setOptionProduct(null)}}><section className="option-modal" role="dialog" aria-modal="true" aria-labelledby="option-title"><button className="modal-close" onClick={()=>setOptionProduct(null)} aria-label="Tutup"><CloseIcon className="admin-inline-icon" /></button><div className="option-product-head"><img src={getImageSrc(optionProduct.image)} alt={optionProduct.name}/><div><span className="heading-kicker">PILIH PAKET</span><h2 id="option-title">{optionProduct.name}</h2><p>Pilih durasi subscription yang kamu inginkan.</p></div></div><div className="variant-list">{(optionProduct.variants||[{label:'1 bulan',price:optionProduct.price}]).map(v=><button type="button" className={selectedVariant===v.label?'variant-option selected':'variant-option'} key={v.label} onClick={()=>setSelectedVariant(v.label)}><span className="variant-radio"/><span className="variant-label"><b>{v.label}</b><small>{v.description||'Akses premium'}</small></span><strong>{rupiah(v.price)}</strong></button>)}</div><div className="modal-bottom"><div><small>Total per item</small><b>{rupiah(optionProduct.variants?.find(v=>v.label===selectedVariant)?.price||optionProduct.price)}</b></div><button className="primary-action" onClick={addSelectedToCart}>Tambah ke cart <span><HeartIcon className="inline-heart" /></span></button></div></section></div>}
       <img className="cloud cloud-bottom-left reveal" src={cloudBottomLeftImg} alt="" aria-hidden="true" />
       <img className="cloud cloud-bottom-right reveal" src={cloudBottomRightImg} alt="" aria-hidden="true" /><div className={toast?'toast show':'toast'} role="status" aria-live="polite">{toast}</div>
     </main>
-    {showInitialLoader && <LoadingScreen assets={loadingAssets} onComplete={() => setShowInitialLoader(false)} />}
+    {showInitialLoader && <LoadingScreen assets={loadingAssets} ready={!dataLoading} onComplete={() => setShowInitialLoader(false)} />}
   </>;
 }

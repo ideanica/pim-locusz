@@ -1,0 +1,34 @@
+PERMASALAHAN:
+- Data katalog, banner, dan kontak (WhatsApp/X) masih disimpan di localStorage, sehingga tidak dinamis dan tidak ada tabel di database.
+- Tabel database hanya ada untuk testimonials; products, slides, settings belum ada.
+- Nomor WhatsApp untuk redirect pesanan masih hardcoded (ADMIN_WHATSAPP).
+- Animasi reveal-from-bottom belum konsisten: beberapa elemen hanya bergerak tanpa fade karena transition ditimpa oleh style komponen (mis. .product).
+- (Tambahan) Beberapa elemen animasi muncul dari bawah masih belum baik: awalnya harus hilang lalu muncul dari bawah, bukan hanya bergerak.
+
+PERENCANAAN:
+- Buat API serverless (Neon Postgres) untuk products, slides, settings dengan ensure table + seed data awal.
+- Tabel: locusz_products, locusz_slides, locusz_settings (key-value).
+- Frontend fetch dari API saat mount; admin CRUD memanggil API.
+- Kontak/WhatsApp/X dan nomor redirect pesanan dibuat dinamis dari settings.
+- Tambah tab admin "Kontak & WhatsApp" untuk input.
+- Perbaiki CSS reveal agar transition menang dan elemen tersembunyi awalnya.
+
+PROGRESS YANG TENGAH DIBUAT:
+- API products.js, slides.js, settings.js dibuat dan diuji build.
+- App.jsx diubah: state dari API, loader gating dengan ready, CRUD produk/banner, save settings.
+- Lint dan build lulus.
+- CSS reveal diperkuat (append di akhir styles.css).
+
+PROGRESS YANG BELUM DIBUAT / TERHENTI:
+- Pengujian runtime dengan database nyata (insert/seed) belum dijalankan.
+- Verifikasi visual animasi reveal dan tampilan admin belum dilakukan.
+- Migrasi data localStorage lama ke DB belum ditangani (data lama diabaikan).
+- Penanganan error/loading UI untuk data kosong belum dioptimalkan.
+- Commit/push ke main belum dilakukan untuk perubahan terbaru.
+
+GOALS:
+- Katalog, banner, dan kontak menjadi dinamis berbasis database.
+- Admin dapat mengelola produk, banner, dan kontak (WhatsApp/X + nomor redirect).
+- Animasi reveal-from-bottom tampil halus (fade + slide) di semua elemen home.
+- Aplikasi tetap lolos build dan lint.
+EOF

@@ -3061,3 +3061,8 @@ body {
 }
 [data-theme="dark"] .login-footnote { color: #c2a9df; }
 [data-theme="dark"] .bookmark-tab-login { filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .4)); }
+
+/* Reveal from bottom: ensure hidden initially and transition wins over component transitions */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .85s cubic-bezier(.22,1,.36,1), transform .85s cubic-bezier(.22,1,.36,1); }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
