@@ -167,6 +167,16 @@ export function ColumnsIcon({ className = '' }) {
   );
 }
 
+export function SidebarIcon({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3.2" y="3.8" width="17.6" height="16.4" rx="3.6" stroke="currentColor" strokeWidth="2" />
+      <path d="M9.4 4.4v15.2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path d="M5.7 8.1h1.7M5.7 11.8h1.7M5.7 15.5h1.7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function StarFive({ color = '#FFD46E', outline = '#F4B94E', className = '', style }) {
   return (
     <svg className={className} style={style} viewBox="0 0 24 24" aria-hidden="true">
