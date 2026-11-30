@@ -300,22 +300,25 @@ export default function App() {
     if (showInitialLoader) return;
     const elements = Array.from(document.querySelectorAll('.reveal'));
     if (!elements.length) return;
+    const pending = new Set(elements.filter((element) => !element.classList.contains('is-visible')));
+    const STEP = 130;
+    const showInOrder = (list) => {
+      const ordered = list
+        .filter((element) => pending.has(element))
+        .sort((a, b) => elements.indexOf(a) - elements.indexOf(b));
+      ordered.forEach((element, index) => {
+        pending.delete(element);
+        element.style.setProperty('--reveal-delay', `${index * STEP}ms`);
+        element.classList.add('is-visible');
+        observer.unobserve(element);
+      });
+    };
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
+      showInOrder(entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target));
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    elements.forEach((element) => {
-      if (!element.classList.contains('is-visible')) observer.observe(element);
-    });
+    pending.forEach((element) => observer.observe(element));
     const revealVisible = () => {
-      elements.forEach((element) => {
-        const rect = element.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.92) element.classList.add('is-visible');
-      });
+      showInOrder(elements.filter((element) => element.getBoundingClientRect().top < window.innerHeight * 0.92));
     };
     requestAnimationFrame(revealVisible);
     return () => observer.disconnect();
