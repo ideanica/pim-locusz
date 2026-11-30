@@ -13,8 +13,8 @@ export default async function handler(req, res) {
   }
   const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
   const { name, password } = req.body || {};
-  if (!email || typeof password !== "string" || password.length < 12 || password.length > 128) {
-    return res.status(400).json({ message: "Konfigurasi admin tidak valid. Password minimal 12 karakter." });
+  if (!email || typeof password !== "string" || password.length < 8 || password.length > 128) {
+    return res.status(400).json({ message: "Konfigurasi admin tidak valid. Password minimal 8 karakter." });
   }
   try {
     await auth.api.signUpEmail({ body: { name: typeof name === "string" && name.trim() ? name.trim().slice(0, 100) : "Locusz Admin", email, password } });
