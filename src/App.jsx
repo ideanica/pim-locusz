@@ -264,6 +264,17 @@ export default function App() {
   const [optionProduct, setOptionProduct] = useState(null);
   const [selectedVariant, setSelectedVariant] = useState('1 bulan');
   const [showInitialLoader, setShowInitialLoader] = useState(true);
+  useEffect(() => {
+    const syncFromHash = () => {
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+      if (hash === 'login') setPage('login');
+      else if (hash === 'admin') setPage(adminAccess && authSession?.user ? 'admin' : 'login');
+      else setPage('home');
+    };
+    window.addEventListener('hashchange', syncFromHash);
+    syncFromHash();
+    return () => window.removeEventListener('hashchange', syncFromHash);
+  }, [adminAccess, authSession?.user?.id]);
   const loadingAssets = useMemo(() => [cloudTopImg, cloudMainImg, cloudBottomLeftImg, cloudBottomRightImg], []);
 
   useEffect(() => { localStorage.setItem('locusz-category-visibility',JSON.stringify(categoryVisibility)); },[categoryVisibility]);
