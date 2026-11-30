@@ -9,7 +9,7 @@ import heroBagImg from './assets/hero-bag.png';
 import promoGiftImg from './assets/promo-gift.png';
 import promoCalendarImg from './assets/promo-calendar.png';
 import { ShopArt } from './illustrations';
-import { CartIcon, ChevronIcon, SunIcon, GridIcon, HeartIcon, ListIcon, MoonIcon, SearchIcon, SparkleFour, StarFive, CategoryAllIcon, GamepadIcon, PhoneCreditIcon, StreamingIcon, EducationIcon, EditingIcon, DesignIcon, MusicIcon, WalletIcon, MoreCategoryIcon, GearIcon, ArrowRightIcon, ArrowLeftIcon, ExternalLinkIcon, WhatsAppIcon, XIcon, InstagramIcon } from './icons';
+import { CartIcon, ChevronIcon, SunIcon, GridIcon, HeartIcon, ListIcon, MoonIcon, SearchIcon, SparkleFour, StarFive, CategoryAllIcon, GamepadIcon, PhoneCreditIcon, StreamingIcon, EducationIcon, EditingIcon, DesignIcon, MusicIcon, WalletIcon, MoreCategoryIcon, GearIcon, ArrowRightIcon, ArrowLeftIcon, ExternalLinkIcon, WhatsAppIcon, XIcon } from './icons';
 
 const initialProducts = [
   { id: 101, name: 'Roblox Premium', category: 'game', price: 45000, image: 'https://drive.google.com/thumbnail?id=1CCGfutuBL1Me0g8iJ1AZWhcTXZyJazqX&sz=w1600', soldCount: 128, stockStatus: 'Tersedia', variants: [{label:'Robux 400',price:45000},{label:'Robux 800',price:89000},{label:'Robux 1.700',price:179000}] },
@@ -78,7 +78,6 @@ const normalizeStockStatus = (value) => {
 const rupiah = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n);
 const ADMIN_WHATSAPP = '6281234567890';
 const WHATSAPP_HANDLE = '+62 812-3456-7890';
-const INSTAGRAM_URL = 'https://instagram.com/locusz';
 const X_URL = 'https://x.com/locusz';
 
 const staticCategories = [
@@ -622,9 +621,6 @@ export default function App() {
             </a>
             <a className="footer-contact-card is-x" href={X_URL} target="_blank" rel="noopener noreferrer" aria-label="Kunjungi X (Twitter) Locusz">
               <span className="footer-contact-icon"><XIcon /></span><span className="footer-contact-meta"><b>X (Twitter)</b><small>@locusz</small></span>
-            </a>
-            <a className="footer-contact-card is-instagram" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Kunjungi Instagram Locusz">
-              <span className="footer-contact-icon"><InstagramIcon /></span><span className="footer-contact-meta"><b>Instagram</b><small>@locusz</small></span>
             </a>
           </div>
         </div>
