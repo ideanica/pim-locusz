@@ -2939,11 +2939,11 @@ body {
   color: #8a5cb5;
   font-size: 12px;
   font-weight: 900;
-  cursor: pointer;
+  letter-spacing: .08em;
+  cursor: default;
   box-shadow: 0 2px 0 #ead9fa;
-  transition: transform .18s, background .18s;
 }
-.login-back:hover { background: #fff; transform: translateY(-1px); }
+.login-back:hover { background: #ffffffc9; transform: none; }
 .login-card .heading-kicker {
   display: inline-flex;
   margin-bottom: 10px;
@@ -3038,7 +3038,7 @@ body {
   color: #f0c9ff;
   box-shadow: 0 2px 0 #241a33;
 }
-[data-theme="dark"] .login-back:hover { background: #46325a; }
+[data-theme="dark"] .login-back:hover { background: inherit; }
 [data-theme="dark"] .admin-login-form label { color: #e3c9ff; }
 [data-theme="dark"] .admin-login-form > input,
 [data-theme="dark"] .login-password-wrap {

@@ -800,8 +800,7 @@ export default function App() {
       <div className="login-card">
         <div className="binder-rings" aria-hidden="true"><i/><i/><i/><i/></div>
         <span className="bookmark-tab bookmark-tab-login" aria-hidden="true" />
-        <button className="login-back" type="button" onClick={goHome}>Kembali ke toko</button>
-        <span className="heading-kicker">LOCUSZ CONTROL CENTER</span>
+        <button className="login-back" type="button">LOCUSZ CONTROL CENTER</button>
         <p className="login-intro">Masuk menggunakan akun administrator untuk mengelola toko.</p>
         <form className="admin-login-form" onSubmit={handleAdminLogin}>
           <label htmlFor="admin-email">Email administrator</label>
