@@ -2862,19 +2862,19 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   filter: none;
 }
 
-/* The hero is a photo-style banner, so keep its frame light in dark mode. */
+/* Photo banner frame follows the night palette. */
 [data-theme="dark"] .hero-card {
-  border-color: #d4b4f5;
-  background: linear-gradient(135deg, #dcb8fd, #f6eafe 90%);
-  box-shadow: 0 5px 0 #e7d3fb, 0 20px 40px rgba(168, 115, 222, .2);
+  border-color: #6d4d8b;
+  background: #2a1d38;
+  box-shadow: 0 5px 0 #241a33, 0 20px 40px rgba(0, 0, 0, .35);
 }
 [data-theme="dark"] .hero-card.pink {
-  border-color: #f4a9db;
-  background: linear-gradient(135deg, #ffc9e9, #f8e5fb);
+  border-color: #8c4f76;
+  background: #2a1d38;
 }
 [data-theme="dark"] .hero-card.cream {
-  border-color: #f4d39b;
-  background: linear-gradient(135deg, #ffe9b8, #fff8e9);
+  border-color: #8d6a44;
+  background: #2a1d38;
 }
 
 /* Pastel purple gradient plus a light pink line grid behind the storefront. */
