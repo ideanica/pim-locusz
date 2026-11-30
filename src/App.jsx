@@ -301,7 +301,7 @@ export default function App() {
     const elements = Array.from(document.querySelectorAll('.reveal'));
     if (!elements.length) return;
     const pending = new Set(elements.filter((element) => !element.classList.contains('is-visible')));
-    const STEP = 130;
+    const STEP = 70;
     const showInOrder = (list) => {
       const ordered = list
         .filter((element) => pending.has(element))
