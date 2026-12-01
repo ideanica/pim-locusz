@@ -3337,7 +3337,6 @@ body {
 /* Shared promo-style shadow for the remaining card surfaces across the app. */
 .cart-list,
 .order-summary:not(.compact),
-.empty-cart,
 .checkout-choice-card,
 .login-card,
 .admin-list,
@@ -3351,7 +3350,6 @@ body {
 }
 [data-theme="dark"] .cart-list,
 [data-theme="dark"] .order-summary:not(.compact),
-[data-theme="dark"] .empty-cart,
 [data-theme="dark"] .checkout-choice-card,
 [data-theme="dark"] .login-card,
 [data-theme="dark"] .admin-list,
