@@ -204,6 +204,9 @@ export default function App() {
   const [adminWhatsApp, setAdminWhatsApp] = useState('6281234567890');
   const [whatsappHandle, setWhatsappHandle] = useState('+62 812-3456-7890');
   const [xUrl, setXUrl] = useState('https://x.com/locusz');
+  const [orderWhatsApp, setOrderWhatsApp] = useState('6281234567890');
+  const [qrisImage, setQrisImage] = useState('');
+  const [orderGreeting, setOrderGreeting] = useState('Halo Locusz! Saya ingin konfirmasi pesanan:');
   const [dataLoading, setDataLoading] = useState(true);
   const [productSaving, setProductSaving] = useState(false);
   const [slideSaving, setSlideSaving] = useState(false);
@@ -225,6 +228,8 @@ export default function App() {
   const [accountEditing, setAccountEditing] = useState(false);
   const [contactsEditing, setContactsEditing] = useState(false);
   const [contactDraft, setContactDraft] = useState({ adminWhatsApp: '', whatsappHandle: '', xUrl: '' });
+  const [paymentEditing, setPaymentEditing] = useState(false);
+  const [paymentDraft, setPaymentDraft] = useState({ orderWhatsApp: '', qrisImage: '', orderGreeting: '' });
   const [confirmDialog, setConfirmDialog] = useState(null);
   const [invites, setInvites] = useState([]);
   const [invitesLoading, setInvitesLoading] = useState(false);
@@ -330,6 +335,9 @@ export default function App() {
         setAdminWhatsApp(settingsResult.settings.adminWhatsApp || '6281234567890');
         setWhatsappHandle(settingsResult.settings.whatsappHandle || '+62 812-3456-7890');
         setXUrl(settingsResult.settings.xUrl || 'https://x.com/locusz');
+        setOrderWhatsApp(settingsResult.settings.orderWhatsApp || '6281234567890');
+        setQrisImage(settingsResult.settings.qrisImage || '');
+        setOrderGreeting(settingsResult.settings.orderGreeting || 'Halo Locusz! Saya ingin konfirmasi pesanan:');
       }
     }).finally(() => {
       if (active) setDataLoading(false);
@@ -620,6 +628,30 @@ export default function App() {
       setSettingsSaving(false);
     }
   };
+  const savePaymentSettings = async (draft = { orderWhatsApp, qrisImage, orderGreeting }) => {
+    setSettingsSaving(true);
+    try {
+      const response = await fetch('/api/settings', {
+        method: 'PATCH',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(draft),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message || 'Pengaturan gagal disimpan.');
+      if (result.settings) {
+        setOrderWhatsApp(result.settings.orderWhatsApp || '6281234567890');
+        setQrisImage(result.settings.qrisImage || '');
+        setOrderGreeting(result.settings.orderGreeting || 'Halo Locusz! Saya ingin konfirmasi pesanan:');
+      }
+      setPaymentEditing(false);
+      setToast('Pengaturan pembayaran tersimpan');
+    } catch (error) {
+      setToast(error.message || 'Pengaturan gagal disimpan.');
+    } finally {
+      setSettingsSaving(false);
+    }
+  };
   const goSlide = (index) => setSlide((index + slides.length) % slides.length);
   const goHome = () => { setPage('home'); if (window.location.hash) window.location.hash = ''; window.history.pushState({ page: 'home', checkoutMode: 'choice' }, ''); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const goTestimonials = () => { setPage('testimonials'); window.history.pushState({ page: 'testimonials', checkoutMode: 'choice' }, ''); window.scrollTo({ top: 0, behavior: 'smooth' }); };
@@ -628,7 +660,7 @@ export default function App() {
     { id: 'categories', label: 'Kelola kategori', Icon: GridIcon, count: Object.values(categoryVisibility || {}).filter((value) => value !== false).length },
     { id: 'slides', label: 'Carousel banner', Icon: ColumnsIcon, count: slides.length },
     { id: 'testimonials', label: 'Testimoni', Icon: HeartIcon, count: adminTestimonials.length },
-    { id: 'contacts', label: 'Kontak & WhatsApp', Icon: WhatsAppIcon },
+    { id: 'payment', label: 'Pembayaran & Pesanan', Icon: WalletIcon },
     { id: 'suppliers', label: 'Supplier', Icon: MoreCategoryIcon, count: suppliers.length },
     { id: 'rekap', label: 'Rekap pesanan', Icon: ListIcon, count: rekapOrders.length },
     { id: 'account', label: 'Akun admin', Icon: GearIcon },
@@ -730,8 +762,8 @@ export default function App() {
   const goCart = () => { setPage('cart'); window.history.pushState({ page: 'cart', checkoutMode: 'choice' }, ''); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const goCheckout = () => { if (!cartItems.length) return; setCheckoutMode('choice'); setPage('checkout'); window.history.pushState({ page: 'checkout', checkoutMode: 'choice' }, ''); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const handleProofUpload = (e) => { const file=e.target.files?.[0]; if(!file)return; setProofFile(file); setProofPreview(URL.createObjectURL(file)); };
-  const sendOrderWhatsApp = (e) => { e.preventDefault(); if(!proofFile)return; const lines=['Halo Locusz! Saya ingin konfirmasi pesanan:','',...cartItems.map(p=>`- ${p.name} x${p.qty} = ${rupiah(p.price*p.qty)}`),'',`Subtotal: ${rupiah(subtotal)}`,`TOTAL: ${rupiah(total)}`,'','Metode pembayaran: QRIS','Bukti pembayaran: (akan saya lampirkan di chat ini)']; const message=encodeURIComponent(lines.join('\\n')); window.open(`https://wa.me/${adminWhatsApp}?text=${message}`,'_blank','noopener,noreferrer'); };
-  const askAdminWhatsApp = () => { const lines=['Halo Admin Locusz! Saya ingin bertanya mengenai pesanan ini:','',...cartItems.map(p=>`- ${p.name} (${p.variant}) x${p.qty} = ${rupiah(p.price*p.qty)}`),'',`Subtotal: ${rupiah(subtotal)}`,`Total: ${rupiah(total)}`,'','Apakah produk/paket tersebut masih tersedia? Saya juga ingin bertanya lebih lanjut sebelum melakukan checkout.']; const message=encodeURIComponent(lines.join('\\n')); window.open(`https://wa.me/${adminWhatsApp}?text=${message}`,'_blank','noopener,noreferrer'); };
+  const sendOrderWhatsApp = (e) => { e.preventDefault(); if(!proofFile)return; const greeting=(orderGreeting || 'Halo Locusz! Saya ingin konfirmasi pesanan:').trim(); const lines=[greeting,'',...cartItems.map(p=>`- ${p.name} x${p.qty} = ${rupiah(p.price*p.qty)}`),'',`Subtotal: ${rupiah(subtotal)}`,`TOTAL: ${rupiah(total)}`,'','Metode pembayaran: QRIS','Bukti pembayaran: (akan saya lampirkan di chat ini)']; const message=encodeURIComponent(lines.join('\\n')); window.open(`https://wa.me/${orderWhatsApp}?text=${message}`,'_blank','noopener,noreferrer'); };
+  const askAdminWhatsApp = () => { const lines=['Halo Admin Locusz! Saya ingin bertanya mengenai pesanan ini:','',...cartItems.map(p=>`- ${p.name} (${p.variant}) x${p.qty} = ${rupiah(p.price*p.qty)}`),'',`Subtotal: ${rupiah(subtotal)}`,`Total: ${rupiah(total)}`,'','Apakah produk/paket tersebut masih tersedia? Saya juga ingin bertanya lebih lanjut sebelum melakukan checkout.']; const message=encodeURIComponent(lines.join('\\n')); window.open(`https://wa.me/${orderWhatsApp}?text=${message}`,'_blank','noopener,noreferrer'); };
 
   const refreshPublicTestimonials = async () => {
     try {
@@ -1031,7 +1063,7 @@ export default function App() {
         </div>
       </div> : <form className="payment-page-layout" onSubmit={sendOrderWhatsApp}>
         <section className="payment-main">
-          <div className="qris-card"><div className="qris-card-top"><span className="qris-brand"><HeartIcon className="inline-heart" /> locusz.</span><span className="qris-badge">QRIS PAYMENT</span></div><div className="qris-instruction">Scan QR Code<br/>untuk membayar</div><div className="qris-placeholder"><div className="qris-fake-pattern" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/><i/></div><span>QRIS TOKO</span></div><strong className="qris-amount">{rupiah(total)}</strong><p className="qris-caption">Gunakan aplikasi mobile banking atau e-wallet yang mendukung QRIS.</p><div className="qris-decor-heart"><HeartIcon className="inline-heart" /></div></div>
+          <div className="qris-card"><div className="qris-card-top"><span className="qris-brand"><HeartIcon className="inline-heart" /> locusz.</span><span className="qris-badge">QRIS PAYMENT</span></div><div className="qris-instruction">Scan QR Code<br/>untuk membayar</div><div className="qris-placeholder">{qrisImage ? <img src={getImageSrc(qrisImage)} alt="QRIS Toko" style={{width:'100%',height:'100%',objectFit:'contain',borderRadius:'21px'}} onError={(event)=>{event.currentTarget.style.display='none';}} /> : <><div className="qris-fake-pattern" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/><i/></div><span>QRIS TOKO</span></>}</div><strong className="qris-amount">{rupiah(total)}</strong><p className="qris-caption">Gunakan aplikasi mobile banking atau e-wallet yang mendukung QRIS.</p><div className="qris-decor-heart"><HeartIcon className="inline-heart" /></div></div>
         </section>
         <aside className="payment-side"><div className="form-card checkout-review"><div className="form-title"><span>02</span><div><h2>Daftar pesanan</h2><p>{totalQty} item, {rupiah(total)}</p></div></div>{cartItems.map(p=><div className="review-item" key={p.id}><img src={p.image} alt={p.name}/><div><b>{p.name}</b><small>{p.variant} Qty {p.qty}</small></div><strong>{rupiah(p.price*p.qty)}</strong></div>)}<Summary compact/></div><div className="form-card proof-card"><div className="form-title"><span>03</span><div><h2>Upload bukti pembayaran</h2><p>Pastikan nominal dan status pembayaran terlihat.</p></div></div><label className="proof-upload" htmlFor="payment-proof">{proofFile ? <><img src={proofPreview} alt="Preview bukti pembayaran"/><span className="proof-ready">Bukti pembayaran dipilih</span><small>{proofFile.name}</small></>:<><span className="upload-symbol"><PlusIcon className="admin-inline-icon" /></span><b>Pilih foto / screenshot bukti bayar</b><small>PNG, JPG, JPEG</small></>}<input id="payment-proof" type="file" accept="image/png,image/jpeg,image/jpg" onChange={handleProofUpload} required={!proofFile} /></label>{proofFile && <button type="button" className="proof-remove" onClick={()=>{setProofFile(null);setProofPreview('')}}>Hapus file dan pilih ulang</button>}</div><button className="primary-action submit-order" type="submit" disabled={!proofFile}>Kirim pesanan via WhatsApp</button><p className="secure-note">{proofFile?'Bukti terlampir secara manual setelah WhatsApp terbuka.':'Upload bukti bayar terlebih dahulu untuk melanjutkan.'}</p></aside>
       </form>}
@@ -1169,46 +1201,49 @@ export default function App() {
     </section>
   </div>}
 </div>}
-{adminTab==='contacts' && <div className="admin-content admin-detail-content">
+{adminTab==='payment' && <div className="admin-content admin-detail-content">
   <article className="admin-detail-card">
     <div className="admin-detail-head">
-      <span className="admin-detail-icon"><WhatsAppIcon /></span>
+      <span className="admin-detail-icon"><WalletIcon /></span>
       <div className="admin-detail-heading">
-        <span className="heading-kicker">KONTAK TOKO</span>
-        <h2>Kontak & WhatsApp</h2>
-        <p>Nomor ini dipakai untuk redirect pesanan dan tombol kontak di footer.</p>
+        <span className="heading-kicker">PEMBAYARAN & PESANAN</span>
+        <h2>QRIS & WhatsApp Penerima Pesanan</h2>
+        <p>Atur gambar QRIS, nomor WhatsApp penerima pesanan, dan teks ucapan yang dikirim pelanggan.</p>
       </div>
-      <button type="button" className="admin-add" onClick={()=>{ setContactDraft({ adminWhatsApp, whatsappHandle, xUrl }); setContactsEditing(true); }}>Edit kontak</button>
+      <button type="button" className="admin-add" onClick={()=>{ setPaymentDraft({ orderWhatsApp, qrisImage, orderGreeting }); setPaymentEditing(true); }}>Edit pembayaran</button>
     </div>
     <div className="admin-detail-grid">
       <div>
-        <span>Nomor WhatsApp admin</span>
-        <b>{adminWhatsApp || '-'}</b>
-        <a href={`https://wa.me/${adminWhatsApp}`} target="_blank" rel="noopener noreferrer">Buka WhatsApp <ExternalLinkIcon className="inline-action-icon" /></a>
+        <span>Nomor WhatsApp penerima pesanan</span>
+        <b>{orderWhatsApp || '-'}</b>
+        <a href={`https://wa.me/${orderWhatsApp}`} target="_blank" rel="noopener noreferrer">Buka WhatsApp <ExternalLinkIcon className="inline-action-icon" /></a>
       </div>
       <div>
-        <span>Tampilan nomor di footer</span>
-        <b>{whatsappHandle || '-'}</b>
-        <small>Dilihat pengunjung di footer</small>
+        <span>Gambar QRIS</span>
+        <b>{qrisImage ? 'Sudah diatur' : 'Belum diatur'}</b>
+        <small>{qrisImage || 'Menggunakan placeholder'}</small>
       </div>
       <div>
-        <span>Link X (Twitter)</span>
-        <b>{xUrl || '-'}</b>
-        <a href={xUrl} target="_blank" rel="noopener noreferrer">Buka profil <ExternalLinkIcon className="inline-action-icon" /></a>
+        <span>Ucapan pengiriman pesanan</span>
+        <b>{orderGreeting || '-'}</b>
+        <small>Digunakan sebagai pembuka pesan WhatsApp</small>
       </div>
     </div>
+    {qrisImage && <div className="admin-image-preview" style={{marginTop:'12px'}}><span>Preview QRIS</span><img src={getImageSrc(qrisImage)} alt="Preview QRIS" onError={(event)=>{event.currentTarget.style.display='none';}} /></div>}
   </article>
 
-  {contactsEditing && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setContactsEditing(false); }}>
-    <section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-contact-title">
-      <button className="modal-close" onClick={()=>setContactsEditing(false)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon" /></button>
+  {paymentEditing && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setPaymentEditing(false); }}>
+    <section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-payment-title">
+      <button className="modal-close" onClick={()=>setPaymentEditing(false)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon" /></button>
       <div className="admin-editor">
-        <div className="admin-list-head"><h2 id="admin-contact-title">Edit kontak & WhatsApp</h2><button type="button" onClick={()=>setContactsEditing(false)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon" /></button></div>
-        <label>Nomor WhatsApp admin (tanpa +, contoh 628xxx)<input value={contactDraft.adminWhatsApp} onChange={(event)=>setContactDraft({...contactDraft,adminWhatsApp:event.target.value})} placeholder="6281234567890" /></label>
-        <label>Tampilan nomor WhatsApp di footer<input value={contactDraft.whatsappHandle} onChange={(event)=>setContactDraft({...contactDraft,whatsappHandle:event.target.value})} placeholder="+62 812-3456-7890" /></label>
-        <label>Link X (Twitter)<input value={contactDraft.xUrl} onChange={(event)=>setContactDraft({...contactDraft,xUrl:event.target.value})} placeholder="https://x.com/locusz" /></label>
-        <button type="button" className="primary-action" onClick={()=>saveSettings(contactDraft)} disabled={settingsSaving}>{settingsSaving ? 'Menyimpan...' : 'Simpan kontak'}</button>
-        <button type="button" className="admin-cancel" onClick={()=>setContactsEditing(false)}>Batal</button>
+        <div className="admin-list-head"><h2 id="admin-payment-title">Edit pembayaran & pesanan</h2><button type="button" onClick={()=>setPaymentEditing(false)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon" /></button></div>
+        <label>Nomor WhatsApp penerima pesanan (tanpa +, contoh 628xxx)<input value={paymentDraft.orderWhatsApp} onChange={(event)=>setPaymentDraft({...paymentDraft,orderWhatsApp:event.target.value})} placeholder="6281234567890" /></label>
+        <label>Link gambar QRIS (Google Drive / Image URL)<input value={paymentDraft.qrisImage} onChange={(event)=>setPaymentDraft({...paymentDraft,qrisImage:event.target.value})} placeholder="Paste link gambar QRIS" /></label>
+        <p className="image-url-help">Upload gambar QRIS ke Google Drive, aktifkan <b>Anyone with the link</b>, lalu paste link di sini.</p>
+        {paymentDraft.qrisImage && <div className="admin-image-preview"><span>Preview QRIS</span><img src={getImageSrc(paymentDraft.qrisImage)} alt="Preview QRIS" onError={(event)=>{event.currentTarget.style.display='none';}} /></div>}
+        <label>Ucapan pembuka pesan WhatsApp<textarea value={paymentDraft.orderGreeting} onChange={(event)=>setPaymentDraft({...paymentDraft,orderGreeting:event.target.value})} rows={3} placeholder="Halo Locusz! Saya ingin konfirmasi pesanan:" /></label>
+        <button type="button" className="primary-action" onClick={()=>savePaymentSettings(paymentDraft)} disabled={settingsSaving}>{settingsSaving ? 'Menyimpan...' : 'Simpan pembayaran'}</button>
+        <button type="button" className="admin-cancel" onClick={()=>setPaymentEditing(false)}>Batal</button>
       </div>
     </section>
   </div>}
@@ -1233,6 +1268,49 @@ export default function App() {
     </div>
     <p className="admin-detail-note">Detail akun hanya ditampilkan sebagai ringkasan. Klik Edit akun bila ingin mengganti nama, email, atau password.</p>
   </article>
+
+  <article className="admin-detail-card">
+    <div className="admin-detail-head">
+      <span className="admin-detail-icon"><WhatsAppIcon /></span>
+      <div className="admin-detail-heading">
+        <span className="heading-kicker">KONTAK FOOTER</span>
+        <h2>Kontak & WhatsApp Footer</h2>
+        <p>Nomor ini dipakai untuk tombol kontak di footer.</p>
+      </div>
+      <button type="button" className="admin-add" onClick={()=>{ setContactDraft({ adminWhatsApp, whatsappHandle, xUrl }); setContactsEditing(true); }}>Edit kontak footer</button>
+    </div>
+    <div className="admin-detail-grid">
+      <div>
+        <span>Nomor WhatsApp footer</span>
+        <b>{adminWhatsApp || '-'}</b>
+        <a href={`https://wa.me/${adminWhatsApp}`} target="_blank" rel="noopener noreferrer">Buka WhatsApp <ExternalLinkIcon className="inline-action-icon" /></a>
+      </div>
+      <div>
+        <span>Tampilan nomor di footer</span>
+        <b>{whatsappHandle || '-'}</b>
+        <small>Dilihat pengunjung di footer</small>
+      </div>
+      <div>
+        <span>Link X (Twitter)</span>
+        <b>{xUrl || '-'}</b>
+        <a href={xUrl} target="_blank" rel="noopener noreferrer">Buka profil <ExternalLinkIcon className="inline-action-icon" /></a>
+      </div>
+    </div>
+  </article>
+
+  {contactsEditing && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setContactsEditing(false); }}>
+    <section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-contact-title">
+      <button className="modal-close" onClick={()=>setContactsEditing(false)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon" /></button>
+      <div className="admin-editor">
+        <div className="admin-list-head"><h2 id="admin-contact-title">Edit kontak footer</h2><button type="button" onClick={()=>setContactsEditing(false)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon" /></button></div>
+        <label>Nomor WhatsApp footer (tanpa +, contoh 628xxx)<input value={contactDraft.adminWhatsApp} onChange={(event)=>setContactDraft({...contactDraft,adminWhatsApp:event.target.value})} placeholder="6281234567890" /></label>
+        <label>Tampilan nomor WhatsApp di footer<input value={contactDraft.whatsappHandle} onChange={(event)=>setContactDraft({...contactDraft,whatsappHandle:event.target.value})} placeholder="+62 812-3456-7890" /></label>
+        <label>Link X (Twitter)<input value={contactDraft.xUrl} onChange={(event)=>setContactDraft({...contactDraft,xUrl:event.target.value})} placeholder="https://x.com/locusz" /></label>
+        <button type="button" className="primary-action" onClick={()=>saveSettings(contactDraft)} disabled={settingsSaving}>{settingsSaving ? 'Menyimpan...' : 'Simpan kontak footer'}</button>
+        <button type="button" className="admin-cancel" onClick={()=>setContactsEditing(false)}>Batal</button>
+      </div>
+    </section>
+  </div>}
 
   {accountEditing && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setAccountEditing(false); }}>
     <section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-account-title">

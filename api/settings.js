@@ -7,6 +7,9 @@ const defaults = {
   admin_whatsapp: '6281234567890',
   whatsapp_handle: '+62 812-3456-7890',
   x_url: 'https://x.com/locusz',
+  order_whatsapp: '6281234567890',
+  qris_image: '',
+  order_greeting: 'Halo Locusz! Saya ingin konfirmasi pesanan:',
 };
 
 async function ensureSettingsTable() {
@@ -44,6 +47,9 @@ async function readSettings() {
     adminWhatsApp: map.admin_whatsapp,
     whatsappHandle: map.whatsapp_handle,
     xUrl: map.x_url,
+    orderWhatsApp: map.order_whatsapp,
+    qrisImage: map.qris_image,
+    orderGreeting: map.order_greeting,
   };
 }
 
@@ -65,6 +71,9 @@ export default async function handler(req, res) {
     if (typeof body.adminWhatsApp === 'string') updates.push(['admin_whatsapp', body.adminWhatsApp.trim()]);
     if (typeof body.whatsappHandle === 'string') updates.push(['whatsapp_handle', body.whatsappHandle.trim()]);
     if (typeof body.xUrl === 'string') updates.push(['x_url', body.xUrl.trim()]);
+    if (typeof body.orderWhatsApp === 'string') updates.push(['order_whatsapp', body.orderWhatsApp.trim()]);
+    if (typeof body.qrisImage === 'string') updates.push(['qris_image', body.qrisImage.trim()]);
+    if (typeof body.orderGreeting === 'string') updates.push(['order_greeting', body.orderGreeting.trim()]);
     for (const [key, value] of updates) {
       await pool.query(
         `INSERT INTO public.locusz_settings (key, value, updated_at) VALUES ($1,$2,NOW())
