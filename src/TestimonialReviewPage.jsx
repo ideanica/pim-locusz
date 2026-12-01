@@ -90,7 +90,7 @@ export default function TestimonialReviewPage({ token }) {
   return (
     <div className="review-page">
       <div className="review-shell">
-        <div className="review-brand">Locusz<span className="review-brand-dot">.</span></div>
+        <div className="review-brand">Locusz</div>
 
         {pageState.status === 'loading' && (
           <section className="review-card review-status">
