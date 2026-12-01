@@ -1352,7 +1352,6 @@ export default function App() {
     {suppliers.length ? suppliers.map((supplier) => (
       <article className="supplier-compact-card" key={supplier.id}>
         <div className="supplier-compact-main">
-          <span className="heading-kicker">SUPPLIER</span>
           <b>{supplier.name}</b>
           <small>{(supplier.productIds || []).length} produk terkait</small>
         </div>
