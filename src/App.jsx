@@ -1352,7 +1352,7 @@ export default function App() {
       <article className="admin-detail-card" key={supplier.id}>
         <div className="admin-detail-head">
           <div className="admin-detail-heading"><span className="heading-kicker">SUPPLIER</span><h2>{supplier.name}</h2><p>{supplier.description || 'Tidak ada deskripsi.'}</p></div>
-          <div className="admin-list-head" style={{margin:0}}><button type="button" className="admin-add" onClick={()=>openSupplierModal(supplier)}>Edit</button><button type="button" className="admin-delete" onClick={()=>deleteSupplier(supplier.id)}>Hapus</button></div>
+          <div style={{display:'flex',gap:8,flexWrap:'wrap'}}><button type="button" className="admin-add" onClick={()=>openSupplierModal(supplier)}>Edit</button><button type="button" className="admin-delete" onClick={()=>deleteSupplier(supplier.id)}>Hapus</button></div>
         </div>
         <div className="admin-detail-grid"><div><span>Produk terkait</span><b>{(supplier.productIds || []).map((id) => productName(id)).join(', ') || '-'}</b></div></div>
       </article>
