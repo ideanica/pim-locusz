@@ -1372,7 +1372,7 @@ export default function App() {
 </div>}
 {adminTab==='rekap' && <div className="admin-content admin-detail-content">
   <div className="admin-list">
-    <div className="admin-list-head"><h2>Rekap pesanan</h2><div className="rekap-actions"><button type="button" className="admin-add" onClick={exportRekapCsv}>Export CSV</button><button type="button" className="admin-add" onClick={exportRekapPdf}>Export PDF</button><button type="button" className="primary-action" onClick={()=>openRekapModal()}><PlusIcon className="admin-inline-icon" /> Tambah rekap</button></div></div>
+    <div className="admin-list-head"><h2>Rekap pesanan</h2><div className="rekap-actions"><button type="button" className="admin-add" onClick={exportRekapCsv}>Export CSV</button><button type="button" className="primary-action" onClick={()=>openRekapModal()}><PlusIcon className="admin-inline-icon" /> Tambah rekap</button></div></div>
     {rekapOrders.length ? (
       <div className="rekap-list">{rekapOrders.map((order) => (
         <article className="rekap-row" key={order.id}>
@@ -1434,7 +1434,6 @@ export default function App() {
       </label>
       <label>Deskripsi<textarea value={supplierDraft.description} onChange={(e)=>setSupplierDraft({...supplierDraft,description:e.target.value})} rows={3} /></label>
       <button className="primary-action" onClick={saveSupplier}>Simpan supplier</button>
-      <button type="button" className="admin-cancel" onClick={()=>setEditingSupplier(null)}>Batal</button>
     </div>
   </section>
 </div>}
@@ -1483,7 +1482,6 @@ export default function App() {
         </div>
       </label>
       <button className="primary-action" onClick={saveRekap}>Simpan rekap</button>
-      <button type="button" className="admin-cancel" onClick={()=>setEditingRekap(null)}>Batal</button>
     </div>
   </section>
 </div>}
