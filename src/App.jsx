@@ -1,6 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import $ from './jquery-global.js';
-import 'select2/dist/css/select2.css';
+import { useEffect, useMemo, useState } from 'react';
 import { authClient } from './lib/auth-client.js';
 import './styles.css';
 import cloudTopImg from './assets/cloud-top-left.webp';
@@ -226,7 +224,7 @@ export default function App() {
   const [rekapOrders, setRekapOrders] = useState(() => { try { return JSON.parse(localStorage.getItem('locusz-rekap') || '[]'); } catch { return []; } });
   const [editingSupplier, setEditingSupplier] = useState(null);
   const [supplierDraft, setSupplierDraft] = useState({ name: '', productIds: [], description: '' });
-  const supplierProductSelectRef = useRef(null);
+  const [supplierProductQuery, setSupplierProductQuery] = useState('');
   const [editingRekap, setEditingRekap] = useState(null);
   const [rekapDraft, setRekapDraft] = useState({ productId: '', supplierId: '' });
   const [accountEditing, setAccountEditing] = useState(false);
@@ -674,6 +672,7 @@ export default function App() {
   const supplierName = (id) => suppliers.find((s) => String(s.id) === String(id))?.name || `Supplier #${id}`;
   const suppliersForProduct = (productId) => suppliers.filter((s) => (s.productIds || []).map(String).includes(String(productId)));
   const openSupplierModal = (supplier = null) => {
+    setSupplierProductQuery('');
     if (supplier) {
       setSupplierDraft({ name: supplier.name || '', productIds: (supplier.productIds || []).map(String), description: supplier.description || '' });
       setEditingSupplier(supplier);
@@ -688,40 +687,12 @@ export default function App() {
     setSuppliers((prev) => prev.some((s) => String(s.id) === String(record.id)) ? prev.map((s) => String(s.id) === String(record.id) ? record : s) : [record, ...prev]);
     setEditingSupplier(null);
   };
-  useEffect(() => {
-    if (!editingSupplier || !supplierProductSelectRef.current) return undefined;
-    let $select;
-    try {
-      $select = $(supplierProductSelectRef.current);
-      if ($select.hasClass('select2-hidden-accessible')) $select.select2('destroy');
-      $select.select2({ placeholder: 'Pilih produk terkait', width: '100%', closeOnSelect: false, minimumResultsForSearch: Infinity, dropdownParent: $(document.body) });
-      $select.val((supplierDraft.productIds || []).map(String)).trigger('change');
-    } catch (error) {
-      console.error('Select2 init failed:', error);
-      return undefined;
-    }
-    const handleChange = () => {
-      const values = $select.val() || [];
-      setSupplierDraft((prev) => ({ ...prev, productIds: values }));
-    };
-    $select.on('change', handleChange);
-    return () => {
-      $select.off('change', handleChange);
-      if ($select.hasClass('select2-hidden-accessible')) $select.select2('destroy');
-    };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [editingSupplier, products]);
 
   useEffect(() => {
     if (!editingSupplier) return undefined;
     const previousOverflow = document.body.style.overflow;
-    const previousHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = 'hidden';
-    document.documentElement.style.overflow = 'hidden';
-    const lockScroll = () => { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; };
-    lockScroll();
-    window.addEventListener('scroll', lockScroll, true);
-    return () => { document.body.style.overflow = previousOverflow; document.documentElement.style.overflow = previousHtmlOverflow; window.removeEventListener('scroll', lockScroll, true); };
+    return () => { document.body.style.overflow = previousOverflow; };
   }, [editingSupplier]);
 
   const deleteSupplier = (id) => askConfirm({ title: 'Hapus supplier?', message: 'Supplier akan dihapus dari daftar.', confirmLabel: 'Hapus supplier', action: () => setSuppliers((prev) => prev.filter((s) => String(s.id) !== String(id))) });
@@ -1390,19 +1361,33 @@ export default function App() {
 </div>}
 </section>}
 
-{editingSupplier && <div className="modal-backdrop" role="presentation" style={{backdropFilter:'none'}} onMouseDown={(event)=>{ if(event.target===event.currentTarget) setEditingSupplier(null); }}>
-  <section className="option-modal admin-modal" style={{position:'fixed',top:'50%',left:'50%',transform:'translate(-50%,-50%)',overflow:'visible',animation:'none'}} role="dialog" aria-modal="true" aria-labelledby="admin-supplier-title">
+{editingSupplier && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setEditingSupplier(null); }}>
+  <section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-supplier-title">
     <button className="modal-close" onClick={()=>setEditingSupplier(null)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon"/></button>
     <div className="admin-editor">
       <div className="admin-list-head"><h2 id="admin-supplier-title">{editingSupplier.id && suppliers.some(s=>s.id===editingSupplier.id) ? 'Edit supplier' : 'Tambah supplier'}</h2><button onClick={()=>setEditingSupplier(null)}><CloseIcon className="admin-inline-icon" /></button></div>
       <label>Nama supplier<input value={supplierDraft.name} onChange={(e)=>setSupplierDraft({...supplierDraft,name:e.target.value})} /></label>
-      <label>Produk terkait
-        <select ref={supplierProductSelectRef} multiple className="supplier-product-select">
-          {products.map((p) => (
-            <option key={p.id} value={p.id}>{p.name}</option>
-          ))}
-        </select>
-      </label>
+      <div className="admin-editor" style={{padding:0,border:0,boxShadow:'none',background:'transparent'}}>
+        <label>Produk terkait
+          <input type="search" placeholder="Cari produk..." value={supplierProductQuery} onChange={(e)=>setSupplierProductQuery(e.target.value)} />
+          <div style={{maxHeight:170,overflow:'auto',border:'1px solid var(--border)',borderRadius:11,background:'var(--surface-solid)',padding:8,display:'flex',flexDirection:'column',gap:6}}>
+            {products.filter((p)=>p.name.toLowerCase().includes(supplierProductQuery.toLowerCase())).map((p)=>(
+              <label key={p.id} style={{display:'flex',alignItems:'center',gap:8,fontSize:12,fontWeight:600,color:'var(--text)',cursor:'pointer'}}>
+                <input type="checkbox" checked={supplierDraft.productIds.map(String).includes(String(p.id))} onChange={(e)=>{
+                  setSupplierDraft((prev)=>({
+                    ...prev,
+                    productIds: e.target.checked
+                      ? [...prev.productIds, p.id]
+                      : prev.productIds.filter((id)=>String(id)!==String(p.id))
+                  }));
+                }} />
+                {p.name}
+              </label>
+            ))}
+            {!products.filter((p)=>p.name.toLowerCase().includes(supplierProductQuery.toLowerCase())).length && <span style={{fontSize:11,color:'var(--muted)'}}>Produk tidak ditemukan.</span>}
+          </div>
+        </label>
+      </div>
       <label>Deskripsi<textarea value={supplierDraft.description} onChange={(e)=>setSupplierDraft({...supplierDraft,description:e.target.value})} rows={3} /></label>
       <button className="primary-action" onClick={saveSupplier}>Simpan supplier</button>
       <button type="button" className="admin-cancel" onClick={()=>setEditingSupplier(null)}>Batal</button>
