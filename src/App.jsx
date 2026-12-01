@@ -1,7 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import $ from 'jquery';
-window.$ = window.jQuery = $;
-import 'select2';
+import $ from './jquery-global.js';
 import 'select2/dist/css/select2.css';
 import { authClient } from './lib/auth-client.js';
 import './styles.css';
