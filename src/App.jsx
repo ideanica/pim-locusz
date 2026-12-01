@@ -215,6 +215,12 @@ export default function App() {
   const [accountSaving, setAccountSaving] = useState(false);
   const [adminTab,setAdminTab]=useState('products');
   const [showAdminMenu, setShowAdminMenu] = useState(false);
+  const [suppliers, setSuppliers] = useState(() => { try { return JSON.parse(localStorage.getItem('locusz-suppliers') || '[]'); } catch { return []; } });
+  const [rekapOrders, setRekapOrders] = useState(() => { try { return JSON.parse(localStorage.getItem('locusz-rekap') || '[]'); } catch { return []; } });
+  const [editingSupplier, setEditingSupplier] = useState(null);
+  const [supplierDraft, setSupplierDraft] = useState({ name: '', productIds: [], description: '' });
+  const [editingRekap, setEditingRekap] = useState(null);
+  const [rekapDraft, setRekapDraft] = useState({ productId: '', supplierId: '' });
   const [accountEditing, setAccountEditing] = useState(false);
   const [contactsEditing, setContactsEditing] = useState(false);
   const [contactDraft, setContactDraft] = useState({ adminWhatsApp: '', whatsappHandle: '', xUrl: '' });
@@ -282,6 +288,8 @@ export default function App() {
     window.addEventListener('keydown', closeOnEscape);
     return () => window.removeEventListener('keydown', closeOnEscape);
   }, [showAdminMenu]);
+  useEffect(() => { localStorage.setItem('locusz-suppliers', JSON.stringify(suppliers)); }, [suppliers]);
+  useEffect(() => { localStorage.setItem('locusz-rekap', JSON.stringify(rekapOrders)); }, [rekapOrders]);
   const loadingAssets = useMemo(() => [cloudTopImg, cloudMainImg, cloudBottomLeftImg, cloudBottomRightImg], []);
 
   useEffect(() => { localStorage.setItem('locusz-category-visibility',JSON.stringify(categoryVisibility)); },[categoryVisibility]);
@@ -608,9 +616,73 @@ export default function App() {
     { id: 'slides', label: 'Carousel banner', Icon: ColumnsIcon, count: slides.length },
     { id: 'testimonials', label: 'Testimoni', Icon: HeartIcon, count: adminTestimonials.length },
     { id: 'contacts', label: 'Kontak & WhatsApp', Icon: WhatsAppIcon },
+    { id: 'suppliers', label: 'Supplier', Icon: MoreCategoryIcon, count: suppliers.length },
+    { id: 'rekap', label: 'Rekap pesanan', Icon: ListIcon, count: rekapOrders.length },
     { id: 'account', label: 'Akun admin', Icon: GearIcon },
   ];
   const closeAdminMenu = () => setShowAdminMenu(false);
+  const productName = (id) => products.find((p) => String(p.id) === String(id))?.name || `Produk #${id}`;
+  const supplierName = (id) => suppliers.find((s) => String(s.id) === String(id))?.name || `Supplier #${id}`;
+  const suppliersForProduct = (productId) => suppliers.filter((s) => (s.productIds || []).map(String).includes(String(productId)));
+  const openSupplierModal = (supplier = null) => {
+    if (supplier) {
+      setSupplierDraft({ name: supplier.name || '', productIds: (supplier.productIds || []).map(String), description: supplier.description || '' });
+      setEditingSupplier(supplier);
+    } else {
+      setSupplierDraft({ name: '', productIds: [], description: '' });
+      setEditingSupplier({ id: Date.now() });
+    }
+  };
+  const saveSupplier = () => {
+    if (!supplierDraft.name.trim()) { setToast('Nama supplier wajib diisi.'); return; }
+    const record = { id: editingSupplier.id, name: supplierDraft.name.trim(), productIds: supplierDraft.productIds.map((v) => (isNaN(Number(v)) ? v : Number(v))), description: supplierDraft.description.trim() };
+    setSuppliers((prev) => prev.some((s) => String(s.id) === String(record.id)) ? prev.map((s) => String(s.id) === String(record.id) ? record : s) : [record, ...prev]);
+    setEditingSupplier(null);
+  };
+  const deleteSupplier = (id) => askConfirm({ title: 'Hapus supplier?', message: 'Supplier akan dihapus dari daftar.', confirmLabel: 'Hapus supplier', action: () => setSuppliers((prev) => prev.filter((s) => String(s.id) !== String(id))) });
+  const handleRekapProductChange = (value) => {
+    const available = suppliersForProduct(value);
+    if (available.length === 1) {
+      setRekapDraft({ productId: value, supplierId: String(available[0].id) });
+    } else {
+      setRekapDraft((prev) => ({ productId: value, supplierId: available.some((s) => String(s.id) === prev.supplierId) ? prev.supplierId : '' }));
+    }
+  };
+  const openRekapModal = (order = null) => {
+    if (order) {
+      setRekapDraft({ productId: String(order.productId), supplierId: String(order.supplierId) });
+      setEditingRekap(order);
+    } else {
+      setRekapDraft({ productId: '', supplierId: '' });
+      setEditingRekap({ id: Date.now() });
+    }
+  };
+  const saveRekap = () => {
+    if (!rekapDraft.productId || !rekapDraft.supplierId) { setToast('Produk dan supplier wajib dipilih.'); return; }
+    const record = { id: editingRekap.id, productId: rekapDraft.productId, supplierId: rekapDraft.supplierId, createdAt: editingRekap.createdAt || new Date().toISOString() };
+    setRekapOrders((prev) => prev.some((o) => String(o.id) === String(record.id)) ? prev.map((o) => String(o.id) === String(record.id) ? record : o) : [record, ...prev]);
+    setEditingRekap(null);
+  };
+  const deleteRekap = (id) => askConfirm({ title: 'Hapus rekap?', message: 'Data rekap akan dihapus.', confirmLabel: 'Hapus rekap', action: () => setRekapOrders((prev) => prev.filter((o) => String(o.id) !== String(id))) });
+  const exportRekapCsv = () => {
+    const rows = [['Produk', 'Supplier', 'Tanggal'], ...rekapOrders.map((o) => [productName(o.productId), supplierName(o.supplierId), new Date(o.createdAt).toLocaleString('id-ID')])];
+    const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'rekap-pesanan.csv'; a.click(); URL.revokeObjectURL(url);
+  };
+  const exportRekapPdf = () => {
+    const rows = rekapOrders.map((o) => `<tr><td>${productName(o.productId)}</td><td>${supplierName(o.supplierId)}</td><td>${new Date(o.createdAt).toLocaleString('id-ID')}</td></tr>`).join('');
+    const win = window.open('', '_blank');
+    if (!win) return;
+    win.document.write(`<!DOCTYPE html><html><head><title>Rekap Pesanan</title><style>body{font-family:Arial,sans-serif;padding:24px;color:#222}h1{margin:0 0 16px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:8px;text-align:left}th{background:#f3e8ff}</style></head><body><h1>Rekap Pesanan Locusz</h1><table><thead><tr><th>Produk</th><th>Supplier</th><th>Tanggal</th></tr></thead><tbody>${rows}</tbody></table><script>window.onload=()=>window.print();</script></body></html>`);
+    win.document.close();
+  };
+  const adminGreeting = (() => {
+    const hour = new Date().getHours();
+    const salutation = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam';
+    return `${salutation}, admin Locusz!`;
+  })();
   const goAdmin=()=>{if(adminAccess && authSession?.user){setPage('admin');window.location.hash='admin';}else if(authSession?.user){setToast('Akun ini tidak memiliki akses admin');}else{setLoginError('');setPage('login');window.location.hash='login';}window.scrollTo({top:0,behavior:'smooth'});};
   const handleAdminLogin = async (event) => {
     event.preventDefault();
@@ -955,7 +1027,7 @@ export default function App() {
       </form>}
       {checkoutMode === 'payment' && <button type="button" className="back-cart checkout-change-choice" onClick={() => setCheckoutMode('choice')}><ArrowLeftIcon className="inline-action-icon" /> Ubah pilihan checkout</button>}
     </section>}
-    {page==='admin' && adminAccess && authSession?.user && <section className="admin-page flow-page"><div className="admin-top"><div><span className="heading-kicker">LOCUSZ CONTROL CENTER</span><h1>Admin <span><HeartIcon className="inline-heart" /></span></h1><p>Kelola pricelist, kategori, testimoni, dan banner toko.</p></div></div><div className="admin-stats"><article className="admin-stat-card is-pink"><span className="admin-stat-icon"><ListIcon /></span><span className="admin-stat-label">Produk</span><strong>{products.length}</strong></article><article className="admin-stat-card is-cream"><span className="admin-stat-icon"><GridIcon /></span><span className="admin-stat-label">Kategori aktif</span><strong>{Object.values(categoryVisibility||{}).filter((value)=>value!==false).length}</strong></article><article className="admin-stat-card is-lilac"><span className="admin-stat-icon"><ColumnsIcon /></span><span className="admin-stat-label">Banner</span><strong>{slides.length}</strong></article><article className="admin-stat-card is-mint"><span className="admin-stat-icon"><HeartIcon /></span><span className="admin-stat-label">Testimoni</span><strong>{adminTestimonials.length}</strong></article></div>
+    {page==='admin' && adminAccess && authSession?.user && <section className="admin-page flow-page"><div className="admin-top"><div><span className="heading-kicker">LOCUSZ CONTROL CENTER</span><h1 className="admin-greeting">{adminGreeting}</h1><p>Kelola pricelist, kategori, testimoni, dan banner toko.</p></div></div><div className="admin-stats"><article className="admin-stat-card is-pink"><span className="admin-stat-icon"><ListIcon /></span><span className="admin-stat-label">Produk</span><strong>{products.length}</strong></article><article className="admin-stat-card is-cream"><span className="admin-stat-icon"><GridIcon /></span><span className="admin-stat-label">Kategori aktif</span><strong>{Object.values(categoryVisibility||{}).filter((value)=>value!==false).length}</strong></article><article className="admin-stat-card is-lilac"><span className="admin-stat-icon"><ColumnsIcon /></span><span className="admin-stat-label">Banner</span><strong>{slides.length}</strong></article><article className="admin-stat-card is-mint"><span className="admin-stat-icon"><HeartIcon /></span><span className="admin-stat-label">Testimoni</span><strong>{adminTestimonials.length}</strong></article></div>
 {adminTab==='products' && <div className="admin-content"><div className="admin-list"><div className="admin-list-head"><h2>Produk subscription</h2><button className="admin-add" onClick={()=>setEditingProduct({id:Date.now(),name:'Produk baru',price:0,image:'',category:'lainnya',soldCount:0,stockStatus:'Tersedia',variants:[{label:'1 bulan',price:0}]})}><PlusIcon className="admin-inline-icon" /> Tambah produk</button></div>{products.map(p=><article className="admin-product-row" key={p.id}><img src={p.image} alt=""/><div><b>{p.name}</b><small>{p.variants?.length||1} paket · mulai {rupiah(p.variants?.[0]?.price||p.price)}</small></div><button onClick={()=>setEditingProduct({...p,variants:[...(p.variants||[{label:'1 bulan',price:p.price}])]})}>Edit</button><button className="admin-delete" onClick={()=>askConfirm({ title: 'Hapus produk?', message: `"${p.name}" beserta paketnya akan dihapus permanen dari katalog.`, confirmLabel: 'Hapus produk', action: ()=>deleteProduct(p.id) })}>Hapus</button></article>)}</div>{editingProduct && <div className="modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setEditingProduct(null)}}><section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-product-title"><button className="modal-close" onClick={()=>setEditingProduct(null)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon"/></button><div className="admin-editor"><div className="admin-list-head"><h2>Edit pricelist</h2><button onClick={()=>setEditingProduct(null)}><CloseIcon className="admin-inline-icon" /></button></div><label>Nama produk<input value={editingProduct.name} onChange={e=>setEditingProduct({...editingProduct,name:e.target.value})}/></label><div className="product-admin-fields"><label>Kategori produk<select value={normalizeCategoryId(editingProduct.category)} onChange={e=>setEditingProduct({...editingProduct,category:e.target.value})}>{staticCategories.map(({id,label})=><option key={id} value={id}>{label}</option>)}</select></label><label>Jumlah terjual<input type="number" min="0" value={editingProduct.soldCount??0} onChange={e=>setEditingProduct({...editingProduct,soldCount:Math.max(0,Number(e.target.value)||0)})}/></label><label>Status stok<select value={normalizeStockStatus(editingProduct.stockStatus)} onChange={e=>setEditingProduct({...editingProduct,stockStatus:e.target.value})}><option>Tersedia</option><option>Terbatas</option><option>Habis</option></select></label></div><label>Google Drive / Image URL<input value={editingProduct.image||''} onChange={e=>setEditingProduct({...editingProduct,image:e.target.value})} placeholder="Paste link Google Drive di sini"/></label><p className="image-url-help">Upload gambar ke Google Drive, ubah akses menjadi <b>Anyone with the link</b>, lalu tempel link-nya di sini.</p>{editingProduct.image&&<div className="admin-image-preview"><span>Preview foto produk</span><img src={getImageSrc(editingProduct.image)} alt="Preview produk" onError={e=>{e.currentTarget.style.display='none'}}/></div>}<b>Paket / durasi</b><button className="admin-add" onClick={()=>setEditingProduct({...editingProduct,variants:[...editingProduct.variants,{label:'Paket baru',price:0}]})}><PlusIcon className="admin-inline-icon" /> Paket</button>{editingProduct.variants.map((v,i)=><div className="variant-edit-row" key={i}><input value={v.label} onChange={e=>setEditingProduct({...editingProduct,variants:editingProduct.variants.map((x,j)=>j===i?{...x,label:e.target.value}:x)})}/><input type="number" value={v.price} onChange={e=>setEditingProduct({...editingProduct,variants:editingProduct.variants.map((x,j)=>j===i?{...x,price:Number(e.target.value)}:x)})}/><button onClick={()=>setEditingProduct({...editingProduct,variants:editingProduct.variants.filter((_,j)=>j!==i)})}><CloseIcon className="admin-inline-icon" /></button></div>)}<button className="primary-action" onClick={saveProduct} disabled={productSaving}>{productSaving ? 'Menyimpan...' : 'Simpan produk'}</button></div></section></div>}</div>}
 {adminTab==='categories' && <div className="admin-category-panel">
   <div className="admin-category-intro"><h2>Kategori katalog</h2><p>Aktifkan kategori yang ingin ditampilkan pada katalog. Kategori bawaan tidak dapat ditambah, dihapus, atau diganti namanya.</p></div>
@@ -1169,7 +1241,52 @@ export default function App() {
     </section>
   </div>}
 </div>}
+{adminTab==='suppliers' && <div className="admin-content admin-detail-content">
+  <div className="admin-list-head"><h2>Supplier</h2><button className="admin-add" onClick={()=>openSupplierModal()}><PlusIcon className="admin-inline-icon" /> Tambah supplier</button></div>
+  {suppliers.length ? suppliers.map((supplier) => (
+    <article className="admin-detail-card" key={supplier.id}>
+      <div className="admin-detail-head">
+        <div className="admin-detail-heading"><span className="heading-kicker">SUPPLIER</span><h2>{supplier.name}</h2><p>{supplier.description || 'Tidak ada deskripsi.'}</p></div>
+        <div className="admin-list-head" style={{margin:0}}><button type="button" className="admin-add" onClick={()=>openSupplierModal(supplier)}>Edit</button><button type="button" className="admin-delete" onClick={()=>deleteSupplier(supplier.id)}>Hapus</button></div>
+      </div>
+      <div className="admin-detail-grid"><div><span>Produk terkait</span><b>{(supplier.productIds || []).map((id) => productName(id)).join(', ') || '-'}</b></div></div>
+    </article>
+  )) : <p className="admin-detail-note">Belum ada supplier. Tambahkan supplier pertama.</p>}
+</div>}
+{adminTab==='rekap' && <div className="admin-content admin-detail-content">
+  <div className="admin-list-head"><h2>Rekap pesanan</h2><div style={{display:'flex',gap:8}}><button type="button" className="admin-add" onClick={exportRekapCsv}>Export CSV</button><button type="button" className="admin-add" onClick={exportRekapPdf}>Export PDF</button><button type="button" className="admin-add" onClick={()=>openRekapModal()}><PlusIcon className="admin-inline-icon" /> Tambah rekap</button></div></div>
+  {rekapOrders.length ? (
+    <div className="admin-detail-card"><table style={{width:'100%',borderCollapse:'collapse'}}><thead><tr><th style={{textAlign:'left',padding:'8px',borderBottom:'1px solid var(--border)'}}>Produk</th><th style={{textAlign:'left',padding:'8px',borderBottom:'1px solid var(--border)'}}>Supplier</th><th style={{textAlign:'left',padding:'8px',borderBottom:'1px solid var(--border)'}}>Tanggal</th><th style={{textAlign:'left',padding:'8px',borderBottom:'1px solid var(--border)'}}></th></tr></thead><tbody>{rekapOrders.map((order) => (<tr key={order.id}><td style={{padding:'8px'}}>{productName(order.productId)}</td><td style={{padding:'8px'}}>{supplierName(order.supplierId)}</td><td style={{padding:'8px'}}>{new Date(order.createdAt).toLocaleString('id-ID')}</td><td style={{padding:'8px'}}><button type="button" className="admin-delete" onClick={()=>deleteRekap(order.id)}>Hapus</button></td></tr>))}</tbody></table></div>
+  ) : <p className="admin-detail-note">Belum ada rekap pesanan.</p>}
+</div>}
 </section>}
+
+{editingSupplier && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setEditingSupplier(null); }}>
+  <section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-supplier-title">
+    <button className="modal-close" onClick={()=>setEditingSupplier(null)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon"/></button>
+    <div className="admin-editor">
+      <div className="admin-list-head"><h2 id="admin-supplier-title">{editingSupplier.id && suppliers.some(s=>s.id===editingSupplier.id) ? 'Edit supplier' : 'Tambah supplier'}</h2><button onClick={()=>setEditingSupplier(null)}><CloseIcon className="admin-inline-icon" /></button></div>
+      <label>Nama supplier<input value={supplierDraft.name} onChange={(e)=>setSupplierDraft({...supplierDraft,name:e.target.value})} /></label>
+      <label>Produk terkait<select multiple value={supplierDraft.productIds.map(String)} onChange={(e)=>setSupplierDraft({...supplierDraft,productIds:Array.from(e.target.selectedOptions).map(o=>o.value)})} style={{minHeight:120}}>{products.map((p)=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
+      <label>Deskripsi<textarea value={supplierDraft.description} onChange={(e)=>setSupplierDraft({...supplierDraft,description:e.target.value})} rows={3} /></label>
+      <button className="primary-action" onClick={saveSupplier}>Simpan supplier</button>
+      <button type="button" className="admin-cancel" onClick={()=>setEditingSupplier(null)}>Batal</button>
+    </div>
+  </section>
+</div>}
+
+{editingRekap && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setEditingRekap(null); }}>
+  <section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-rekap-title">
+    <button className="modal-close" onClick={()=>setEditingRekap(null)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon"/></button>
+    <div className="admin-editor">
+      <div className="admin-list-head"><h2 id="admin-rekap-title">{rekapOrders.some(o=>o.id===editingRekap.id) ? 'Edit rekap' : 'Tambah rekap'}</h2><button onClick={()=>setEditingRekap(null)}><CloseIcon className="admin-inline-icon" /></button></div>
+      <label>Produk<select value={rekapDraft.productId} onChange={(e)=>handleRekapProductChange(e.target.value)}><option value="">Pilih produk</option>{products.map((p)=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
+      <label>Supplier<select value={rekapDraft.supplierId} onChange={(e)=>setRekapDraft({...rekapDraft,supplierId:e.target.value})} disabled={suppliersForProduct(rekapDraft.productId).length <= 1 && !!rekapDraft.productId}>{suppliersForProduct(rekapDraft.productId).length <= 1 && rekapDraft.productId ? suppliersForProduct(rekapDraft.productId).map((s)=><option key={s.id} value={s.id}>{s.name}</option>) : <><option value="">Pilih supplier</option>{suppliersForProduct(rekapDraft.productId).map((s)=><option key={s.id} value={s.id}>{s.name}</option>)}</>}</select></label>
+      <button className="primary-action" onClick={saveRekap}>Simpan rekap</button>
+      <button type="button" className="admin-cancel" onClick={()=>setEditingRekap(null)}>Batal</button>
+    </div>
+  </section>
+</div>}
 
 {inviteModal && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setInviteModal(null); }}>
   <section className="option-modal admin-modal invite-modal" role="dialog" aria-modal="true" aria-labelledby="invite-modal-title">

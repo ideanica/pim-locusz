@@ -2131,7 +2131,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 }
 .theme-toggle.is-dark .theme-toggle-track { justify-content:flex-start; }
 .theme-toggle.is-dark .theme-toggle-thumb {
-  transform:translate(22px,-50%);
+  transform:translate(20px,-50%);
 }
 @media(max-width:520px) {
   .top-actions > .theme-toggle {
@@ -2141,7 +2141,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
     height:40px;
   }
   .theme-toggle.is-dark .theme-toggle-thumb {
-    transform:translate(20px,-50%);
+    transform:translate(18px,-50%);
   }
 }
 
@@ -3329,3 +3329,54 @@ body {
 /* Footer card uses the same layered shadow as the promo and catalog cards. */
 .site-footer { box-shadow: inset 0 0 0 1px #f1b5e2, 0 5px 0 #e5d0fa, 0 12px 22px #ba8bd51c; }
 [data-theme="dark"] .site-footer { box-shadow: inset 0 0 0 1px #8d5f9f, 0 5px 0 #241a33, 0 12px 22px rgba(0, 0, 0, .28); }
+
+/* Admin greeting stays on one line and scales to fit the title card. */
+.admin-top h1.admin-greeting { white-space: nowrap; font-size: clamp(12px, 3.6vw, 26px); line-height: 1.05; }
+@media (max-width: 520px) { .admin-top h1.admin-greeting { font-size: clamp(12px, 4vw, 20px); } }
+
+/* Shared promo-style shadow for the remaining card surfaces across the app. */
+.cart-list,
+.order-summary:not(.compact),
+.empty-cart,
+.checkout-choice-card,
+.login-card,
+.admin-list,
+.admin-editor,
+.admin-category-panel,
+.admin-category-row,
+.admin-detail-card,
+.review-card,
+.footer-contact-card {
+  box-shadow: inset 0 0 0 1px #f1b5e2, 0 5px 0 #e5d0fa, 0 12px 22px #ba8bd51c;
+}
+[data-theme="dark"] .cart-list,
+[data-theme="dark"] .order-summary:not(.compact),
+[data-theme="dark"] .empty-cart,
+[data-theme="dark"] .checkout-choice-card,
+[data-theme="dark"] .login-card,
+[data-theme="dark"] .admin-list,
+[data-theme="dark"] .admin-editor,
+[data-theme="dark"] .admin-category-panel,
+[data-theme="dark"] .admin-category-row,
+[data-theme="dark"] .admin-detail-card,
+[data-theme="dark"] .review-card,
+[data-theme="dark"] .footer-contact-card {
+  box-shadow: inset 0 0 0 1px #8d5f9f, 0 5px 0 #241a33, 0 12px 22px rgba(0, 0, 0, .28);
+}
+
+/* Dark-mode coverage for admin surfaces that still used light-only colors. */
+[data-theme="dark"] .admin-stat-card {
+  border-color: #684a86;
+  background: linear-gradient(145deg, #3a2448, #4a2b42);
+  box-shadow: inset 0 0 0 1px #8d5f9f, 0 5px 0 #241a33, 0 12px 22px rgba(0, 0, 0, .28);
+}
+[data-theme="dark"] .admin-stat-card .admin-stat-label,
+[data-theme="dark"] .admin-stat-card .admin-stat-icon { color: #e3c4ff; }
+[data-theme="dark"] .admin-stat-card strong { color: #f2e6ff; }
+[data-theme="dark"] .admin-stat-card .admin-stat-icon { background: #4a3563; }
+[data-theme="dark"] .admin-product-row img,
+[data-theme="dark"] .admin-slide-row img,
+[data-theme="dark"] .admin-slide-preview img,
+[data-theme="dark"] .admin-image-preview img { background: #33253f; }
+[data-theme="dark"] .variant-edit-row button { background: #4a3563; color: #f0c9ff; }
+[data-theme="dark"] .admin-menu-btn.is-open { background: var(--surface); color: var(--accent); }
