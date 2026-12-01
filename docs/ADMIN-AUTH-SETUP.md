@@ -1,4 +1,4 @@
-# Locusz Admin Authentication Setup
+# Locuzs Admin Authentication Setup
 
 This project uses Better Auth with Neon PostgreSQL. Email/password login is enabled. Google OAuth and password-reset email are intentionally not configured.
 
@@ -33,7 +33,7 @@ After deploying with all environment variables configured, send a POST request t
 curl -X POST "https://your-production-domain.example/api/admin/setup" \\
   -H "Content-Type: application/json" \\
   -H "x-admin-setup-secret: YOUR_ADMIN_SETUP_SECRET" \\
-  --data '{"name":"Locusz Admin","password":"USE-A-UNIQUE-PASSWORD-OF-AT-LEAST-12-CHARACTERS"}'
+  --data '{"name":"Locuzs Admin","password":"USE-A-UNIQUE-PASSWORD-OF-AT-LEAST-12-CHARACTERS"}'
 ```
 
 The email address is taken from `ADMIN_EMAIL`, not from the request body. The endpoint is inaccessible without the temporary secret. Public Better Auth sign-up requests are blocked separately.

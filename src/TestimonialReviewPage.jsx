@@ -90,7 +90,7 @@ export default function TestimonialReviewPage({ token }) {
   return (
     <div className="review-page">
       <div className="review-shell">
-        <div className="review-brand">Locusz</div>
+        <div className="review-brand">Locuzs</div>
 
         {pageState.status === 'loading' && (
           <section className="review-card review-status">
@@ -104,7 +104,7 @@ export default function TestimonialReviewPage({ token }) {
             <span className="review-status-icon"><CloseIcon className="review-status-glyph" /></span>
             <h1>Link tidak dapat digunakan</h1>
             <p>{pageState.message}</p>
-            <p className="review-status-help">Minta link testimoni baru kepada admin Locusz melalui WhatsApp.</p>
+            <p className="review-status-help">Minta link testimoni baru kepada admin Locuzs melalui WhatsApp.</p>
             <button type="button" className="review-primary" onClick={goToStore}>Kembali ke toko</button>
           </section>
         )}
@@ -113,7 +113,7 @@ export default function TestimonialReviewPage({ token }) {
           <section className="review-card review-status">
             <span className="review-status-icon is-success"><HeartIcon className="review-status-glyph" /></span>
             <h1>Terima kasih!</h1>
-            <p>Testimoni kamu sudah terkirim dan akan ditinjau admin sebelum tampil di halaman testimoni Locusz.</p>
+            <p>Testimoni kamu sudah terkirim dan akan ditinjau admin sebelum tampil di halaman testimoni Locuzs.</p>
             <button type="button" className="review-primary" onClick={goToStore}>Kunjungi toko</button>
           </section>
         )}
@@ -123,7 +123,7 @@ export default function TestimonialReviewPage({ token }) {
             <span className="review-kicker">CUSTOMER STORY</span>
             <h1>Bagikan pengalamanmu</h1>
             <p className="review-intro">
-              {pageState.label ? `Hai ${pageState.label}, terima kasih sudah berbelanja di Locusz. ` : 'Terima kasih sudah berbelanja di Locusz. '}
+              {pageState.label ? `Hai ${pageState.label}, terima kasih sudah berbelanja di Locuzs. ` : 'Terima kasih sudah berbelanja di Locuzs. '}
               Ceritakan pengalamanmu lewat form ini. Testimoni akan tampil setelah ditinjau admin.
             </p>
             <form className="review-form" onSubmit={submitReview}>
@@ -165,7 +165,7 @@ export default function TestimonialReviewPage({ token }) {
                   onChange={(event) => setMessage(event.target.value)}
                   rows={5}
                   maxLength={300}
-                  placeholder="Ceritakan pengalamanmu berbelanja di Locusz..."
+                  placeholder="Ceritakan pengalamanmu berbelanja di Locuzs..."
                   required
                 />
                 <small>{message.length}/300 karakter</small>

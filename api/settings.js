@@ -9,7 +9,7 @@ const defaults = {
   x_url: 'https://x.com/locusz',
   order_whatsapp: '6281234567890',
   qris_image: '',
-  order_greeting: 'Halo Locusz! Saya ingin konfirmasi pesanan:',
+  order_greeting: 'Halo Locuzs! Saya ingin konfirmasi pesanan:',
   home_greeting: 'Halo, selamat berbelanja! 👋',
 };
 

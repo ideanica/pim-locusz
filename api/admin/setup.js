@@ -45,7 +45,7 @@ export default async function handler(req, res) {
       message: `Email yang dikirim (${normalizedRequest}) tidak dipakai. Akun admin hanya ${email}. Login harus memakai email itu.`,
     });
   }
-  const accountName = typeof name === "string" && name.trim() ? name.trim().slice(0, 100) : "Locusz Admin";
+  const accountName = typeof name === "string" && name.trim() ? name.trim().slice(0, 100) : "Locuzs Admin";
   try {
     const existing = await credentialPassword(email, password);
     if (existing.updated) {
