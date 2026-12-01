@@ -688,10 +688,16 @@ export default function App() {
   };
   useEffect(() => {
     if (!editingSupplier || !supplierProductSelectRef.current) return undefined;
-    const $select = $(supplierProductSelectRef.current);
-    if ($select.hasClass('select2-hidden-accessible')) $select.select2('destroy');
-    $select.select2({ placeholder: 'Pilih produk terkait', width: '100%', closeOnSelect: false });
-    $select.val((supplierDraft.productIds || []).map(String)).trigger('change');
+    let $select;
+    try {
+      $select = $(supplierProductSelectRef.current);
+      if ($select.hasClass('select2-hidden-accessible')) $select.select2('destroy');
+      $select.select2({ placeholder: 'Pilih produk terkait', width: '100%', closeOnSelect: false });
+      $select.val((supplierDraft.productIds || []).map(String)).trigger('change');
+    } catch (error) {
+      console.error('Select2 init failed:', error);
+      return undefined;
+    }
     const handleChange = () => {
       const values = $select.val() || [];
       setSupplierDraft((prev) => ({ ...prev, productIds: values }));
