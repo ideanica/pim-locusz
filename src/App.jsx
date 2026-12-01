@@ -224,6 +224,8 @@ export default function App() {
   const [rekapOrders, setRekapOrders] = useState(() => { try { return JSON.parse(localStorage.getItem('locusz-rekap') || '[]'); } catch { return []; } });
   const [editingSupplier, setEditingSupplier] = useState(null);
   const [supplierDraft, setSupplierDraft] = useState({ name: '', productIds: [], description: '' });
+  const [supplierProductQuery, setSupplierProductQuery] = useState('');
+  const [supplierProductDropdownOpen, setSupplierProductDropdownOpen] = useState(false);
   const [editingRekap, setEditingRekap] = useState(null);
   const [rekapDraft, setRekapDraft] = useState({ productId: '', supplierId: '' });
   const [accountEditing, setAccountEditing] = useState(false);
@@ -692,6 +694,13 @@ export default function App() {
     document.body.style.overflow = 'hidden';
     return () => { document.body.style.overflow = previousOverflow; };
   }, [editingSupplier]);
+
+  useEffect(() => {
+    if (!supplierProductDropdownOpen) return undefined;
+    const closeOnEscape = (event) => { if (event.key === 'Escape') setSupplierProductDropdownOpen(false); };
+    document.addEventListener('keydown', closeOnEscape);
+    return () => document.removeEventListener('keydown', closeOnEscape);
+  }, [supplierProductDropdownOpen]);
 
 
   const deleteSupplier = (id) => askConfirm({ title: 'Hapus supplier?', message: 'Supplier akan dihapus dari daftar.', confirmLabel: 'Hapus supplier', action: () => setSuppliers((prev) => prev.filter((s) => String(s.id) !== String(id))) });
@@ -1361,16 +1370,30 @@ export default function App() {
 </section>}
 
 {editingSupplier && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setEditingSupplier(null); }}>
-  <section className="option-modal admin-modal" style={{overflow:'visible'}} role="dialog" aria-modal="true" aria-labelledby="admin-supplier-title">
+  <section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-supplier-title">
     <button className="modal-close" onClick={()=>setEditingSupplier(null)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon"/></button>
     <div className="admin-editor">
       <div className="admin-list-head"><h2 id="admin-supplier-title">{editingSupplier.id && suppliers.some(s=>s.id===editingSupplier.id) ? 'Edit supplier' : 'Tambah supplier'}</h2><button onClick={()=>setEditingSupplier(null)}><CloseIcon className="admin-inline-icon" /></button></div>
       <label>Nama supplier<input value={supplierDraft.name} onChange={(e)=>setSupplierDraft({...supplierDraft,name:e.target.value})} /></label>
       <label>Produk terkait
-        <select value={supplierDraft.productIds[0] ? String(supplierDraft.productIds[0]) : ''} onChange={(e)=>setSupplierDraft({...supplierDraft, productIds: e.target.value ? [e.target.value] : []})}>
-          <option value="">Pilih produk terkait</option>
-          {products.map((p)=><option key={p.id} value={p.id}>{p.name}</option>)}
-        </select>
+        <div style={{position:'relative'}}>
+          <button type="button" onClick={()=>setSupplierProductDropdownOpen((o)=>!o)} style={{width:'100%',padding:'10px 12px',border:'1px solid var(--border)',borderRadius:11,background:'var(--surface-solid)',color:'var(--text)',fontSize:12,fontWeight:600,textAlign:'left',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+            <span>{supplierDraft.productIds[0] ? products.find((p)=>String(p.id)===String(supplierDraft.productIds[0]))?.name || 'Pilih produk terkait' : 'Pilih produk terkait'}</span>
+            <span style={{fontSize:10,color:'var(--muted)'}}>{supplierProductDropdownOpen ? '▲' : '▼'}</span>
+          </button>
+          {supplierProductDropdownOpen && (
+            <div style={{marginTop:4,border:'1px solid var(--border)',borderRadius:11,background:'var(--surface-solid)',padding:8,boxShadow:'0 8px 24px rgba(0,0,0,.15)',display:'flex',flexDirection:'column',gap:6,maxHeight:200,overflow:'auto'}}>
+              <input type="search" placeholder="Cari produk..." value={supplierProductQuery} onChange={(e)=>setSupplierProductQuery(e.target.value)} style={{padding:'8px 10px',border:'1px solid var(--border)',borderRadius:8,background:'var(--surface)',color:'var(--text)',fontSize:12}} />
+              {products.filter((p)=>p.name.toLowerCase().includes(supplierProductQuery.toLowerCase())).map((p)=>(
+                <button type="button" key={p.id} onClick={()=>{ setSupplierDraft((prev)=>({...prev, productIds:[p.id]})); setSupplierProductDropdownOpen(false); }} style={{textAlign:'left',padding:'8px 10px',border:'none',borderRadius:8,background: String(supplierDraft.productIds[0])===String(p.id) ? 'var(--accent)' : 'transparent',color: String(supplierDraft.productIds[0])===String(p.id) ? '#fff' : 'var(--text)',fontSize:12,fontWeight:600,cursor:'pointer'}}>
+                  {p.name}
+                </button>
+              ))}
+              {!products.filter((p)=>p.name.toLowerCase().includes(supplierProductQuery.toLowerCase())).length && <span style={{fontSize:11,color:'var(--muted)',padding:'4px 2px'}}>Produk tidak ditemukan.</span>}
+              {supplierDraft.productIds.length > 0 && <button type="button" onClick={()=>{ setSupplierDraft((prev)=>({...prev, productIds:[]})); setSupplierProductDropdownOpen(false); }} style={{marginTop:4,padding:'8px 10px',border:'none',borderRadius:8,background:'#f8e7fa',color:'#c77ab7',fontSize:12,fontWeight:700,cursor:'pointer'}}>Hapus pilihan</button>}
+            </div>
+          )}
+        </div>
       </label>
       <label>Deskripsi<textarea value={supplierDraft.description} onChange={(e)=>setSupplierDraft({...supplierDraft,description:e.target.value})} rows={3} /></label>
       <button className="primary-action" onClick={saveSupplier}>Simpan supplier</button>
