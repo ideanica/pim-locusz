@@ -1365,7 +1365,7 @@ export default function App() {
 </div>}
 {adminTab==='rekap' && <div className="admin-content admin-detail-content">
   <div className="admin-list">
-    <div className="admin-list-head"><h2>Rekap pesanan</h2><div className="rekap-actions"><button type="button" className="admin-add" onClick={exportRekapCsv}>Export CSV</button><button type="button" className="primary-action" onClick={()=>openRekapModal()}><PlusIcon className="admin-inline-icon" /> Tambah rekap</button></div></div>
+    <div className="admin-list-head"><h2>Rekap pesanan</h2><div className="rekap-actions"><button type="button" className="admin-add" onClick={exportRekapCsv}>Export CSV</button><button type="button" className="primary-action" onClick={()=>openRekapModal()}><PlusIcon className="admin-inline-icon" /> Tambah</button></div></div>
     {rekapOrders.length ? (
       <div className="rekap-list">{rekapOrders.map((order) => (
         <article className="rekap-row" key={order.id}>

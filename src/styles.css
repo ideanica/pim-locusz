@@ -3437,6 +3437,7 @@ body {
 [data-theme="dark"] .supplier-detail-actions .admin-delete { background: #3a2433; border-color: #684a86; color: #f3a0c0; }
 
 .rekap-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rekap-actions .admin-add,.rekap-actions .primary-action { min-height: 38px; padding: 0 16px; border-radius: 11px; font-size: 12px; font-weight: 800; }
 .rekap-list { display: flex; flex-direction: column; gap: 10px; }
 .rekap-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
 .rekap-row-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
