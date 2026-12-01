@@ -328,7 +328,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .proof-ready { font-size:12px;font-weight:1000;color:#9a59b8; }.proof-remove { display:block;margin:10px auto 0;border:0;background:transparent;color:#cf75b3;font-size:11px;font-weight:900;cursor:pointer; }
 .payment-side { position:sticky;top:18px; }.payment-side .checkout-review { padding:18px; }.payment-side .proof-card { margin-top:20px; }
 .payment-side .primary-action:disabled { opacity:.45;cursor:not-allowed;filter:grayscale(.25);box-shadow:none; }
-.payment-side .secure-note { line-height:1.5; }
+.payment-side .secure-note { line-height:1.5; }.payment-side .submit-order { box-shadow:inset 0 0 0 1px #f1b5e2,0 5px 0 #e5d0fa,0 12px 22px #ba8bd51c; }
 [data-theme="dark"] .qris-card { background:linear-gradient(155deg,#38264b,#30213f 58%,#492b48);border-color:#8b5790;color:#f3dcff;box-shadow:inset 0 0 0 5px #30213f,0 8px 0 #49315c,0 20px 35px #0003; }
 [data-theme="dark"] .qris-instruction,[data-theme="dark"] .qris-amount { color:#e9caff; }
 [data-theme="dark"] .qris-placeholder { background:#ffffff0b;border-color:#80518e;box-shadow:0 5px 0 #49315c,inset 0 0 0 5px #30213f; }
