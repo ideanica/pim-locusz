@@ -227,7 +227,7 @@ export default function App() {
   const [supplierDraft, setSupplierDraft] = useState({ name: '', productIds: [], description: '' });
   const [supplierProductQuery, setSupplierProductQuery] = useState('');
   const [supplierProductDropdownOpen, setSupplierProductDropdownOpen] = useState(false);
-  const supplierDropdownButtonRef = useRef(null);
+  const supplierDropdownPanelRef = useRef(null);
   const [supplierDropdownRect, setSupplierDropdownRect] = useState(null);
   const [editingRekap, setEditingRekap] = useState(null);
   const [rekapDraft, setRekapDraft] = useState({ productId: '', supplierId: '' });
@@ -702,18 +702,9 @@ export default function App() {
 
   useEffect(() => {
     if (!supplierProductDropdownOpen) return undefined;
-    const closeOnOutside = (event) => {
-      const container = document.querySelector('[data-supplier-dropdown]');
-      const panel = document.querySelector('[data-supplier-dropdown-panel]');
-      if (container && !container.contains(event.target) && !(panel && panel.contains(event.target))) setSupplierProductDropdownOpen(false);
-    };
     const closeOnEscape = (event) => { if (event.key === 'Escape') setSupplierProductDropdownOpen(false); };
-    document.addEventListener('mousedown', closeOnOutside);
     document.addEventListener('keydown', closeOnEscape);
-    return () => {
-      document.removeEventListener('mousedown', closeOnOutside);
-      document.removeEventListener('keydown', closeOnEscape);
-    };
+    return () => { document.removeEventListener('keydown', closeOnEscape); };
   }, [supplierProductDropdownOpen]);
 
   const deleteSupplier = (id) => askConfirm({ title: 'Hapus supplier?', message: 'Supplier akan dihapus dari daftar.', confirmLabel: 'Hapus supplier', action: () => setSuppliers((prev) => prev.filter((s) => String(s.id) !== String(id))) });
@@ -1390,12 +1381,12 @@ export default function App() {
       <label>Nama supplier<input value={supplierDraft.name} onChange={(e)=>setSupplierDraft({...supplierDraft,name:e.target.value})} /></label>
       <label>Produk terkait
         <div data-supplier-dropdown style={{position:'relative'}}>
-          <button ref={supplierDropdownButtonRef} type="button" onClick={()=>{ if (supplierDropdownButtonRef.current) { const r = supplierDropdownButtonRef.current.getBoundingClientRect(); setSupplierDropdownRect({ top: r.bottom + 4, left: r.left, width: r.width }); } setSupplierProductDropdownOpen((o)=>!o); }} style={{width:'100%',padding:'10px 12px',border:'1px solid var(--border)',borderRadius:11,background:'var(--surface-solid)',color:'var(--text)',fontSize:12,fontWeight:600,textAlign:'left',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+                     <button type="button" onClick={(e)=>{ const r = e.currentTarget.getBoundingClientRect(); setSupplierDropdownRect({ top: r.bottom + 4, left: r.left, width: r.width }); setSupplierProductDropdownOpen((o)=>!o); }} style={{width:'100%',padding:'10px 12px',border:'1px solid var(--border)',borderRadius:11,background:'var(--surface-solid)',color:'var(--text)',fontSize:12,fontWeight:600,textAlign:'left',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
             <span>{supplierDraft.productIds.length ? supplierDraft.productIds.length + ' produk dipilih' : 'Pilih produk terkait'}</span>
             <span style={{fontSize:10,color:'var(--muted)'}}>{supplierProductDropdownOpen ? '▲' : '▼'}</span>
           </button>
           {supplierProductDropdownOpen && supplierDropdownRect && createPortal(
-            <div data-supplier-dropdown-panel style={{position:'fixed',top:supplierDropdownRect.top,left:supplierDropdownRect.left,width:supplierDropdownRect.width,zIndex:10002,maxHeight:200,overflow:'auto',border:'1px solid var(--border)',borderRadius:11,background:'var(--surface-solid)',padding:8,boxShadow:'0 8px 24px rgba(0,0,0,.15)',display:'flex',flexDirection:'column',gap:6}}>
+            <div ref={supplierDropdownPanelRef} data-supplier-dropdown-panel style={{position:'fixed',top:supplierDropdownRect.top,left:supplierDropdownRect.left,width:supplierDropdownRect.width,zIndex:10002,maxHeight:200,overflow:'auto',border:'1px solid var(--border)',borderRadius:11,background:'var(--surface-solid)',padding:8,boxShadow:'0 8px 24px rgba(0,0,0,.15)',display:'flex',flexDirection:'column',gap:6}}>
               <input type="search" placeholder="Cari produk..." value={supplierProductQuery} onChange={(e)=>setSupplierProductQuery(e.target.value)} style={{padding:'8px 10px',border:'1px solid var(--border)',borderRadius:8,background:'var(--surface)',color:'var(--text)',fontSize:12}} />
               {products.filter((p)=>p.name.toLowerCase().includes(supplierProductQuery.toLowerCase())).map((p)=>(
                 <label key={p.id} style={{display:'flex',alignItems:'center',gap:8,fontSize:12,fontWeight:600,color:'var(--text)',cursor:'pointer',padding:'4px 2px'}}>
@@ -1411,6 +1402,7 @@ export default function App() {
                 </label>
               ))}
               {!products.filter((p)=>p.name.toLowerCase().includes(supplierProductQuery.toLowerCase())).length && <span style={{fontSize:11,color:'var(--muted)',padding:'4px 2px'}}>Produk tidak ditemukan.</span>}
+              <button type="button" onClick={()=>setSupplierProductDropdownOpen(false)} style={{marginTop:6,padding:'8px 10px',border:'none',borderRadius:8,background:'var(--accent)',color:'#fff',fontSize:12,fontWeight:700,cursor:'pointer'}}>Selesai</button>
             </div>,
             document.body
           )}
