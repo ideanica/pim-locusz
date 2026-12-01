@@ -61,8 +61,10 @@ function LoadingScreen({ assets, ready = true, onComplete }) {
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = 'hidden';
-    return () => { document.body.style.overflow = previousOverflow; };
+    document.documentElement.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = previousOverflow; document.documentElement.style.overflow = previousHtmlOverflow; };
   }, []);
 
   useEffect(() => {
@@ -713,8 +715,10 @@ export default function App() {
   useEffect(() => {
     if (!editingSupplier) return undefined;
     const previousOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = 'hidden';
-    return () => { document.body.style.overflow = previousOverflow; };
+    document.documentElement.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = previousOverflow; document.documentElement.style.overflow = previousHtmlOverflow; };
   }, [editingSupplier]);
 
   const deleteSupplier = (id) => askConfirm({ title: 'Hapus supplier?', message: 'Supplier akan dihapus dari daftar.', confirmLabel: 'Hapus supplier', action: () => setSuppliers((prev) => prev.filter((s) => String(s.id) !== String(id))) });
@@ -1383,8 +1387,8 @@ export default function App() {
 </div>}
 </section>}
 
-{editingSupplier && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setEditingSupplier(null); }}>
-  <section className="option-modal admin-modal" style={{overflow:'visible'}} role="dialog" aria-modal="true" aria-labelledby="admin-supplier-title">
+{editingSupplier && <div className="modal-backdrop" role="presentation" style={{backdropFilter:'none'}} onMouseDown={(event)=>{ if(event.target===event.currentTarget) setEditingSupplier(null); }}>
+  <section className="option-modal admin-modal" style={{overflow:'visible',animation:'none',transform:'none'}} role="dialog" aria-modal="true" aria-labelledby="admin-supplier-title">
     <button className="modal-close" onClick={()=>setEditingSupplier(null)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon"/></button>
     <div className="admin-editor">
       <div className="admin-list-head"><h2 id="admin-supplier-title">{editingSupplier.id && suppliers.some(s=>s.id===editingSupplier.id) ? 'Edit supplier' : 'Tambah supplier'}</h2><button onClick={()=>setEditingSupplier(null)}><CloseIcon className="admin-inline-icon" /></button></div>
