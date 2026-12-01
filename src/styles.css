@@ -3435,3 +3435,10 @@ body {
 .supplier-detail-actions .admin-add { min-height: 38px; padding: 0 16px; border-radius: 11px; font-size: 12px; font-weight: 800; }
 .supplier-detail-actions .admin-delete { min-height: 38px; padding: 0 16px; border-radius: 11px; font-size: 12px; font-weight: 800; border: 1px solid #f3c0d6; background: #fff0f6; color: #c56d8c; cursor: pointer; }
 [data-theme="dark"] .supplier-detail-actions .admin-delete { background: #3a2433; border-color: #684a86; color: #f3a0c0; }
+
+.rekap-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.rekap-list { display: flex; flex-direction: column; gap: 10px; }
+.rekap-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+.rekap-row-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rekap-row-main b { color: var(--text); font-size: 13px; font-weight: 800; }
+.rekap-row-main small { color: var(--muted); font-size: 11px; }

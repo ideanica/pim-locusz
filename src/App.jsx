@@ -229,6 +229,10 @@ export default function App() {
   const [supplierProductDropdownOpen, setSupplierProductDropdownOpen] = useState(false);
   const [editingRekap, setEditingRekap] = useState(null);
   const [rekapDraft, setRekapDraft] = useState({ productId: '', supplierId: '' });
+  const [rekapProductQuery, setRekapProductQuery] = useState('');
+  const [rekapProductDropdownOpen, setRekapProductDropdownOpen] = useState(false);
+  const [rekapSupplierQuery, setRekapSupplierQuery] = useState('');
+  const [rekapSupplierDropdownOpen, setRekapSupplierDropdownOpen] = useState(false);
   const [accountEditing, setAccountEditing] = useState(false);
   const [contactsEditing, setContactsEditing] = useState(false);
   const [contactDraft, setContactDraft] = useState({ adminWhatsApp: '', whatsappHandle: '', xUrl: '' });
@@ -714,6 +718,10 @@ export default function App() {
     }
   };
   const openRekapModal = (order = null) => {
+    setRekapProductQuery('');
+    setRekapSupplierQuery('');
+    setRekapProductDropdownOpen(false);
+    setRekapSupplierDropdownOpen(false);
     if (order) {
       setRekapDraft({ productId: String(order.productId), supplierId: String(order.supplierId) });
       setEditingRekap(order);
@@ -1364,9 +1372,17 @@ export default function App() {
 </div>}
 {adminTab==='rekap' && <div className="admin-content admin-detail-content">
   <div className="admin-list">
-    <div className="admin-list-head"><h2>Rekap pesanan</h2><div style={{display:'flex',gap:8}}><button type="button" className="admin-add" onClick={exportRekapCsv}>Export CSV</button><button type="button" className="admin-add" onClick={exportRekapPdf}>Export PDF</button><button type="button" className="admin-add" onClick={()=>openRekapModal()}><PlusIcon className="admin-inline-icon" /> Tambah rekap</button></div></div>
+    <div className="admin-list-head"><h2>Rekap pesanan</h2><div className="rekap-actions"><button type="button" className="admin-add" onClick={exportRekapCsv}>Export CSV</button><button type="button" className="admin-add" onClick={exportRekapPdf}>Export PDF</button><button type="button" className="primary-action" onClick={()=>openRekapModal()}><PlusIcon className="admin-inline-icon" /> Tambah rekap</button></div></div>
     {rekapOrders.length ? (
-      <div className="admin-detail-card"><table style={{width:'100%',borderCollapse:'collapse'}}><thead><tr><th style={{textAlign:'left',padding:'8px',borderBottom:'1px solid var(--border)'}}>Produk</th><th style={{textAlign:'left',padding:'8px',borderBottom:'1px solid var(--border)'}}>Supplier</th><th style={{textAlign:'left',padding:'8px',borderBottom:'1px solid var(--border)'}}>Tanggal</th><th style={{textAlign:'left',padding:'8px',borderBottom:'1px solid var(--border)'}}></th></tr></thead><tbody>{rekapOrders.map((order) => (<tr key={order.id}><td style={{padding:'8px'}}>{productName(order.productId)}</td><td style={{padding:'8px'}}>{supplierName(order.supplierId)}</td><td style={{padding:'8px'}}>{new Date(order.createdAt).toLocaleString('id-ID')}</td><td style={{padding:'8px'}}><button type="button" className="admin-delete" onClick={()=>deleteRekap(order.id)}>Hapus</button></td></tr>))}</tbody></table></div>
+      <div className="rekap-list">{rekapOrders.map((order) => (
+        <article className="rekap-row" key={order.id}>
+          <div className="rekap-row-main">
+            <b>{productName(order.productId)}</b>
+            <small>{supplierName(order.supplierId)} · {new Date(order.createdAt).toLocaleDateString('id-ID')}</small>
+          </div>
+          <button type="button" className="admin-delete" onClick={()=>deleteRekap(order.id)}>Hapus</button>
+        </article>
+      ))}</div>
     ) : <p className="admin-detail-note">Belum ada rekap pesanan.</p>}
   </div>
 </div>}
@@ -1428,8 +1444,44 @@ export default function App() {
     <button className="modal-close" onClick={()=>setEditingRekap(null)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon"/></button>
     <div className="admin-editor">
       <div className="admin-list-head"><h2 id="admin-rekap-title">{rekapOrders.some(o=>o.id===editingRekap.id) ? 'Edit rekap' : 'Tambah rekap'}</h2><button onClick={()=>setEditingRekap(null)}><CloseIcon className="admin-inline-icon" /></button></div>
-      <label>Produk<select value={rekapDraft.productId} onChange={(e)=>handleRekapProductChange(e.target.value)}><option value="">Pilih produk</option>{products.map((p)=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
-      <label>Supplier<select value={rekapDraft.supplierId} onChange={(e)=>setRekapDraft({...rekapDraft,supplierId:e.target.value})} disabled={suppliersForProduct(rekapDraft.productId).length <= 1 && !!rekapDraft.productId}>{suppliersForProduct(rekapDraft.productId).length <= 1 && rekapDraft.productId ? suppliersForProduct(rekapDraft.productId).map((s)=><option key={s.id} value={s.id}>{s.name}</option>) : <><option value="">Pilih supplier</option>{suppliersForProduct(rekapDraft.productId).map((s)=><option key={s.id} value={s.id}>{s.name}</option>)}</>}</select></label>
+      <label>Produk
+        <div style={{position:'relative'}}>
+          <button type="button" onClick={()=>setRekapProductDropdownOpen((o)=>!o)} style={{width:'100%',padding:'10px 12px',border:'1px solid var(--border)',borderRadius:11,background:'var(--surface-solid)',color:'var(--text)',fontSize:12,fontWeight:600,textAlign:'left',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+            <span>{rekapDraft.productId ? products.find((p)=>String(p.id)===String(rekapDraft.productId))?.name || 'Pilih produk' : 'Pilih produk'}</span>
+            <span style={{fontSize:10,color:'var(--muted)'}}>{rekapProductDropdownOpen ? '▲' : '▼'}</span>
+          </button>
+          {rekapProductDropdownOpen && (
+            <div style={{marginTop:4,border:'1px solid var(--border)',borderRadius:11,background:'var(--surface-solid)',padding:8,boxShadow:'0 8px 24px rgba(0,0,0,.15)',display:'flex',flexDirection:'column',gap:6,maxHeight:200,overflow:'auto'}}>
+              <input type="search" placeholder="Cari produk..." value={rekapProductQuery} onChange={(e)=>setRekapProductQuery(e.target.value)} style={{padding:'8px 10px',border:'1px solid var(--border)',borderRadius:8,background:'var(--surface)',color:'var(--text)',fontSize:12}} />
+              {products.filter((p)=>p.name.toLowerCase().includes(rekapProductQuery.toLowerCase())).map((p)=>(
+                <button type="button" key={p.id} onClick={()=>{ handleRekapProductChange(String(p.id)); setRekapProductDropdownOpen(false); }} style={{textAlign:'left',padding:'8px 10px',border:'none',borderRadius:8,background: String(rekapDraft.productId)===String(p.id) ? 'var(--accent)' : 'transparent',color: String(rekapDraft.productId)===String(p.id) ? '#fff' : 'var(--text)',fontSize:12,fontWeight:600,cursor:'pointer'}}>
+                  {p.name}
+                </button>
+              ))}
+              {!products.filter((p)=>p.name.toLowerCase().includes(rekapProductQuery.toLowerCase())).length && <span style={{fontSize:11,color:'var(--muted)',padding:'4px 2px'}}>Produk tidak ditemukan.</span>}
+            </div>
+          )}
+        </div>
+      </label>
+      <label>Supplier
+        <div style={{position:'relative'}}>
+          <button type="button" onClick={()=>setRekapSupplierDropdownOpen((o)=>!o)} disabled={suppliersForProduct(rekapDraft.productId).length <= 1 && !!rekapDraft.productId} style={{width:'100%',padding:'10px 12px',border:'1px solid var(--border)',borderRadius:11,background:'var(--surface-solid)',color:'var(--text)',fontSize:12,fontWeight:600,textAlign:'left',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+            <span>{rekapDraft.supplierId ? suppliers.find((s)=>String(s.id)===String(rekapDraft.supplierId))?.name || 'Pilih supplier' : 'Pilih supplier'}</span>
+            <span style={{fontSize:10,color:'var(--muted)'}}>{rekapSupplierDropdownOpen ? '▲' : '▼'}</span>
+          </button>
+          {rekapSupplierDropdownOpen && (
+            <div style={{marginTop:4,border:'1px solid var(--border)',borderRadius:11,background:'var(--surface-solid)',padding:8,boxShadow:'0 8px 24px rgba(0,0,0,.15)',display:'flex',flexDirection:'column',gap:6,maxHeight:200,overflow:'auto'}}>
+              <input type="search" placeholder="Cari supplier..." value={rekapSupplierQuery} onChange={(e)=>setRekapSupplierQuery(e.target.value)} style={{padding:'8px 10px',border:'1px solid var(--border)',borderRadius:8,background:'var(--surface)',color:'var(--text)',fontSize:12}} />
+              {suppliersForProduct(rekapDraft.productId).filter((s)=>s.name.toLowerCase().includes(rekapSupplierQuery.toLowerCase())).map((s)=>(
+                <button type="button" key={s.id} onClick={()=>{ setRekapDraft((prev)=>({...prev, supplierId: String(s.id)})); setRekapSupplierDropdownOpen(false); }} style={{textAlign:'left',padding:'8px 10px',border:'none',borderRadius:8,background: String(rekapDraft.supplierId)===String(s.id) ? 'var(--accent)' : 'transparent',color: String(rekapDraft.supplierId)===String(s.id) ? '#fff' : 'var(--text)',fontSize:12,fontWeight:600,cursor:'pointer'}}>
+                  {s.name}
+                </button>
+              ))}
+              {!suppliersForProduct(rekapDraft.productId).filter((s)=>s.name.toLowerCase().includes(rekapSupplierQuery.toLowerCase())).length && <span style={{fontSize:11,color:'var(--muted)',padding:'4px 2px'}}>Supplier tidak ditemukan.</span>}
+            </div>
+          )}
+        </div>
+      </label>
       <button className="primary-action" onClick={saveRekap}>Simpan rekap</button>
       <button type="button" className="admin-cancel" onClick={()=>setEditingRekap(null)}>Batal</button>
     </div>
