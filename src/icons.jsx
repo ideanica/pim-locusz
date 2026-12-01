@@ -279,3 +279,7 @@ export function PlusIcon({ className = '' }) {
 export function CloseIcon({ className = '' }) {
   return <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>;
 }
+
+export function DownloadIcon({ className = '' }) {
+  return <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /><path d="M5 18h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>;
+}

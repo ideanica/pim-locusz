@@ -8,7 +8,7 @@ import cloudBottomRightImg from './assets/cloud-bottom-right.webp';
 import { ShopArt } from './illustrations';
 import TestimonialReviewPage from './TestimonialReviewPage.jsx';
 import { prepareTestimonialPhoto } from './lib/photo.js';
-import { CartIcon, ChevronIcon, SunIcon, GridIcon, HeartIcon, ListIcon, MoonIcon, SearchIcon, SparkleFour, StarFive, CategoryAllIcon, GamepadIcon, PhoneCreditIcon, StreamingIcon, EducationIcon, EditingIcon, DesignIcon, MusicIcon, WalletIcon, MoreCategoryIcon, GearIcon, ArrowRightIcon, ArrowLeftIcon, ExternalLinkIcon, WhatsAppIcon, XIcon, PlusIcon, MinusIcon, CloseIcon, SidebarIcon, ColumnsIcon } from './icons';
+import { CartIcon, ChevronIcon, SunIcon, GridIcon, HeartIcon, ListIcon, MoonIcon, SearchIcon, SparkleFour, StarFive, CategoryAllIcon, GamepadIcon, PhoneCreditIcon, StreamingIcon, EducationIcon, EditingIcon, DesignIcon, MusicIcon, WalletIcon, MoreCategoryIcon, GearIcon, ArrowRightIcon, ArrowLeftIcon, ExternalLinkIcon, WhatsAppIcon, XIcon, PlusIcon, MinusIcon, CloseIcon, SidebarIcon, ColumnsIcon, DownloadIcon } from './icons';
 
 const getImageSrc = (url) => {
   if (!url) return '';
@@ -1365,7 +1365,7 @@ export default function App() {
 </div>}
 {adminTab==='rekap' && <div className="admin-content admin-detail-content">
   <div className="admin-list">
-    <div className="admin-list-head"><h2>Rekap pesanan</h2><div className="rekap-actions"><button type="button" className="admin-add" onClick={exportRekapCsv}>Export CSV</button><button type="button" className="primary-action" onClick={()=>openRekapModal()}><PlusIcon className="admin-inline-icon" /> Tambah</button></div></div>
+    <div className="admin-list-head"><h2>Rekap pesanan</h2><div className="rekap-actions"><button type="button" className="admin-add" onClick={exportRekapCsv} aria-label="Export CSV"><DownloadIcon className="admin-inline-icon" /></button><button type="button" className="primary-action" onClick={()=>openRekapModal()}><PlusIcon className="admin-inline-icon" /> Tambah</button></div></div>
     {rekapOrders.length ? (
       <div className="rekap-list">{rekapOrders.map((order) => (
         <article className="rekap-row" key={order.id}>
