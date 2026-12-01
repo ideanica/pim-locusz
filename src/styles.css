@@ -3423,3 +3423,10 @@ body {
 .supplier-chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .supplier-chip { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: var(--surface-solid); border: 1px solid var(--border); font-size: 11px; font-weight: 800; color: var(--text); box-shadow: 0 2px 6px rgba(166,116,218,.08); transition: transform .15s ease, box-shadow .15s ease; }
 .supplier-chip:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+
+.supplier-compact-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); transition: transform .15s ease, box-shadow .15s ease; }
+.supplier-compact-card:hover { transform: translateY(-1px); box-shadow: 0 14px 32px rgba(166,116,218,.18); }
+.supplier-compact-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.supplier-compact-main b { color: var(--accent); font-size: 14px; font-weight: 800; }
+.supplier-compact-main small { color: var(--muted); font-size: 11px; }
+.supplier-compact-actions { display: flex; gap: 8px; flex-wrap: wrap; }

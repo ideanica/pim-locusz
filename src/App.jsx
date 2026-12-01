@@ -223,6 +223,7 @@ export default function App() {
   const [suppliers, setSuppliers] = useState(() => { try { return JSON.parse(localStorage.getItem('locusz-suppliers') || '[]'); } catch { return []; } });
   const [rekapOrders, setRekapOrders] = useState(() => { try { return JSON.parse(localStorage.getItem('locusz-rekap') || '[]'); } catch { return []; } });
   const [editingSupplier, setEditingSupplier] = useState(null);
+  const [viewingSupplier, setViewingSupplier] = useState(null);
   const [supplierDraft, setSupplierDraft] = useState({ name: '', productIds: [], description: '' });
   const [supplierProductQuery, setSupplierProductQuery] = useState('');
   const [supplierProductDropdownOpen, setSupplierProductDropdownOpen] = useState(false);
@@ -1349,12 +1350,17 @@ export default function App() {
   <div className="admin-list">
     <div className="admin-list-head"><h2>Supplier</h2><button className="admin-add" onClick={()=>openSupplierModal()}><PlusIcon className="admin-inline-icon" /> Tambah supplier</button></div>
     {suppliers.length ? suppliers.map((supplier) => (
-      <article className="admin-detail-card supplier-card" key={supplier.id}>
-        <div className="admin-detail-head">
-          <div className="admin-detail-heading"><span className="heading-kicker">SUPPLIER</span><h2>{supplier.name}</h2><p>{supplier.description || 'Tidak ada deskripsi.'}</p></div>
-          <div style={{display:'flex',gap:8,flexWrap:'wrap'}}><button type="button" className="admin-add" onClick={()=>openSupplierModal(supplier)}>Edit</button><button type="button" className="admin-delete" onClick={()=>deleteSupplier(supplier.id)}>Hapus</button></div>
+      <article className="supplier-compact-card" key={supplier.id}>
+        <div className="supplier-compact-main">
+          <span className="heading-kicker">SUPPLIER</span>
+          <b>{supplier.name}</b>
+          <small>{(supplier.productIds || []).length} produk terkait</small>
         </div>
-        <div className="admin-detail-grid"><div><span>Produk terkait{(supplier.productIds || []).length ? ` (${supplier.productIds.length})` : ''}</span><div className="supplier-chip-list">{(supplier.productIds || []).length ? (supplier.productIds || []).map((id) => <span key={id} className="supplier-chip">{productName(id)}</span>) : <b>-</b>}</div></div></div>
+        <div className="supplier-compact-actions">
+          <button type="button" className="admin-add" onClick={()=>setViewingSupplier(supplier)}>Detail</button>
+          <button type="button" className="admin-add" onClick={()=>openSupplierModal(supplier)}>Edit</button>
+          <button type="button" className="admin-delete" onClick={()=>deleteSupplier(supplier.id)}>Hapus</button>
+        </div>
       </article>
     )) : <p className="admin-detail-note">Belum ada supplier. Tambahkan supplier pertama.</p>}
   </div>
@@ -1368,6 +1374,21 @@ export default function App() {
   </div>
 </div>}
 </section>}
+
+{viewingSupplier && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setViewingSupplier(null); }}>
+  <section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-supplier-detail-title">
+    <button className="modal-close" onClick={()=>setViewingSupplier(null)} aria-label="Tutup detail"><CloseIcon className="admin-inline-icon"/></button>
+    <div className="admin-editor">
+      <div className="admin-list-head"><h2 id="admin-supplier-detail-title">{viewingSupplier.name}</h2><button onClick={()=>setViewingSupplier(null)}><CloseIcon className="admin-inline-icon" /></button></div>
+      <p style={{margin:0,color:'var(--muted)',fontSize:12,lineHeight:1.6}}>{viewingSupplier.description || 'Tidak ada deskripsi.'}</p>
+      <div className="admin-detail-grid"><div><span>Produk terkait{(viewingSupplier.productIds || []).length ? ` (${viewingSupplier.productIds.length})` : ''}</span><div className="supplier-chip-list">{(viewingSupplier.productIds || []).length ? (viewingSupplier.productIds || []).map((id) => <span key={id} className="supplier-chip">{productName(id)}</span>) : <b>-</b>}</div></div></div>
+      <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
+        <button type="button" className="admin-add" onClick={()=>{ openSupplierModal(viewingSupplier); setViewingSupplier(null); }}>Edit</button>
+        <button type="button" className="admin-delete" onClick={()=>{ deleteSupplier(viewingSupplier.id); setViewingSupplier(null); }}>Hapus</button>
+      </div>
+    </div>
+  </section>
+</div>}
 
 {editingSupplier && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setEditingSupplier(null); }}>
   <section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-supplier-title">
