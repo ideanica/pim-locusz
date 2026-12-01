@@ -466,8 +466,7 @@ export default function App() {
   const cartItems = useMemo(() => Object.entries(cart).filter(([,qty])=>qty>0).map(([key,qty])=>{ const [productId,variant]=key.split('|'); const p=products.find(x=>x.id===Number(productId)); const price=p?.variants?.find(v=>v.label===variant)?.price ?? p?.price ?? 0; return {...p,cartKey:key,variant,price,qty}; }).filter(p=>p.id), [cart, products]);
   const totalQty = cartItems.reduce((sum, p) => sum + p.qty, 0);
   const subtotal = cartItems.reduce((sum, p) => sum + p.price * p.qty, 0);
-  const shipping = subtotal >= 150000 ? 0 : subtotal > 0 ? 12000 : 0;
-  const total = subtotal + shipping;
+  const total = subtotal;
   const visibleProducts = useMemo(() => products.filter((product) => {
     const categoryId = normalizeCategoryId(product.category);
     const matchesCategory = selectedCategory === 'all' || categoryId === selectedCategory;
@@ -718,8 +717,8 @@ export default function App() {
   const goCart = () => { setPage('cart'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const goCheckout = () => { if (!cartItems.length) return; setCheckoutMode('choice'); setPage('checkout'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const handleProofUpload = (e) => { const file=e.target.files?.[0]; if(!file)return; setProofFile(file); setProofPreview(URL.createObjectURL(file)); };
-  const sendOrderWhatsApp = (e) => { e.preventDefault(); if(!proofFile)return; const lines=['Halo Locusz! Saya ingin konfirmasi pesanan:','',...cartItems.map(p=>`- ${p.name} x${p.qty} = ${rupiah(p.price*p.qty)}`),'',`Subtotal: ${rupiah(subtotal)}`,`Ongkir: ${rupiah(shipping)}`,`TOTAL: ${rupiah(total)}`,'','Metode pembayaran: QRIS','Bukti pembayaran: (akan saya lampirkan di chat ini)']; const message=encodeURIComponent(lines.join('\\n')); window.open(`https://wa.me/${adminWhatsApp}?text=${message}`,'_blank','noopener,noreferrer'); };
-  const askAdminWhatsApp = () => { const lines=['Halo Admin Locusz! Saya ingin bertanya mengenai pesanan ini:','',...cartItems.map(p=>`- ${p.name} (${p.variant}) x${p.qty} = ${rupiah(p.price*p.qty)}`),'',`Subtotal: ${rupiah(subtotal)}`,`Ongkir: ${rupiah(shipping)}`,`Estimasi total: ${rupiah(total)}`,'','Apakah produk/paket tersebut masih tersedia? Saya juga ingin bertanya lebih lanjut sebelum melakukan checkout.']; const message=encodeURIComponent(lines.join('\\n')); window.open(`https://wa.me/${adminWhatsApp}?text=${message}`,'_blank','noopener,noreferrer'); };
+  const sendOrderWhatsApp = (e) => { e.preventDefault(); if(!proofFile)return; const lines=['Halo Locusz! Saya ingin konfirmasi pesanan:','',...cartItems.map(p=>`- ${p.name} x${p.qty} = ${rupiah(p.price*p.qty)}`),'',`Subtotal: ${rupiah(subtotal)}`,`TOTAL: ${rupiah(total)}`,'','Metode pembayaran: QRIS','Bukti pembayaran: (akan saya lampirkan di chat ini)']; const message=encodeURIComponent(lines.join('\\n')); window.open(`https://wa.me/${adminWhatsApp}?text=${message}`,'_blank','noopener,noreferrer'); };
+  const askAdminWhatsApp = () => { const lines=['Halo Admin Locusz! Saya ingin bertanya mengenai pesanan ini:','',...cartItems.map(p=>`- ${p.name} (${p.variant}) x${p.qty} = ${rupiah(p.price*p.qty)}`),'',`Subtotal: ${rupiah(subtotal)}`,`Total: ${rupiah(total)}`,'','Apakah produk/paket tersebut masih tersedia? Saya juga ingin bertanya lebih lanjut sebelum melakukan checkout.']; const message=encodeURIComponent(lines.join('\\n')); window.open(`https://wa.me/${adminWhatsApp}?text=${message}`,'_blank','noopener,noreferrer'); };
 
   const refreshPublicTestimonials = async () => {
     try {
@@ -913,7 +912,7 @@ export default function App() {
   };
 
   const Breadcrumb = ({ current, items }) => { const list = items || (current ? [current] : []); return <div className="crumb"><button onClick={goHome}>Home</button>{list.map((item, index) => { const label = typeof item === 'string' ? item : item.label; const onClick = typeof item === 'string' ? undefined : item.onClick; const isLast = index === list.length - 1; return <span key={index} className="crumb-segment"><span className="crumb-separator"><ChevronIcon /></span>{isLast || !onClick ? <b>{label}</b> : <button onClick={onClick}>{label}</button>}</span>; })}</div>; };
-  const Summary = ({ compact = false }) => <aside className={`order-summary ${compact ? 'compact' : ''}`}>{!compact && <div className="cart-list-head"><b>Ringkasan pesanan</b><span>{totalQty} item</span></div>}<div className="summary-lines"><div><span>Subtotal ({totalQty} item)</span><b>{rupiah(subtotal)}</b></div><div><span>Pengiriman</span><b>{rupiah(shipping)}</b></div></div><div className="summary-total"><span>Total pembayaran</span><strong>{rupiah(total)}</strong></div></aside>;
+  const Summary = ({ compact = false }) => <aside className={`order-summary ${compact ? 'compact' : ''}`}><div className="summary-lines"><div><span>Subtotal ({totalQty} item)</span><b>{rupiah(subtotal)}</b></div></div><div className="summary-total"><span>Total pembayaran</span><strong>{rupiah(total)}</strong></div></aside>;
 
   if (page === 'review') return <TestimonialReviewPage token={reviewToken} />;
 
