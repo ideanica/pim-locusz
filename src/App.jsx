@@ -1349,12 +1349,12 @@ export default function App() {
   <div className="admin-list">
     <div className="admin-list-head"><h2>Supplier</h2><button className="admin-add" onClick={()=>openSupplierModal()}><PlusIcon className="admin-inline-icon" /> Tambah supplier</button></div>
     {suppliers.length ? suppliers.map((supplier) => (
-      <article className="admin-detail-card" key={supplier.id}>
+      <article className="admin-detail-card supplier-card" key={supplier.id}>
         <div className="admin-detail-head">
           <div className="admin-detail-heading"><span className="heading-kicker">SUPPLIER</span><h2>{supplier.name}</h2><p>{supplier.description || 'Tidak ada deskripsi.'}</p></div>
           <div style={{display:'flex',gap:8,flexWrap:'wrap'}}><button type="button" className="admin-add" onClick={()=>openSupplierModal(supplier)}>Edit</button><button type="button" className="admin-delete" onClick={()=>deleteSupplier(supplier.id)}>Hapus</button></div>
         </div>
-        <div className="admin-detail-grid"><div><span>Produk terkait</span><div style={{display:'flex',flexWrap:'wrap',gap:6,marginTop:4}}>{(supplier.productIds || []).length ? (supplier.productIds || []).map((id) => <span key={id} style={{padding:'4px 8px',borderRadius:999,background:'var(--surface-solid)',border:'1px solid var(--border)',fontSize:11,fontWeight:700,color:'var(--text)'}}>{productName(id)}</span>) : <b>-</b>}</div></div></div>
+        <div className="admin-detail-grid"><div><span>Produk terkait{(supplier.productIds || []).length ? ` (${supplier.productIds.length})` : ''}</span><div className="supplier-chip-list">{(supplier.productIds || []).length ? (supplier.productIds || []).map((id) => <span key={id} className="supplier-chip">{productName(id)}</span>) : <b>-</b>}</div></div></div>
       </article>
     )) : <p className="admin-detail-note">Belum ada supplier. Tambahkan supplier pertama.</p>}
   </div>
