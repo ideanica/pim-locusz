@@ -1340,6 +1340,25 @@ export default function App() {
 
   <article className="admin-detail-card">
     <div className="admin-detail-head">
+      <span className="admin-detail-icon"><SparkleFour color="#c18cf0" outline="#c18cf0" /></span>
+      <div className="admin-detail-heading">
+        <span className="heading-kicker">PERSONALISASI TOP BAR</span>
+        <h2>Teks greeting top bar</h2>
+        <p>Teks di sisi kiri atas halaman toko (menggantikan "locusz").</p>
+      </div>
+      <button type="button" className="admin-add" onClick={()=>{ setHomeGreetingDraft(homeGreeting); setHomeGreetingEditing(true); }}>Edit greeting</button>
+    </div>
+    <div className="admin-detail-grid">
+      <div>
+        <span>Teks greeting</span>
+        <b>{homeGreeting || '-'}</b>
+        <small>Ditampilkan di top bar halaman toko</small>
+      </div>
+    </div>
+  </article>
+
+  <article className="admin-detail-card">
+    <div className="admin-detail-head">
       <span className="admin-detail-icon"><WhatsAppIcon /></span>
       <div className="admin-detail-heading">
         <span className="heading-kicker">KONTAK FOOTER</span>
