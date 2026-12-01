@@ -2010,6 +2010,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .inline-action-icon { display:inline-block; width:14px; height:14px; flex:none; vertical-align:middle; }
 .admin-shortcut-icon { display:block; width:19px; height:19px; }
 .crumb-separator { display:inline-flex; align-items:center; color:var(--muted); }
+.crumb-segment { display:inline-flex; align-items:center; gap:9px; }
 .crumb-separator svg { width:12px; height:12px; }
 .testimonial-controls button .inline-action-icon { width:12px; height:12px; }
 .testimonial-controls button .is-prev { transform:rotate(180deg); }
@@ -3383,5 +3384,5 @@ body {
 
 /* UI fixes */
 .cart-side .primary-action { margin-top:24px;box-shadow:inset 0 0 0 1px #f1b5e2,0 5px 0 #e5d0fa,0 12px 22px #ba8bd51c !important; }
-.checkout-choice-wrap { box-shadow:var(--shadow) !important; }
+.checkout-choice-wrap { box-shadow:inset 0 0 0 1px #f1b5e2,0 5px 0 #e5d0fa,0 12px 22px #ba8bd51c !important; }
 .checkout-choice-card { box-shadow:none !important; }
