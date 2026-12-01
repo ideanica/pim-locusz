@@ -912,7 +912,7 @@ export default function App() {
   };
 
   const Breadcrumb = ({ current, items }) => { const list = items || (current ? [current] : []); return <div className="crumb"><button onClick={goHome}>Home</button>{list.map((item, index) => { const label = typeof item === 'string' ? item : item.label; const onClick = typeof item === 'string' ? undefined : item.onClick; const isLast = index === list.length - 1; return <span key={index} className="crumb-segment"><span className="crumb-separator"><ChevronIcon /></span>{isLast || !onClick ? <b>{label}</b> : <button onClick={onClick}>{label}</button>}</span>; })}</div>; };
-  const Summary = ({ compact = false }) => <aside className={`order-summary ${compact ? 'compact' : ''}`}><div className="summary-lines"><div><span>Subtotal ({totalQty} item)</span><b>{rupiah(subtotal)}</b></div></div><div className="summary-total"><span>Total pembayaran</span><strong>{rupiah(total)}</strong></div></aside>;
+  const Summary = ({ compact = false }) => <aside className={`order-summary ${compact ? 'compact' : ''}`}><div className="summary-lines"><div><span>Jumlah item</span><b>{totalQty}</b></div><div><span>Subtotal</span><b>{rupiah(subtotal)}</b></div></div><div className="summary-total"><span>Total pembayaran</span><strong>{rupiah(total)}</strong></div></aside>;
 
   if (page === 'review') return <TestimonialReviewPage token={reviewToken} />;
 
