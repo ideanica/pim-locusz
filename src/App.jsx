@@ -1379,7 +1379,7 @@ export default function App() {
       <div className="admin-list-head"><h2 id="admin-supplier-detail-title">{viewingSupplier.name}</h2><button onClick={()=>setViewingSupplier(null)}><CloseIcon className="admin-inline-icon" /></button></div>
       <p style={{margin:0,color:'var(--muted)',fontSize:12,lineHeight:1.6}}>{viewingSupplier.description || 'Tidak ada deskripsi.'}</p>
       <div className="admin-detail-grid"><div><span>Produk terkait{(viewingSupplier.productIds || []).length ? ` (${viewingSupplier.productIds.length})` : ''}</span><div className="supplier-chip-list">{(viewingSupplier.productIds || []).length ? (viewingSupplier.productIds || []).map((id) => <span key={id} className="supplier-chip">{productName(id)}</span>) : <b>-</b>}</div></div></div>
-      <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
+      <div className="supplier-detail-actions">
         <button type="button" className="admin-add" onClick={()=>{ openSupplierModal(viewingSupplier); setViewingSupplier(null); }}>Edit</button>
         <button type="button" className="admin-delete" onClick={()=>{ deleteSupplier(viewingSupplier.id); setViewingSupplier(null); }}>Hapus</button>
       </div>
