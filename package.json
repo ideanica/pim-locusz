@@ -10,10 +10,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "better-auth": "^1.6.0",
+    "jquery": "^4.1.0",
+    "pg": "^8.16.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "better-auth": "^1.6.0",
-    "pg": "^8.16.3"
+    "select2": "^4.2.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
