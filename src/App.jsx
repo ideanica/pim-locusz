@@ -229,6 +229,7 @@ export default function App() {
   const [supplierProductDropdownOpen, setSupplierProductDropdownOpen] = useState(false);
   const [editingRekap, setEditingRekap] = useState(null);
   const [rekapDraft, setRekapDraft] = useState({ productId: '', supplierId: '' });
+  const [viewingRekap, setViewingRekap] = useState(null);
   const [rekapProductQuery, setRekapProductQuery] = useState('');
   const [rekapProductDropdownOpen, setRekapProductDropdownOpen] = useState(false);
   const [rekapSupplierQuery, setRekapSupplierQuery] = useState('');
@@ -1368,12 +1369,14 @@ export default function App() {
     <div className="admin-list-head"><h2>Rekap pesanan</h2><div className="rekap-actions"><button type="button" className="admin-add" onClick={exportRekapCsv} aria-label="Export CSV"><DownloadIcon className="admin-inline-icon" /></button><button type="button" className="primary-action" onClick={()=>openRekapModal()}><PlusIcon className="admin-inline-icon" /> Tambah</button></div></div>
     {rekapOrders.length ? (
       <div className="rekap-list">{rekapOrders.map((order) => (
-        <article className="rekap-row" key={order.id}>
-          <div className="rekap-row-main">
+        <article className="rekap-compact-card" key={order.id}>
+          <div className="rekap-compact-main">
             <b>{productName(order.productId)}</b>
             <small>{supplierName(order.supplierId)} · {new Date(order.createdAt).toLocaleDateString('id-ID')}</small>
           </div>
-          <button type="button" className="admin-delete" onClick={()=>deleteRekap(order.id)}>Hapus</button>
+          <div className="rekap-compact-actions">
+            <button type="button" className="admin-add" onClick={()=>setViewingRekap(order)}>Detail</button>
+          </div>
         </article>
       ))}</div>
     ) : <p className="admin-detail-note">Belum ada rekap pesanan.</p>}
@@ -1475,6 +1478,23 @@ export default function App() {
         </div>
       </label>
       <button className="primary-action" onClick={saveRekap}>Simpan rekap</button>
+    </div>
+  </section>
+</div>}
+
+{viewingRekap && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setViewingRekap(null); }}>
+  <section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-rekap-detail-title">
+    <button className="modal-close" onClick={()=>setViewingRekap(null)} aria-label="Tutup detail"><CloseIcon className="admin-inline-icon"/></button>
+    <div className="admin-editor">
+      <div className="admin-list-head"><h2 id="admin-rekap-detail-title">Detail rekap</h2><button onClick={()=>setViewingRekap(null)}><CloseIcon className="admin-inline-icon" /></button></div>
+      <div className="admin-detail-grid" style={{gridTemplateColumns:'1fr'}}>
+        <div><span>Produk</span><b>{productName(viewingRekap.productId)}</b></div>
+        <div><span>Supplier</span><b>{supplierName(viewingRekap.supplierId)}</b></div>
+        <div><span>Tanggal</span><b>{new Date(viewingRekap.createdAt).toLocaleString('id-ID')}</b></div>
+      </div>
+      <div className="supplier-detail-actions">
+        <button type="button" className="admin-delete" onClick={()=>{ deleteRekap(viewingRekap.id); setViewingRekap(null); }}>Hapus</button>
+      </div>
     </div>
   </section>
 </div>}

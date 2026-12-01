@@ -3444,3 +3444,11 @@ body {
 .rekap-row-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .rekap-row-main b { color: var(--text); font-size: 13px; font-weight: 800; }
 .rekap-row-main small { color: var(--muted); font-size: 11px; }
+
+.rekap-compact-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); transition: transform .15s ease, box-shadow .15s ease; }
+.rekap-compact-card:hover { transform: translateY(-1px); box-shadow: 0 14px 32px rgba(166,116,218,.18); }
+.rekap-compact-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rekap-compact-main b { color: var(--text); font-size: 13px; font-weight: 800; }
+.rekap-compact-main small { color: var(--muted); font-size: 11px; }
+.rekap-compact-actions { display: flex; gap: 8px; }
+.rekap-compact-actions .admin-add { min-height: 38px; padding: 0 16px; border-radius: 11px; font-size: 12px; font-weight: 800; }
