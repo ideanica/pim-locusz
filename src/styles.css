@@ -209,7 +209,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .cart-layout .cart-list { border:0;border-radius:0;background:transparent;box-shadow:none;padding:18px 20px; }
 .cart-layout .cart-side { position:static;padding:18px 20px; }
 .cart-layout .order-summary { border:0;border-radius:0;background:transparent;box-shadow:none;padding:0; }
-.cart-layout .summary-lines { padding-top:16px; }
+.cart-layout .summary-lines { padding-top:0; }
 .cart-list { padding:18px 20px; }
 .cart-list-head { display:flex;justify-content:space-between;align-items:center;padding:0 0 14px;border-bottom:1px solid var(--border);font-size:13px;color:var(--text); }
 .cart-list-head span { color:var(--muted);font-size:11px; }
@@ -282,7 +282,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 @media (max-width:760px) {
  .cart-layout,.checkout-layout { grid-template-columns:1fr; }
  .cart-side,.checkout-side { position:static; }
- .cart-side { max-width:100%; }
+ .cart-side { max-width:100%;padding-top:0; }
  .checkout-side { order:-1; }
  .checkout-review { padding:16px; }
  .cart-list { padding:14px; }
