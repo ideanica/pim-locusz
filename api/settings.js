@@ -10,6 +10,7 @@ const defaults = {
   order_whatsapp: '6281234567890',
   qris_image: '',
   order_greeting: 'Halo Locusz! Saya ingin konfirmasi pesanan:',
+  home_greeting: 'Halo, selamat berbelanja! 👋',
 };
 
 async function ensureSettingsTable() {
@@ -50,6 +51,7 @@ async function readSettings() {
     orderWhatsApp: map.order_whatsapp,
     qrisImage: map.qris_image,
     orderGreeting: map.order_greeting,
+    homeGreeting: map.home_greeting,
   };
 }
 
@@ -74,6 +76,7 @@ export default async function handler(req, res) {
     if (typeof body.orderWhatsApp === 'string') updates.push(['order_whatsapp', body.orderWhatsApp.trim()]);
     if (typeof body.qrisImage === 'string') updates.push(['qris_image', body.qrisImage.trim()]);
     if (typeof body.orderGreeting === 'string') updates.push(['order_greeting', body.orderGreeting.trim()]);
+    if (typeof body.homeGreeting === 'string') updates.push(['home_greeting', body.homeGreeting.trim()]);
     for (const [key, value] of updates) {
       await pool.query(
         `INSERT INTO public.locusz_settings (key, value, updated_at) VALUES ($1,$2,NOW())
