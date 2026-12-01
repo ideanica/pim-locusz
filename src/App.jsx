@@ -228,7 +228,7 @@ export default function App() {
   const [supplierProductQuery, setSupplierProductQuery] = useState('');
   const [supplierProductDropdownOpen, setSupplierProductDropdownOpen] = useState(false);
   const [editingRekap, setEditingRekap] = useState(null);
-  const [rekapDraft, setRekapDraft] = useState({ productId: '', supplierId: '' });
+  const [rekapDraft, setRekapDraft] = useState({ productId: '', supplierId: '', qty: 1 });
   const [viewingRekap, setViewingRekap] = useState(null);
   const [rekapProductQuery, setRekapProductQuery] = useState('');
   const [rekapProductDropdownOpen, setRekapProductDropdownOpen] = useState(false);
@@ -713,9 +713,9 @@ export default function App() {
   const handleRekapProductChange = (value) => {
     const available = suppliersForProduct(value);
     if (available.length === 1) {
-      setRekapDraft({ productId: value, supplierId: String(available[0].id) });
+      setRekapDraft((prev) => ({ productId: value, supplierId: String(available[0].id), qty: prev.qty || 1 }));
     } else {
-      setRekapDraft((prev) => ({ productId: value, supplierId: available.some((s) => String(s.id) === prev.supplierId) ? prev.supplierId : '' }));
+      setRekapDraft((prev) => ({ productId: value, supplierId: available.some((s) => String(s.id) === prev.supplierId) ? prev.supplierId : '', qty: prev.qty || 1 }));
     }
   };
   const openRekapModal = (order = null) => {
@@ -724,22 +724,22 @@ export default function App() {
     setRekapProductDropdownOpen(false);
     setRekapSupplierDropdownOpen(false);
     if (order) {
-      setRekapDraft({ productId: String(order.productId), supplierId: String(order.supplierId) });
+      setRekapDraft({ productId: String(order.productId), supplierId: String(order.supplierId), qty: order.qty || 1 });
       setEditingRekap(order);
     } else {
-      setRekapDraft({ productId: '', supplierId: '' });
+      setRekapDraft({ productId: '', supplierId: '', qty: 1 });
       setEditingRekap({ id: Date.now() });
     }
   };
   const saveRekap = () => {
     if (!rekapDraft.productId || !rekapDraft.supplierId) { setToast('Produk dan supplier wajib dipilih.'); return; }
-    const record = { id: editingRekap.id, productId: rekapDraft.productId, supplierId: rekapDraft.supplierId, createdAt: editingRekap.createdAt || new Date().toISOString() };
+    const record = { id: editingRekap.id, productId: rekapDraft.productId, supplierId: rekapDraft.supplierId, qty: Math.max(1, Number(rekapDraft.qty) || 1), createdAt: editingRekap.createdAt || new Date().toISOString() };
     setRekapOrders((prev) => prev.some((o) => String(o.id) === String(record.id)) ? prev.map((o) => String(o.id) === String(record.id) ? record : o) : [record, ...prev]);
     setEditingRekap(null);
   };
   const deleteRekap = (id) => askConfirm({ title: 'Hapus rekap?', message: 'Data rekap akan dihapus.', confirmLabel: 'Hapus rekap', action: () => setRekapOrders((prev) => prev.filter((o) => String(o.id) !== String(id))) });
   const exportRekapCsv = () => {
-    const rows = [['Produk', 'Supplier', 'Tanggal'], ...rekapOrders.map((o) => [productName(o.productId), supplierName(o.supplierId), new Date(o.createdAt).toLocaleString('id-ID')])];
+    const rows = [['No', 'Tanggal', 'Nama Produk', 'Nama Supplier', 'Total Product (Jumlah)', 'Harga Satuan', 'Total Harga'], ...rekapOrders.map((o, i) => { const product = products.find((p) => String(p.id) === String(o.productId)); const price = product?.price || 0; const qty = o.qty || 1; return [i + 1, new Date(o.createdAt).toLocaleString('id-ID'), productName(o.productId), supplierName(o.supplierId), qty, price, price * qty]; })];
     const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
@@ -1476,6 +1476,7 @@ export default function App() {
             </div>
           )}
         </div>
+      <label>Jumlah<input type="number" min="1" value={rekapDraft.qty} onChange={(e)=>setRekapDraft({...rekapDraft,qty:e.target.value})} /></label>
       </label>
       <button className="primary-action" onClick={saveRekap}>Simpan rekap</button>
     </div>
@@ -1491,6 +1492,7 @@ export default function App() {
         <div><span>Produk</span><b>{productName(viewingRekap.productId)}</b></div>
         <div><span>Supplier</span><b>{supplierName(viewingRekap.supplierId)}</b></div>
         <div><span>Tanggal</span><b>{new Date(viewingRekap.createdAt).toLocaleString('id-ID')}</b></div>
+        <div><span>Jumlah</span><b>{viewingRekap.qty || 1}</b></div>
       </div>
       <div className="supplier-detail-actions">
         <button type="button" className="admin-delete" onClick={()=>{ deleteRekap(viewingRekap.id); setViewingRekap(null); }}>Hapus</button>
