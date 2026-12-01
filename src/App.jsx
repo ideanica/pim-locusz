@@ -1358,8 +1358,6 @@ export default function App() {
         </div>
         <div className="supplier-compact-actions">
           <button type="button" className="admin-add" onClick={()=>setViewingSupplier(supplier)}>Detail</button>
-          <button type="button" className="admin-add" onClick={()=>openSupplierModal(supplier)}>Edit</button>
-          <button type="button" className="admin-delete" onClick={()=>deleteSupplier(supplier.id)}>Hapus</button>
         </div>
       </article>
     )) : <p className="admin-detail-note">Belum ada supplier. Tambahkan supplier pertama.</p>}
