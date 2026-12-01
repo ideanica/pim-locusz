@@ -1391,7 +1391,7 @@ export default function App() {
 </section>}
 
 {editingSupplier && <div className="modal-backdrop" role="presentation" style={{backdropFilter:'none'}} onMouseDown={(event)=>{ if(event.target===event.currentTarget) setEditingSupplier(null); }}>
-  <section className="option-modal admin-modal" style={{overflow:'visible',animation:'none',transform:'none'}} role="dialog" aria-modal="true" aria-labelledby="admin-supplier-title">
+  <section className="option-modal admin-modal" style={{position:'fixed',top:'50%',left:'50%',transform:'translate(-50%,-50%)',overflow:'visible',animation:'none'}} role="dialog" aria-modal="true" aria-labelledby="admin-supplier-title">
     <button className="modal-close" onClick={()=>setEditingSupplier(null)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon"/></button>
     <div className="admin-editor">
       <div className="admin-list-head"><h2 id="admin-supplier-title">{editingSupplier.id && suppliers.some(s=>s.id===editingSupplier.id) ? 'Edit supplier' : 'Tambah supplier'}</h2><button onClick={()=>setEditingSupplier(null)}><CloseIcon className="admin-inline-icon" /></button></div>
