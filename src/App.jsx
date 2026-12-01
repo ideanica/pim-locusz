@@ -219,6 +219,7 @@ export default function App() {
   const [rekapOrders, setRekapOrders] = useState(() => { try { return JSON.parse(localStorage.getItem('locusz-rekap') || '[]'); } catch { return []; } });
   const [editingSupplier, setEditingSupplier] = useState(null);
   const [supplierDraft, setSupplierDraft] = useState({ name: '', productIds: [], description: '' });
+  const [supplierProductQuery, setSupplierProductQuery] = useState('');
   const [editingRekap, setEditingRekap] = useState(null);
   const [rekapDraft, setRekapDraft] = useState({ productId: '', supplierId: '' });
   const [accountEditing, setAccountEditing] = useState(false);
@@ -341,10 +342,10 @@ export default function App() {
     };
     const observer = new IntersectionObserver((entries) => {
       showInOrder(entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target));
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px 0px 0px' });
     pending.forEach((element) => observer.observe(element));
     const revealVisible = () => {
-      showInOrder(elements.filter((element) => element.getBoundingClientRect().top < window.innerHeight * 0.92));
+      showInOrder(elements.filter((element) => element.getBoundingClientRect().top < window.innerHeight * 1.05));
     };
     requestAnimationFrame(revealVisible);
     return () => observer.disconnect();
@@ -625,6 +626,7 @@ export default function App() {
   const supplierName = (id) => suppliers.find((s) => String(s.id) === String(id))?.name || `Supplier #${id}`;
   const suppliersForProduct = (productId) => suppliers.filter((s) => (s.productIds || []).map(String).includes(String(productId)));
   const openSupplierModal = (supplier = null) => {
+    setSupplierProductQuery('');
     if (supplier) {
       setSupplierDraft({ name: supplier.name || '', productIds: (supplier.productIds || []).map(String), description: supplier.description || '' });
       setEditingSupplier(supplier);
@@ -681,7 +683,7 @@ export default function App() {
   const adminGreeting = (() => {
     const hour = new Date().getHours();
     const salutation = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam';
-    return `${salutation}, admin Locusz!`;
+    return `${salutation}, admin Locusz! ❤️`;
   })();
   const goAdmin=()=>{if(adminAccess && authSession?.user){setPage('admin');window.location.hash='admin';}else if(authSession?.user){setToast('Akun ini tidak memiliki akses admin');}else{setLoginError('');setPage('login');window.location.hash='login';}window.scrollTo({top:0,behavior:'smooth'});};
   const handleAdminLogin = async (event) => {
@@ -1242,22 +1244,26 @@ export default function App() {
   </div>}
 </div>}
 {adminTab==='suppliers' && <div className="admin-content admin-detail-content">
-  <div className="admin-list-head"><h2>Supplier</h2><button className="admin-add" onClick={()=>openSupplierModal()}><PlusIcon className="admin-inline-icon" /> Tambah supplier</button></div>
-  {suppliers.length ? suppliers.map((supplier) => (
-    <article className="admin-detail-card" key={supplier.id}>
-      <div className="admin-detail-head">
-        <div className="admin-detail-heading"><span className="heading-kicker">SUPPLIER</span><h2>{supplier.name}</h2><p>{supplier.description || 'Tidak ada deskripsi.'}</p></div>
-        <div className="admin-list-head" style={{margin:0}}><button type="button" className="admin-add" onClick={()=>openSupplierModal(supplier)}>Edit</button><button type="button" className="admin-delete" onClick={()=>deleteSupplier(supplier.id)}>Hapus</button></div>
-      </div>
-      <div className="admin-detail-grid"><div><span>Produk terkait</span><b>{(supplier.productIds || []).map((id) => productName(id)).join(', ') || '-'}</b></div></div>
-    </article>
-  )) : <p className="admin-detail-note">Belum ada supplier. Tambahkan supplier pertama.</p>}
+  <div className="admin-list">
+    <div className="admin-list-head"><h2>Supplier</h2><button className="admin-add" onClick={()=>openSupplierModal()}><PlusIcon className="admin-inline-icon" /> Tambah supplier</button></div>
+    {suppliers.length ? suppliers.map((supplier) => (
+      <article className="admin-detail-card" key={supplier.id}>
+        <div className="admin-detail-head">
+          <div className="admin-detail-heading"><span className="heading-kicker">SUPPLIER</span><h2>{supplier.name}</h2><p>{supplier.description || 'Tidak ada deskripsi.'}</p></div>
+          <div className="admin-list-head" style={{margin:0}}><button type="button" className="admin-add" onClick={()=>openSupplierModal(supplier)}>Edit</button><button type="button" className="admin-delete" onClick={()=>deleteSupplier(supplier.id)}>Hapus</button></div>
+        </div>
+        <div className="admin-detail-grid"><div><span>Produk terkait</span><b>{(supplier.productIds || []).map((id) => productName(id)).join(', ') || '-'}</b></div></div>
+      </article>
+    )) : <p className="admin-detail-note">Belum ada supplier. Tambahkan supplier pertama.</p>}
+  </div>
 </div>}
 {adminTab==='rekap' && <div className="admin-content admin-detail-content">
-  <div className="admin-list-head"><h2>Rekap pesanan</h2><div style={{display:'flex',gap:8}}><button type="button" className="admin-add" onClick={exportRekapCsv}>Export CSV</button><button type="button" className="admin-add" onClick={exportRekapPdf}>Export PDF</button><button type="button" className="admin-add" onClick={()=>openRekapModal()}><PlusIcon className="admin-inline-icon" /> Tambah rekap</button></div></div>
-  {rekapOrders.length ? (
-    <div className="admin-detail-card"><table style={{width:'100%',borderCollapse:'collapse'}}><thead><tr><th style={{textAlign:'left',padding:'8px',borderBottom:'1px solid var(--border)'}}>Produk</th><th style={{textAlign:'left',padding:'8px',borderBottom:'1px solid var(--border)'}}>Supplier</th><th style={{textAlign:'left',padding:'8px',borderBottom:'1px solid var(--border)'}}>Tanggal</th><th style={{textAlign:'left',padding:'8px',borderBottom:'1px solid var(--border)'}}></th></tr></thead><tbody>{rekapOrders.map((order) => (<tr key={order.id}><td style={{padding:'8px'}}>{productName(order.productId)}</td><td style={{padding:'8px'}}>{supplierName(order.supplierId)}</td><td style={{padding:'8px'}}>{new Date(order.createdAt).toLocaleString('id-ID')}</td><td style={{padding:'8px'}}><button type="button" className="admin-delete" onClick={()=>deleteRekap(order.id)}>Hapus</button></td></tr>))}</tbody></table></div>
-  ) : <p className="admin-detail-note">Belum ada rekap pesanan.</p>}
+  <div className="admin-list">
+    <div className="admin-list-head"><h2>Rekap pesanan</h2><div style={{display:'flex',gap:8}}><button type="button" className="admin-add" onClick={exportRekapCsv}>Export CSV</button><button type="button" className="admin-add" onClick={exportRekapPdf}>Export PDF</button><button type="button" className="admin-add" onClick={()=>openRekapModal()}><PlusIcon className="admin-inline-icon" /> Tambah rekap</button></div></div>
+    {rekapOrders.length ? (
+      <div className="admin-detail-card"><table style={{width:'100%',borderCollapse:'collapse'}}><thead><tr><th style={{textAlign:'left',padding:'8px',borderBottom:'1px solid var(--border)'}}>Produk</th><th style={{textAlign:'left',padding:'8px',borderBottom:'1px solid var(--border)'}}>Supplier</th><th style={{textAlign:'left',padding:'8px',borderBottom:'1px solid var(--border)'}}>Tanggal</th><th style={{textAlign:'left',padding:'8px',borderBottom:'1px solid var(--border)'}}></th></tr></thead><tbody>{rekapOrders.map((order) => (<tr key={order.id}><td style={{padding:'8px'}}>{productName(order.productId)}</td><td style={{padding:'8px'}}>{supplierName(order.supplierId)}</td><td style={{padding:'8px'}}>{new Date(order.createdAt).toLocaleString('id-ID')}</td><td style={{padding:'8px'}}><button type="button" className="admin-delete" onClick={()=>deleteRekap(order.id)}>Hapus</button></td></tr>))}</tbody></table></div>
+    ) : <p className="admin-detail-note">Belum ada rekap pesanan.</p>}
+  </div>
 </div>}
 </section>}
 
@@ -1267,7 +1273,27 @@ export default function App() {
     <div className="admin-editor">
       <div className="admin-list-head"><h2 id="admin-supplier-title">{editingSupplier.id && suppliers.some(s=>s.id===editingSupplier.id) ? 'Edit supplier' : 'Tambah supplier'}</h2><button onClick={()=>setEditingSupplier(null)}><CloseIcon className="admin-inline-icon" /></button></div>
       <label>Nama supplier<input value={supplierDraft.name} onChange={(e)=>setSupplierDraft({...supplierDraft,name:e.target.value})} /></label>
-      <label>Produk terkait<select multiple value={supplierDraft.productIds.map(String)} onChange={(e)=>setSupplierDraft({...supplierDraft,productIds:Array.from(e.target.selectedOptions).map(o=>o.value)})} style={{minHeight:120}}>{products.map((p)=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
+      <div className="admin-editor" style={{padding:0,border:0,boxShadow:'none',background:'transparent'}}>
+        <label>Produk terkait
+          <input type="search" placeholder="Cari produk..." value={supplierProductQuery} onChange={(e)=>setSupplierProductQuery(e.target.value)} />
+          <div style={{maxHeight:170,overflow:'auto',border:'1px solid var(--border)',borderRadius:11,background:'var(--surface-solid)',padding:8,display:'flex',flexDirection:'column',gap:6}}>
+            {products.filter((p)=>p.name.toLowerCase().includes(supplierProductQuery.toLowerCase())).map((p)=>(
+              <label key={p.id} style={{display:'flex',alignItems:'center',gap:8,fontSize:12,fontWeight:600,color:'var(--text)',cursor:'pointer'}}>
+                <input type="checkbox" checked={supplierDraft.productIds.map(String).includes(String(p.id))} onChange={(e)=>{
+                  setSupplierDraft((prev)=>({
+                    ...prev,
+                    productIds: e.target.checked
+                      ? [...prev.productIds, p.id]
+                      : prev.productIds.filter((id)=>String(id)!==String(p.id))
+                  }));
+                }} />
+                {p.name}
+              </label>
+            ))}
+            {!products.filter((p)=>p.name.toLowerCase().includes(supplierProductQuery.toLowerCase())).length && <span style={{fontSize:11,color:'var(--muted)'}}>Produk tidak ditemukan.</span>}
+          </div>
+        </label>
+      </div>
       <label>Deskripsi<textarea value={supplierDraft.description} onChange={(e)=>setSupplierDraft({...supplierDraft,description:e.target.value})} rows={3} /></label>
       <button className="primary-action" onClick={saveSupplier}>Simpan supplier</button>
       <button type="button" className="admin-cancel" onClick={()=>setEditingSupplier(null)}>Batal</button>
