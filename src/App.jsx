@@ -692,7 +692,7 @@ export default function App() {
     try {
       $select = $(supplierProductSelectRef.current);
       if ($select.hasClass('select2-hidden-accessible')) $select.select2('destroy');
-      $select.select2({ placeholder: 'Pilih produk terkait', width: '100%', closeOnSelect: false });
+      $select.select2({ placeholder: 'Pilih produk terkait', width: '100%', closeOnSelect: false, dropdownParent: $(document.body) });
       $select.val((supplierDraft.productIds || []).map(String)).trigger('change');
     } catch (error) {
       console.error('Select2 init failed:', error);
@@ -709,6 +709,13 @@ export default function App() {
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [editingSupplier, products]);
+
+  useEffect(() => {
+    if (!editingSupplier) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, [editingSupplier]);
 
   const deleteSupplier = (id) => askConfirm({ title: 'Hapus supplier?', message: 'Supplier akan dihapus dari daftar.', confirmLabel: 'Hapus supplier', action: () => setSuppliers((prev) => prev.filter((s) => String(s.id) !== String(id))) });
   const handleRekapProductChange = (value) => {
@@ -1377,7 +1384,7 @@ export default function App() {
 </section>}
 
 {editingSupplier && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setEditingSupplier(null); }}>
-  <section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-supplier-title">
+  <section className="option-modal admin-modal" style={{overflow:'visible'}} role="dialog" aria-modal="true" aria-labelledby="admin-supplier-title">
     <button className="modal-close" onClick={()=>setEditingSupplier(null)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon"/></button>
     <div className="admin-editor">
       <div className="admin-list-head"><h2 id="admin-supplier-title">{editingSupplier.id && suppliers.some(s=>s.id===editingSupplier.id) ? 'Edit supplier' : 'Tambah supplier'}</h2><button onClick={()=>setEditingSupplier(null)}><CloseIcon className="admin-inline-icon" /></button></div>
