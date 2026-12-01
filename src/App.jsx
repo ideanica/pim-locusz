@@ -694,7 +694,7 @@ export default function App() {
     try {
       $select = $(supplierProductSelectRef.current);
       if ($select.hasClass('select2-hidden-accessible')) $select.select2('destroy');
-      $select.select2({ placeholder: 'Pilih produk terkait', width: '100%', closeOnSelect: false, dropdownParent: $(document.body) });
+      $select.select2({ placeholder: 'Pilih produk terkait', width: '100%', closeOnSelect: false, minimumResultsForSearch: Infinity, dropdownParent: $(document.body) });
       $select.val((supplierDraft.productIds || []).map(String)).trigger('change');
     } catch (error) {
       console.error('Select2 init failed:', error);
@@ -718,7 +718,10 @@ export default function App() {
     const previousHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = 'hidden';
     document.documentElement.style.overflow = 'hidden';
-    return () => { document.body.style.overflow = previousOverflow; document.documentElement.style.overflow = previousHtmlOverflow; };
+    const lockScroll = () => { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; };
+    lockScroll();
+    window.addEventListener('scroll', lockScroll, true);
+    return () => { document.body.style.overflow = previousOverflow; document.documentElement.style.overflow = previousHtmlOverflow; window.removeEventListener('scroll', lockScroll, true); };
   }, [editingSupplier]);
 
   const deleteSupplier = (id) => askConfirm({ title: 'Hapus supplier?', message: 'Supplier akan dihapus dari daftar.', confirmLabel: 'Hapus supplier', action: () => setSuppliers((prev) => prev.filter((s) => String(s.id) !== String(id))) });
