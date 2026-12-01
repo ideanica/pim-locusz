@@ -744,13 +744,6 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a'); a.href = url; a.download = 'rekap-pesanan.csv'; a.click(); URL.revokeObjectURL(url);
   };
-  const exportRekapPdf = () => {
-    const rows = rekapOrders.map((o) => `<tr><td>${productName(o.productId)}</td><td>${supplierName(o.supplierId)}</td><td>${new Date(o.createdAt).toLocaleString('id-ID')}</td></tr>`).join('');
-    const win = window.open('', '_blank');
-    if (!win) return;
-    win.document.write(`<!DOCTYPE html><html><head><title>Rekap Pesanan</title><style>body{font-family:Arial,sans-serif;padding:24px;color:#222}h1{margin:0 0 16px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:8px;text-align:left}th{background:#f3e8ff}</style></head><body><h1>Rekap Pesanan Locusz</h1><table><thead><tr><th>Produk</th><th>Supplier</th><th>Tanggal</th></tr></thead><tbody>${rows}</tbody></table><script>window.onload=()=>window.print();</script></body></html>`);
-    win.document.close();
-  };
   const adminGreeting = (() => {
     const hour = new Date().getHours();
     const salutation = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam';
