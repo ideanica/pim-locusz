@@ -238,7 +238,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .summary-note { margin:14px 0 0;padding:10px;border-radius:12px;background:#fff0fa;color:#bd78a9;font-size:10px;text-align:center;font-weight:800; }
 .primary-action { width:100%;display:flex;justify-content:center;align-items:center;gap:10px;margin-top:16px;padding:16px 20px;border:0;border-radius:15px;background:linear-gradient(120deg,#f6a4d6,#c9a1f4);box-shadow:0 6px 13px #e58bc833;color:#fff;font-size:13px;font-weight:1000;cursor:pointer; }
 .primary-action span { font-size:17px; }
-.primary-action.no-shadow { box-shadow: none; }
+.primary-action.no-shadow { box-shadow: none !important; }
 .secure-note { margin:11px 0 0;text-align:center;color:var(--muted);font-size:10px; }
 .empty-cart { max-width:430px;margin:20px auto 60px;padding:42px 24px;text-align:center;border:1.5px dashed var(--border);border-radius:25px;background:var(--surface); }
 .empty-basket { width:70px;height:70px;display:grid;place-items:center;margin:0 auto 15px;border-radius:25px;background:#ffe5f4;color:#e78ac6;font-size:36px; }
@@ -2851,6 +2851,10 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
   background: linear-gradient(145deg, #3c2b4c 0%, #372a4a 55%, #41303f 100%);
   box-shadow: inset 0 0 0 3px #ffffff0d;
 }
+[data-theme="dark"] .product-media {
+  border-color: #5a3f73;
+  box-shadow: inset 0 0 0 3px #ffffff0d;
+}
 
 /* Homepage hero: show the banner image alone, without any copy overlay. */
 .carousel-stage .hero-card::before {
@@ -3332,11 +3336,11 @@ body {
 
 /* Catalog cards reuse the layered shadow from the homepage promo cards. */
 .product { box-shadow: inset 0 0 0 1px #e5d0fa, 0 5px 0 #e5d0fa, 0 12px 22px #ba8bd51c; }
-[data-theme="dark"] .product { box-shadow: inset 0 0 0 1px #8d5f9f, 0 5px 0 #241a33, 0 12px 22px rgba(0, 0, 0, .28); }
+[data-theme="dark"] .product { border-color: #684a86; box-shadow: inset 0 0 0 1px #8d5f9f, 0 5px 0 #241a33, 0 12px 22px rgba(0, 0, 0, .28); }
 
 /* Footer card uses the same layered shadow as the promo and catalog cards. */
 .site-footer { box-shadow: inset 0 0 0 1px #e5d0fa, 0 5px 0 #e5d0fa, 0 12px 22px #ba8bd51c; }
-[data-theme="dark"] .site-footer { box-shadow: inset 0 0 0 1px #8d5f9f, 0 5px 0 #241a33, 0 12px 22px rgba(0, 0, 0, .28); }
+[data-theme="dark"] .site-footer { border-color: #684a86; box-shadow: inset 0 0 0 1px #8d5f9f, 0 5px 0 #241a33, 0 12px 22px rgba(0, 0, 0, .28); }
 
 /* Admin greeting stays on one line and scales to fit the title card. */
 .admin-top h1.admin-greeting { white-space: nowrap; font-size: clamp(14px, 4vw, 30px); line-height: 1.05; }
@@ -3387,6 +3391,13 @@ body {
 [data-theme="dark"] .admin-menu-btn.is-open { background: var(--surface); color: var(--accent); }
 
 /* UI fixes */
-.cart-side .primary-action { margin-top:24px;box-shadow:inset 0 0 0 1px #f1b5e2,0 5px 0 #e5d0fa,0 12px 22px #ba8bd51c !important; }
+.cart-side .primary-action { margin-top:24px; }
 .checkout-choice-wrap { box-shadow:inset 0 0 0 1px #f1b5e2,0 5px 0 #e5d0fa,0 12px 22px #ba8bd51c !important; }
+[data-theme="dark"] .checkout-choice-wrap { box-shadow: inset 0 0 0 1px #8d5f9f, 0 5px 0 #241a33, 0 12px 22px rgba(0,0,0,.28) !important; }
 .checkout-choice-card { box-shadow:none !important; }
+[data-theme="dark"] .cart-layout .cart-list,
+[data-theme="dark"] .cart-layout .order-summary,
+[data-theme="dark"] .cart-layout .cart-side {
+  border: 0; border-radius: 0; background: transparent; box-shadow: none;
+}
+[data-theme="dark"] .primary-action { box-shadow: 0 6px 13px rgba(0,0,0,.3); }
