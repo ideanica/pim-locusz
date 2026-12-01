@@ -1376,9 +1376,12 @@ export default function App() {
   <section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-supplier-detail-title">
     <button className="modal-close" onClick={()=>setViewingSupplier(null)} aria-label="Tutup detail"><CloseIcon className="admin-inline-icon"/></button>
     <div className="admin-editor">
-      <div className="admin-list-head"><h2 id="admin-supplier-detail-title">{viewingSupplier.name}</h2><button onClick={()=>setViewingSupplier(null)}><CloseIcon className="admin-inline-icon" /></button></div>
-      <p style={{margin:0,color:'var(--muted)',fontSize:12,lineHeight:1.6}}>{viewingSupplier.description || 'Tidak ada deskripsi.'}</p>
-      <div className="admin-detail-grid"><div><span>Produk terkait{(viewingSupplier.productIds || []).length ? ` (${viewingSupplier.productIds.length})` : ''}</span><div className="supplier-chip-list">{(viewingSupplier.productIds || []).length ? (viewingSupplier.productIds || []).map((id) => <span key={id} className="supplier-chip">{productName(id)}</span>) : <b>-</b>}</div></div></div>
+      <div className="admin-list-head"><h2 id="admin-supplier-detail-title">Detail supplier</h2><button onClick={()=>setViewingSupplier(null)}><CloseIcon className="admin-inline-icon" /></button></div>
+      <div className="admin-detail-grid" style={{gridTemplateColumns:'1fr'}}>
+        <div><span>Nama</span><b>{viewingSupplier.name}</b></div>
+        <div><span>Produk terkait{(viewingSupplier.productIds || []).length ? ` (${viewingSupplier.productIds.length})` : ''}</span><div className="supplier-chip-list">{(viewingSupplier.productIds || []).length ? (viewingSupplier.productIds || []).map((id) => <span key={id} className="supplier-chip">{productName(id)}</span>) : <b>-</b>}</div></div>
+        <div><span>Deskripsi</span><b>{viewingSupplier.description || '-'}</b></div>
+      </div>
       <div className="supplier-detail-actions">
         <button type="button" className="admin-add" onClick={()=>{ openSupplierModal(viewingSupplier); setViewingSupplier(null); }}>Edit</button>
         <button type="button" className="admin-delete" onClick={()=>{ deleteSupplier(viewingSupplier.id); setViewingSupplier(null); }}>Hapus</button>
