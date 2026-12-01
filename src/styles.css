@@ -3380,3 +3380,8 @@ body {
 [data-theme="dark"] .variant-edit-row button { background: #4a3563; color: #f0c9ff; }
 .admin-menu-btn.is-open { background: var(--surface); color: var(--accent); border-color: var(--accent); }
 [data-theme="dark"] .admin-menu-btn.is-open { background: var(--surface); color: var(--accent); }
+
+/* UI fixes */
+.cart-side .primary-action { box-shadow:0 6px 13px #e58bc833 !important; }
+.checkout-choice-wrap { box-shadow:var(--shadow) !important; }
+.checkout-choice-card { box-shadow:none !important; }
