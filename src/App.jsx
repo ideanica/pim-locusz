@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import * as XLSX from 'xlsx';
 import { authClient } from './lib/auth-client.js';
 import './styles.css';
 import cloudTopImg from './assets/cloud-top-left.webp';
@@ -738,12 +739,34 @@ export default function App() {
     setEditingRekap(null);
   };
   const deleteRekap = (id) => askConfirm({ title: 'Hapus rekap?', message: 'Data rekap akan dihapus.', confirmLabel: 'Hapus rekap', action: () => setRekapOrders((prev) => prev.filter((o) => String(o.id) !== String(id))) });
-  const exportRekapCsv = () => {
-    const rows = [['No', 'Tanggal', 'Nama Produk', 'Nama Supplier', 'Total Product (Jumlah)', 'Harga Satuan', 'Total Harga'], ...rekapOrders.map((o, i) => { const product = products.find((p) => String(p.id) === String(o.productId)); const price = product?.price || 0; const qty = o.qty || 1; return [i + 1, new Date(o.createdAt).toLocaleString('id-ID'), productName(o.productId), supplierName(o.supplierId), qty, price, price * qty]; })];
-    const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = 'rekap-pesanan.csv'; a.click(); URL.revokeObjectURL(url);
+  const exportRekapXlsx = () => {
+    const data = rekapOrders.map((o, i) => {
+      const product = products.find((p) => String(p.id) === String(o.productId));
+      const price = product?.price || 0;
+      const qty = o.qty || 1;
+      return {
+        'No': i + 1,
+        'Tanggal': new Date(o.createdAt).toLocaleString('id-ID'),
+        'Nama Produk': productName(o.productId),
+        'Nama Supplier': supplierName(o.supplierId),
+        'Total Product (Jumlah)': qty,
+        'Harga Satuan': price,
+        'Total Harga': price * qty,
+      };
+    });
+    const ws = XLSX.utils.json_to_sheet(data);
+    ws['!cols'] = [
+      { wch: 6 }, { wch: 22 }, { wch: 28 }, { wch: 22 }, { wch: 14 }, { wch: 14 }, { wch: 14 },
+    ];
+    const headerCells = Object.keys(data[0] || {}).map((_, ci) => XLSX.utils.encode_cell({ r: 0, c: ci }));
+    headerCells.forEach((cell) => {
+      if (ws[cell]) {
+        ws[cell].s = { font: { bold: true, color: { rgb: 'FFFFFF' } }, fill: { fgColor: { rgb: 'A568C3' } }, alignment: { horizontal: 'center' } };
+      }
+    });
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Rekap Pesanan');
+    XLSX.writeFile(wb, 'rekap-pesanan.xlsx');
   };
   const adminGreeting = (() => {
     const hour = new Date().getHours();
@@ -1366,7 +1389,7 @@ export default function App() {
 </div>}
 {adminTab==='rekap' && <div className="admin-content admin-detail-content">
   <div className="admin-list">
-    <div className="admin-list-head"><h2>Rekap pesanan</h2><div className="rekap-actions"><button type="button" className="admin-add" onClick={exportRekapCsv} aria-label="Export CSV"><DownloadIcon className="admin-inline-icon" /></button><button type="button" className="primary-action" onClick={()=>openRekapModal()}><PlusIcon className="admin-inline-icon" /> Tambah</button></div></div>
+    <div className="admin-list-head"><h2>Rekap pesanan</h2><div className="rekap-actions"><button type="button" className="admin-add" onClick={exportRekapXlsx} aria-label="Export CSV"><DownloadIcon className="admin-inline-icon" /></button><button type="button" className="primary-action" onClick={()=>openRekapModal()}><PlusIcon className="admin-inline-icon" /> Tambah</button></div></div>
     {rekapOrders.length ? (
       <div className="rekap-list">{rekapOrders.map((order) => (
         <article className="rekap-compact-card" key={order.id}>
