@@ -729,7 +729,6 @@ export default function App() {
     const salutation = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam';
     return `${salutation}, admin Locusz! ❤️`;
   })();
-  const goAdmin=()=>{if(adminAccess && authSession?.user){setPage('admin');window.location.hash='admin';}else if(authSession?.user){setToast('Akun ini tidak memiliki akses admin');}else{setLoginError('');setPage('login');window.location.hash='login';}window.scrollTo({top:0,behavior:'smooth'});};
   const handleAdminLogin = async (event) => {
     event.preventDefault();
     setLoginError('');
