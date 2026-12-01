@@ -3092,11 +3092,11 @@ body {
 .admin-detail-icon svg { width: 22px; height: 22px; }
 .admin-account-avatar { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(135deg, #f2c6ff, #ffd9ef); color: #8d4bb5; font: 800 24px 'Baloo 2', cursive; }
 .admin-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.admin-detail-grid > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 12px 13px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-solid); }
-.admin-detail-grid span { color: var(--muted); font-size: 9px; font-weight: 900; letter-spacing: .7px; text-transform: uppercase; }
-.admin-detail-grid b { color: var(--text); font-size: 12px; overflow-wrap: anywhere; }
-.admin-detail-grid small { color: var(--muted); font-size: 10px; }
-.admin-detail-grid a { display: inline-flex; align-items: center; gap: 4px; color: #a568c3; font-size: 10px; font-weight: 900; text-decoration: none; }
+.admin-detail-grid > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 12px 13px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-solid); overflow: hidden; overflow-wrap: anywhere; word-break: break-word; }
+.admin-detail-grid span { color: var(--muted); font-size: 9px; font-weight: 900; letter-spacing: .7px; text-transform: uppercase; overflow-wrap: anywhere; word-break: break-word; }
+.admin-detail-grid b { color: var(--text); font-size: 12px; overflow-wrap: anywhere; word-break: break-word; }
+.admin-detail-grid small { color: var(--muted); font-size: 10px; overflow-wrap: anywhere; word-break: break-word; }
+.admin-detail-grid a { display: inline-flex; align-items: center; gap: 4px; color: #a568c3; font-size: 10px; font-weight: 900; text-decoration: none; overflow-wrap: anywhere; word-break: break-word; }
 .admin-detail-note { margin: 0; color: var(--muted); font-size: 10.5px; line-height: 1.6; }
 
 /* Carousel banner cards. */
@@ -3390,6 +3390,19 @@ body {
 [data-theme="dark"] .variant-edit-row button { background: #4a3563; color: #f0c9ff; }
 .admin-menu-btn.is-open { background: var(--surface); color: var(--accent); border-color: var(--accent); }
 [data-theme="dark"] .admin-menu-btn.is-open { background: var(--surface); color: var(--accent); }
+
+/* Remove inner box from edit forms in dark mode */
+[data-theme="dark"] .admin-modal .admin-editor,
+[data-theme="dark"] .admin-modal .admin-editor label,
+[data-theme="dark"] .admin-modal .admin-editor input,
+[data-theme="dark"] .admin-modal .admin-editor select,
+[data-theme="dark"] .admin-modal .admin-editor textarea {
+  box-shadow: none;
+}
+[data-theme="dark"] .admin-modal .admin-editor {
+  border: 0;
+  background: transparent;
+}
 
 /* UI fixes */
 .cart-side .primary-action { margin-top:24px; }
