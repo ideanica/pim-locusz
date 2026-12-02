@@ -222,8 +222,8 @@ export default function App() {
   const [accountSaving, setAccountSaving] = useState(false);
   const [adminTab,setAdminTab]=useState('products');
   const [showAdminMenu, setShowAdminMenu] = useState(false);
-  const [suppliers, setSuppliers] = useState(() => { try { return JSON.parse(localStorage.getItem('locusz-suppliers') || '[]'); } catch { return []; } });
-  const [rekapOrders, setRekapOrders] = useState(() => { try { return JSON.parse(localStorage.getItem('locusz-rekap') || '[]'); } catch { return []; } });
+  const [suppliers, setSuppliers] = useState([]);
+  const [rekapOrders, setRekapOrders] = useState([]);
   const [editingSupplier, setEditingSupplier] = useState(null);
   const [viewingSupplier, setViewingSupplier] = useState(null);
   const [supplierDraft, setSupplierDraft] = useState({ name: '', productIds: [], description: '' });
@@ -320,8 +320,26 @@ export default function App() {
     window.addEventListener('keydown', closeOnEscape);
     return () => window.removeEventListener('keydown', closeOnEscape);
   }, [showAdminMenu]);
-  useEffect(() => { localStorage.setItem('locusz-suppliers', JSON.stringify(suppliers)); }, [suppliers]);
-  useEffect(() => { localStorage.setItem('locusz-rekap', JSON.stringify(rekapOrders)); }, [rekapOrders]);
+  useEffect(() => {
+    if (page !== 'admin' || !adminAccess) return undefined;
+    let active = true;
+    Promise.all([
+      fetch('/api/suppliers', { credentials: 'include', cache: 'no-store' }),
+      fetch('/api/rekap', { credentials: 'include', cache: 'no-store' }),
+    ]).then(async ([suppliersResponse, rekapResponse]) => {
+      const suppliersResult = await suppliersResponse.json().catch(() => ({}));
+      const rekapResult = await rekapResponse.json().catch(() => ({}));
+      if (!active) return;
+      if (Array.isArray(suppliersResult?.suppliers)) setSuppliers(suppliersResult.suppliers);
+      if (Array.isArray(rekapResult?.orders)) setRekapOrders(rekapResult.orders);
+      if (!suppliersResponse.ok || !rekapResponse.ok) {
+        throw new Error(suppliersResult.message || rekapResult.message || 'Data supplier dan rekap gagal dimuat.');
+      }
+    }).catch((error) => {
+      if (active) setToast(error.message || 'Data supplier dan rekap gagal dimuat.');
+    });
+    return () => { active = false; };
+  }, [page, adminAccess]);
   const loadingAssets = useMemo(() => [cloudTopImg, cloudMainImg, cloudBottomLeftImg, cloudBottomRightImg], []);
 
   useEffect(() => { localStorage.setItem('locusz-category-visibility',JSON.stringify(categoryVisibility)); },[categoryVisibility]);
@@ -714,11 +732,33 @@ export default function App() {
       setEditingSupplier({ id: Date.now() });
     }
   };
-  const saveSupplier = () => {
+  const saveSupplier = async () => {
+    if (!editingSupplier) return;
     if (!supplierDraft.name.trim()) { setToast('Nama supplier wajib diisi.'); return; }
-    const record = { id: editingSupplier.id, name: supplierDraft.name.trim(), productIds: supplierDraft.productIds.map((v) => (isNaN(Number(v)) ? v : Number(v))), description: supplierDraft.description.trim() };
-    setSuppliers((prev) => prev.some((s) => String(s.id) === String(record.id)) ? prev.map((s) => String(s.id) === String(record.id) ? record : s) : [record, ...prev]);
-    setEditingSupplier(null);
+    const exists = suppliers.some((s) => String(s.id) === String(editingSupplier.id));
+    const payload = {
+      name: supplierDraft.name.trim(),
+      productIds: supplierDraft.productIds.map((v) => (isNaN(Number(v)) ? v : Number(v))),
+      description: supplierDraft.description.trim(),
+    };
+    try {
+      const response = await fetch('/api/suppliers', {
+        method: exists ? 'PATCH' : 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(exists ? { id: editingSupplier.id, ...payload } : payload),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message || 'Supplier gagal disimpan.');
+      const saved = result.supplier;
+      setSuppliers((prev) => exists
+        ? prev.map((s) => (String(s.id) === String(saved.id) ? saved : s))
+        : [...prev, saved]);
+      setEditingSupplier(null);
+      setToast('Supplier tersimpan');
+    } catch (error) {
+      setToast(error.message || 'Supplier gagal disimpan.');
+    }
   };
 
   useEffect(() => {
@@ -736,7 +776,22 @@ export default function App() {
   }, [supplierProductDropdownOpen]);
 
 
-  const deleteSupplier = (id) => askConfirm({ title: 'Hapus supplier?', message: 'Supplier akan dihapus dari daftar.', confirmLabel: 'Hapus supplier', action: () => setSuppliers((prev) => prev.filter((s) => String(s.id) !== String(id))) });
+  const deleteSupplier = (id) => askConfirm({ title: 'Hapus supplier?', message: 'Supplier akan dihapus dari daftar.', confirmLabel: 'Hapus supplier', action: async () => {
+    try {
+      const response = await fetch('/api/suppliers', {
+        method: 'DELETE',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message || 'Supplier gagal dihapus.');
+      setSuppliers((prev) => prev.filter((s) => String(s.id) !== String(id)));
+      setToast('Supplier berhasil dihapus');
+    } catch (error) {
+      setToast(error.message || 'Supplier gagal dihapus.');
+    }
+  } });
   const handleRekapProductChange = (value) => {
     const available = suppliersForProduct(value);
     if (available.length === 1) {
@@ -758,13 +813,50 @@ export default function App() {
       setEditingRekap({ id: Date.now() });
     }
   };
-  const saveRekap = () => {
+  const saveRekap = async () => {
+    if (!editingRekap) return;
     if (!rekapDraft.productId || !rekapDraft.supplierId) { setToast('Produk dan supplier wajib dipilih.'); return; }
-    const record = { id: editingRekap.id, productId: rekapDraft.productId, supplierId: rekapDraft.supplierId, qty: Math.max(1, Number(rekapDraft.qty) || 1), createdAt: editingRekap.createdAt || new Date().toISOString() };
-    setRekapOrders((prev) => prev.some((o) => String(o.id) === String(record.id)) ? prev.map((o) => String(o.id) === String(record.id) ? record : o) : [record, ...prev]);
-    setEditingRekap(null);
+    const exists = rekapOrders.some((o) => String(o.id) === String(editingRekap.id));
+    const payload = {
+      productId: Number(rekapDraft.productId),
+      supplierId: Number(rekapDraft.supplierId),
+      qty: Math.max(1, Number(rekapDraft.qty) || 1),
+    };
+    try {
+      const response = await fetch('/api/rekap', {
+        method: exists ? 'PATCH' : 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(exists ? { id: editingRekap.id, ...payload } : payload),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message || 'Rekap gagal disimpan.');
+      const saved = result.order;
+      setRekapOrders((prev) => exists
+        ? prev.map((o) => (String(o.id) === String(saved.id) ? saved : o))
+        : [saved, ...prev]);
+      setEditingRekap(null);
+      setToast('Rekap tersimpan');
+    } catch (error) {
+      setToast(error.message || 'Rekap gagal disimpan.');
+    }
   };
-  const deleteRekap = (id) => askConfirm({ title: 'Hapus rekap?', message: 'Data rekap akan dihapus.', confirmLabel: 'Hapus rekap', action: () => setRekapOrders((prev) => prev.filter((o) => String(o.id) !== String(id))) });
+  const deleteRekap = (id) => askConfirm({ title: 'Hapus rekap?', message: 'Data rekap akan dihapus.', confirmLabel: 'Hapus rekap', action: async () => {
+    try {
+      const response = await fetch('/api/rekap', {
+        method: 'DELETE',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message || 'Rekap gagal dihapus.');
+      setRekapOrders((prev) => prev.filter((o) => String(o.id) !== String(id)));
+      setToast('Rekap berhasil dihapus');
+    } catch (error) {
+      setToast(error.message || 'Rekap gagal dihapus.');
+    }
+  } });
   const exportRekapXlsx = () => {
     const data = rekapOrders.map((o, i) => {
       const product = products.find((p) => String(p.id) === String(o.productId));
