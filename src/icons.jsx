@@ -287,18 +287,11 @@ export function DownloadIcon({ className = '' }) {
 export function GreetingSun({ className = '' }) {
   return (
     <svg className={className} viewBox="0 0 100 100" fill="none" aria-hidden="true">
-      <defs>
-        <radialGradient id="greetingSunFace" cx="36%" cy="30%" r="78%">
-          <stop offset="0%" stopColor="#fffdf4" />
-          <stop offset="46%" stopColor="#ffe6a6" />
-          <stop offset="100%" stopColor="#ffc6d6" />
-        </radialGradient>
-      </defs>
-      <g stroke="#f5c06b" strokeWidth="4.5" strokeLinecap="round" opacity=".85">
+      <g stroke="#f5c06b" strokeWidth="5.5" strokeLinecap="round" opacity=".85">
         <path d="M50 3.5v8.5M50 88v8.5M3.5 50H12M88 50h8.5" />
         <path d="m17.5 17.5 6 6M76.5 76.5l6 6M17.5 82.5l6-6M76.5 23.5l6-6" />
       </g>
-      <circle cx="50" cy="50" r="26.5" fill="url(#greetingSunFace)" stroke="#fffaf0" strokeWidth="2.5" />
+      <circle cx="50" cy="50" r="26.5" fill="#ffd88f" stroke="#fffaf0" strokeWidth="2.5" />
     </svg>
   );
 }

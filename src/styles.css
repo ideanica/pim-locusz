@@ -3593,6 +3593,7 @@ body {
   background: radial-gradient(circle, #ffe1a6 0%, #ffeada 46%, #ffffff00 72%);
   opacity: .9;
 }
+.hero-intro-sky.is-sun::before { display: none; }
 .hero-intro-sky.is-moon::before {
   background: radial-gradient(circle, #e2cdff 0%, #f0e4ff 46%, #ffffff00 72%);
 }
