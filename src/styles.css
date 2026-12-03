@@ -3559,18 +3559,22 @@ body {
 .hero-intro-art {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   overflow: hidden;
   pointer-events: none;
 }
 .intro-art-dots {
   position: absolute;
-  inset: 10px 10px 10px 46%;
-  background-image: radial-gradient(#c9a9ec 1.5px, transparent 1.6px);
-  background-size: 14px 14px;
-  opacity: .45;
-  -webkit-mask-image: radial-gradient(200px 160px at 86% 52%, #000 0%, #0000 100%);
-  mask-image: radial-gradient(200px 160px at 86% 52%, #000 0%, #0000 100%);
+  inset: 8px 8px 8px 38%;
+  background-image: radial-gradient(#c9a9ec 1.2px, transparent 1.35px);
+  background-size: 12px 12px;
+  opacity: .48;
+  -webkit-mask-image: radial-gradient(230px 180px at 88% 52%, #000 0%, #0000 100%);
+  mask-image: radial-gradient(230px 180px at 88% 52%, #000 0%, #0000 100%);
+}
+.hero-intro > :not(.hero-intro-art) {
+  position: relative;
+  z-index: 1;
 }
 /* A sun by day, a moon at night. */
 .hero-intro-sky {
@@ -3642,7 +3646,7 @@ body {
   .hero-intro-sky::before { inset: -18px; }
 }
 @media (max-width: 860px) {
-  .intro-art-dots { display: none; }
+  .intro-art-dots { inset-left: 30%; opacity: .38; }
   .hero-intro { padding-right: 92px; }
   .hero-intro-sky { top: 16px; right: 16px; width: 62px; height: 62px; translate: none; }
   .hero-intro-sky::before { inset: -14px; }
