@@ -9,7 +9,7 @@ import cloudBottomRightImg from './assets/cloud-bottom-right.webp';
 import { ShopArt } from './illustrations';
 import TestimonialReviewPage from './TestimonialReviewPage.jsx';
 import { prepareTestimonialPhoto } from './lib/photo.js';
-import { CartIcon, ChevronIcon, SunIcon, GridIcon, HeartIcon, ListIcon, MoonIcon, SearchIcon, SparkleFour, StarFive, CategoryAllIcon, GamepadIcon, PhoneCreditIcon, StreamingIcon, EducationIcon, EditingIcon, DesignIcon, MusicIcon, WalletIcon, MoreCategoryIcon, GearIcon, ArrowRightIcon, ArrowLeftIcon, ExternalLinkIcon, WhatsAppIcon, XIcon, PlusIcon, MinusIcon, CloseIcon, SidebarIcon, ColumnsIcon, DownloadIcon } from './icons';
+import { CartIcon, ChevronIcon, GreetingMoon, GreetingSun, SunIcon, GridIcon, HeartIcon, ListIcon, MoonIcon, SearchIcon, SparkleFour, StarFive, CategoryAllIcon, GamepadIcon, PhoneCreditIcon, StreamingIcon, EducationIcon, EditingIcon, DesignIcon, MusicIcon, WalletIcon, MoreCategoryIcon, GearIcon, ArrowRightIcon, ArrowLeftIcon, ExternalLinkIcon, WhatsAppIcon, XIcon, PlusIcon, MinusIcon, CloseIcon, SidebarIcon, ColumnsIcon, DownloadIcon } from './icons';
 
 const getImageSrc = (url) => {
   if (!url) return '';
@@ -1173,16 +1173,13 @@ export default function App() {
         <div className="hero-shell">
           <div className="carousel-stage">{slides.map((item,index) => { const position = index === slide ? 'active' : index === (slide+1)%slides.length ? 'right' : 'left'; return <article key={index} className={`hero-card ${item.tone} ${position}`} aria-hidden={index !== slide}><img className="hero-art" src={getImageSrc(item.image)} alt={item.adminTitle || item.title || 'Banner promo'} /></article>;})}</div>
           <div className="hero-intro" aria-label="Tentang Locuzs">
-            <span className="hero-intro-kicker">SELAMAT DATANG DI LOCUZS</span>
             <h2>Selamat datang di Locuzs 👋</h2>
-            <p>Locuzs menyediakan akun premium dan produk digital: game, streaming, edukasi, editing, desain, musik, sampai pulsa dan e-wallet. Bayar lewat QRIS, pesanan langsung diproses admin.</p>
+            <p>Akun premium &amp; produk digital, dari game sampai pulsa. Bayar lewat QRIS, langsung diproses admin.</p>
             <span className="hero-intro-art" aria-hidden="true">
               <span className="intro-art-dots" />
-              <span className="intro-art-rings" />
-              <span className="intro-art-blob" />
-              <span className="hero-intro-spark spark-a"><SparkleFour color="#ffffff" outline="#e0c3fb" /></span>
-              <span className="hero-intro-spark spark-b"><SparkleFour color="#fff6ea" outline="#f3c3e2" /></span>
-              <span className="hero-intro-spark spark-c"><SparkleFour color="#fffbff" outline="#c9a1f4" /></span>
+              <span className={`hero-intro-sky ${theme === 'dark' ? 'is-moon' : 'is-sun'}`}>
+                {theme === 'dark' ? <GreetingMoon /> : <GreetingSun />}
+              </span>
             </span>
           </div>
         </div>

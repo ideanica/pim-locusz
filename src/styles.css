@@ -3518,7 +3518,7 @@ body {
   border-color: #5a3f73; background: #ffffff0a; color: #c6b2d8;
 }
 @media (max-width: 520px) { .nav-menu-btn { width: 38px; height: 38px; border-radius: 13px; } }
-@media (prefers-reduced-motion: reduce) { .app-sidebar, .sidebar-scrim { animation: none; } .nav-menu-btn { transition: none; } .hero-intro-spark { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .app-sidebar, .sidebar-scrim { animation: none; } .nav-menu-btn { transition: none; } }
 
 
 /* Banner and store greeting share one card frame. */
@@ -3555,7 +3555,7 @@ body {
   box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px #d9c2f5;
   pointer-events: none;
 }
-/* Pastel motif on the right: fading dot grid, corner rings, a little sun and sparkles. */
+/* Fading dot texture on the right, behind the day/night icon. */
 .hero-intro-art {
   position: absolute;
   inset: 0;
@@ -3569,49 +3569,37 @@ body {
   background-image: radial-gradient(#c9a9ec 1.5px, transparent 1.6px);
   background-size: 14px 14px;
   opacity: .45;
-  -webkit-mask-image: radial-gradient(190px 150px at 78% 55%, #000 0%, #0000 100%);
-  mask-image: radial-gradient(190px 150px at 78% 55%, #000 0%, #0000 100%);
+  -webkit-mask-image: radial-gradient(200px 160px at 86% 52%, #000 0%, #0000 100%);
+  mask-image: radial-gradient(200px 160px at 86% 52%, #000 0%, #0000 100%);
 }
-.intro-art-rings {
+/* A sun by day, a moon at night. */
+.hero-intro-sky {
   position: absolute;
-  top: -92px;
-  right: -66px;
-  width: 196px;
-  height: 196px;
-  border-radius: 50%;
-  background: #ffffff2b;
-  box-shadow: inset 0 0 0 2px #ffffffd9, 0 0 0 13px #ffffff33, 0 0 0 15px #d9c2f5b3, 0 0 0 28px #ffffff2e;
-}
-.intro-art-blob {
-  position: absolute;
-  right: -22px;
-  bottom: -88px;
-  width: 156px;
-  height: 156px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 26%, #fff7fd 0%, #ffd9ef 44%, #ffe6c9 100%);
-  box-shadow: inset 0 0 0 3px #ffffffd9, 0 -10px 26px #ffd9ef59;
-}
-.hero-intro-spark {
-  position: absolute;
+  top: 50%;
+  right: 34px;
+  width: 118px;
+  height: 118px;
+  translate: 0 -50%;
   display: grid;
   place-items: center;
-  filter: drop-shadow(0 2px 3px #b183f033);
 }
-.hero-intro-spark svg { width: 100%; height: 100%; }
-.hero-intro-spark.spark-a { right: 244px; top: 24px; width: 26px; height: 26px; animation: introTwinkle 4.6s ease-in-out infinite; }
-.hero-intro-spark.spark-b { right: 132px; top: 54px; width: 15px; height: 15px; animation: introTwinkle 5.8s ease-in-out .7s infinite; }
-.hero-intro-spark.spark-c { right: 196px; bottom: 22px; width: 12px; height: 12px; animation: introTwinkle 6.6s ease-in-out 1.3s infinite; }
-@keyframes introTwinkle {
-  0%, 100% { opacity: .72; transform: scale(.88) rotate(-6deg); }
-  50% { opacity: 1; transform: scale(1) rotate(6deg); }
+.hero-intro-sky svg { width: 100%; height: 100%; overflow: visible; }
+.hero-intro-sky::before {
+  content: "";
+  position: absolute;
+  inset: -22px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe1a6 0%, #ffeada 46%, #ffffff00 72%);
+  opacity: .9;
 }
-.hero-intro-kicker {
-  color: #a35e9c;
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: 1.1px;
+.hero-intro-sky.is-moon::before {
+  background: radial-gradient(circle, #e2cdff 0%, #f0e4ff 46%, #ffffff00 72%);
 }
+.hero-intro-sky.is-sun svg { animation: skySpin 70s linear infinite; }
+.hero-intro-sky.is-moon svg { animation: skyFloat 7.5s ease-in-out infinite; }
+@keyframes skySpin { to { transform: rotate(360deg); } }
+@keyframes skyFloat { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(3px); } }
 .hero-intro h2 {
   margin: 0;
   font-family: 'Baloo 2', cursive;
@@ -3620,7 +3608,7 @@ body {
   color: #7948bd;
 }
 .hero-intro p {
-  max-width: 640px;
+  max-width: min(640px, calc(100% - 156px));
   margin: 0;
   color: #876b91;
   font-size: 12.5px;
@@ -3639,32 +3627,33 @@ body {
   background-image: radial-gradient(#a888d6 1.5px, transparent 1.6px);
   opacity: .3;
 }
-[data-theme="dark"] .intro-art-rings {
-  background: #ffffff0d;
-  box-shadow: inset 0 0 0 2px #ffffff3d, 0 0 0 13px #ffffff0f, 0 0 0 15px #a888d659, 0 0 0 28px #ffffff0d;
+[data-theme="dark"] .hero-intro-sky::before {
+  background: radial-gradient(circle, #8a5fb5 0%, #563a72 46%, #ffffff00 72%);
+  opacity: .8;
 }
-[data-theme="dark"] .intro-art-blob {
-  background: radial-gradient(circle at 32% 26%, #5f4577 0%, #6a3f77 44%, #4a3567 100%);
-  box-shadow: inset 0 0 0 3px #ffffff26, 0 -10px 26px #0000003d;
-}
-[data-theme="dark"] .hero-intro-kicker { color: #e3a8de; }
 [data-theme="dark"] .hero-intro h2 { color: #f3dcff; }
 [data-theme="dark"] .hero-intro p { color: #c6b2d8; }
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
+  .hero-intro-sky { width: 96px; height: 96px; right: 26px; }
+  .hero-intro-sky::before { inset: -18px; }
+}
+@media (max-width: 860px) {
   .intro-art-dots { display: none; }
-  .intro-art-rings { top: -80px; right: -56px; width: 160px; height: 160px; }
-  .hero-intro-spark.spark-b, .hero-intro-spark.spark-c { display: none; }
-  .hero-intro-spark.spark-a { right: 110px; top: 16px; width: 18px; height: 18px; }
+  .hero-intro { padding-right: 92px; }
+  .hero-intro-sky { top: 16px; right: 16px; width: 62px; height: 62px; translate: none; }
+  .hero-intro-sky::before { inset: -14px; }
+  .hero-intro p { max-width: 100%; }
 }
 @media (max-width: 760px) {
   .hero-shell { border-radius: 23px; }
-  .hero-intro { padding: 18px 16px; gap: 5px; border-radius: 0 0 23px 23px; }
-  .intro-art-rings { display: none; }
-  .intro-art-blob { right: -34px; bottom: -62px; width: 108px; height: 108px; }
-  .hero-intro-spark.spark-a { right: 34px; top: 12px; width: 15px; height: 15px; }
+  .hero-intro { padding: 18px 16px; padding-right: 80px; gap: 5px; border-radius: 0 0 23px 23px; }
+  .hero-intro-sky { width: 52px; height: 52px; right: 12px; top: 12px; }
   .hero-intro h2 { font-size: 19px; }
   .hero-intro p { font-size: 11px; }
 }
 @media (max-width: 560px) {
-  .hero-intro { padding: 16px 14px; }
+  .hero-intro { padding: 16px 14px; padding-right: 74px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-intro-sky svg { animation: none; }
 }

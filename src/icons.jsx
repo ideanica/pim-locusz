@@ -283,3 +283,44 @@ export function CloseIcon({ className = '' }) {
 export function DownloadIcon({ className = '' }) {
   return <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /><path d="M5 18h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>;
 }
+
+export function GreetingSun({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <defs>
+        <radialGradient id="greetingSunFace" cx="36%" cy="30%" r="78%">
+          <stop offset="0%" stopColor="#fffdf4" />
+          <stop offset="46%" stopColor="#ffe6a6" />
+          <stop offset="100%" stopColor="#ffc6d6" />
+        </radialGradient>
+      </defs>
+      <g stroke="#f5c06b" strokeWidth="4.5" strokeLinecap="round" opacity=".85">
+        <path d="M50 3.5v8.5M50 88v8.5M3.5 50H12M88 50h8.5" />
+        <path d="m17.5 17.5 6 6M76.5 76.5l6 6M17.5 82.5l6-6M76.5 23.5l6-6" />
+      </g>
+      <circle cx="50" cy="50" r="26.5" fill="url(#greetingSunFace)" stroke="#fffaf0" strokeWidth="2.5" />
+    </svg>
+  );
+}
+
+export function GreetingMoon({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="greetingMoonFace" x1="24" y1="16" x2="80" y2="88" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#fff7ec" />
+          <stop offset=".52" stopColor="#f0daff" />
+          <stop offset="1" stopColor="#cdb2f2" />
+        </linearGradient>
+        <mask id="greetingMoonCut">
+          <rect width="100" height="100" fill="#fff" />
+          <circle cx="67" cy="37" r="30" fill="#000" />
+        </mask>
+      </defs>
+      <circle cx="49" cy="51" r="35" fill="url(#greetingMoonFace)" stroke="#fffaf3" strokeWidth="2.5" mask="url(#greetingMoonCut)" />
+      <path d="M77 25.5l1.7 4.3 4.3 1.7-4.3 1.7L77 37.5l-1.7-4.3-4.3-1.7 4.3-1.7 1.7-4.3Z" fill="#fffaf0" opacity=".92" />
+      <circle cx="86" cy="47" r="2.1" fill="#fffaf0" opacity=".75" />
+      <circle cx="70" cy="82" r="1.6" fill="#fffaf0" opacity=".6" />
+    </svg>
+  );
+}
