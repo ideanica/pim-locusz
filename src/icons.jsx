@@ -311,7 +311,7 @@ export function GreetingSun({ className = '' }) {
           <path d="M50 13v11" transform="rotate(315 50 50)" />
         </g>
         <circle cx="50" cy="50" r="30" fill="#fff3d8" fillOpacity=".88" />
-        <circle cx="50" cy="50" r="21.5" fill="#fcebd1" fillOpacity=".96" stroke="#f3d29c" strokeWidth="1.2" />
+        <circle cx="50" cy="50" r="21.5" fill="#fcebd1" fillOpacity=".96" transform="translate(8 5)" />
       </g>
       {/* inner cream line */}
       <circle cx="50" cy="50" r="27.6" fill="none" stroke="#fffaf0" strokeOpacity=".92" strokeWidth="1.6" />
