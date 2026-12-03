@@ -3646,7 +3646,7 @@ body {
   .hero-intro-sky::before { inset: -18px; }
 }
 @media (max-width: 860px) {
-  .intro-art-dots { inset-left: 30%; opacity: .38; }
+  .intro-art-dots { left: 30%; opacity: .38; }
   .hero-intro { padding-right: 92px; }
   .hero-intro-sky { top: 16px; right: 16px; width: 62px; height: 62px; translate: none; }
   .hero-intro-sky::before { inset: -14px; }
