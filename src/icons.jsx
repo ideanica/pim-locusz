@@ -288,6 +288,9 @@ export function GreetingSun({ className = '' }) {
   return (
     <svg className={className} viewBox="0 0 100 100" fill="none" aria-hidden="true">
       <defs>
+        <clipPath id="greetingSunFaceClip">
+          <circle cx="50" cy="50" r="30" />
+        </clipPath>
         <filter id="greetingSunOutline" x="-25%" y="-25%" width="150%" height="150%">
           <feMorphology in="SourceAlpha" operator="dilate" radius="1.5" result="dilated" />
           <feFlood floodColor="#ffffff" result="white" />
@@ -311,7 +314,7 @@ export function GreetingSun({ className = '' }) {
           <path d="M50 13v11" transform="rotate(315 50 50)" />
         </g>
         <circle cx="50" cy="50" r="30" fill="#fff3d8" fillOpacity=".88" />
-        <circle cx="50" cy="50" r="21.5" fill="#fcebd1" fillOpacity=".96" transform="translate(13 5)" />
+        <circle cx="50" cy="50" r="21.5" fill="#fcebd1" fillOpacity=".96" transform="translate(13 5)" clipPath="url(#greetingSunFaceClip)" />
       </g>
       {/* inner cream line */}
       <circle cx="50" cy="50" r="27.6" fill="none" stroke="#fffaf0" strokeOpacity=".92" strokeWidth="1.6" />
