@@ -288,40 +288,32 @@ export function GreetingSun({ className = '' }) {
   return (
     <svg className={className} viewBox="0 0 100 100" fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id="greetingSunFace" x1="27" y1="18" x2="73" y2="82" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#FFE8A8" />
-          <stop offset="1" stopColor="#F7B96F" />
-        </linearGradient>
-        <linearGradient id="greetingSunRay" x1="50" y1="5" x2="50" y2="25" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#F4C47D" />
-          <stop offset="1" stopColor="#E9A96F" />
-        </linearGradient>
+        <filter id="greetingSunOutline" x="-25%" y="-25%" width="150%" height="150%">
+          <feMorphology in="SourceAlpha" operator="dilate" radius="1.5" result="dilated" />
+          <feFlood floodColor="#ffffff" result="white" />
+          <feComposite in="white" in2="dilated" operator="in" result="outline" />
+          <feComposite in="outline" in2="SourceAlpha" operator="out" result="outlineOnly" />
+          <feMerge>
+            <feMergeNode in="outlineOnly" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
       </defs>
-      {/* Soft, rounded rays with a fine cream keyline. */}
-      <g stroke="#FFF8EA" strokeWidth="8" strokeLinecap="round">
-        <path d="M50 7v10" />
-        <path d="M50 7v10" transform="rotate(45 50 50)" />
-        <path d="M50 7v10" transform="rotate(90 50 50)" />
-        <path d="M50 7v10" transform="rotate(135 50 50)" />
-        <path d="M50 7v10" transform="rotate(180 50 50)" />
-        <path d="M50 7v10" transform="rotate(225 50 50)" />
-        <path d="M50 7v10" transform="rotate(270 50 50)" />
-        <path d="M50 7v10" transform="rotate(315 50 50)" />
+      <g filter="url(#greetingSunOutline)">
+        <g stroke="#fff3d8" strokeWidth="5.5" strokeLinecap="round" opacity=".88">
+          <path d="M50 13v11" />
+          <path d="M50 13v11" transform="rotate(45 50 50)" />
+          <path d="M50 13v11" transform="rotate(90 50 50)" />
+          <path d="M50 13v11" transform="rotate(135 50 50)" />
+          <path d="M50 13v11" transform="rotate(180 50 50)" />
+          <path d="M50 13v11" transform="rotate(225 50 50)" />
+          <path d="M50 13v11" transform="rotate(270 50 50)" />
+          <path d="M50 13v11" transform="rotate(315 50 50)" />
+        </g>
+        <circle cx="50" cy="50" r="30" fill="#fff3d8" fillOpacity=".88" />
       </g>
-      <g stroke="url(#greetingSunRay)" strokeWidth="4.5" strokeLinecap="round">
-        <path d="M50 7v10" />
-        <path d="M50 7v10" transform="rotate(45 50 50)" />
-        <path d="M50 7v10" transform="rotate(90 50 50)" />
-        <path d="M50 7v10" transform="rotate(135 50 50)" />
-        <path d="M50 7v10" transform="rotate(180 50 50)" />
-        <path d="M50 7v10" transform="rotate(225 50 50)" />
-        <path d="M50 7v10" transform="rotate(270 50 50)" />
-        <path d="M50 7v10" transform="rotate(315 50 50)" />
-      </g>
-      <circle cx="50" cy="50" r="29" fill="#FFF8EA" />
-      <circle cx="50" cy="50" r="25.5" fill="url(#greetingSunFace)" stroke="#E8AD70" strokeWidth="1.5" />
-      <path d="M34 38c4.5-6 12-9 19-8" stroke="#FFF8D9" strokeWidth="3" strokeLinecap="round" opacity=".85" />
-      <circle cx="65.5" cy="34.5" r="2.2" fill="#FFF8D9" opacity=".9" />
+      {/* inner cream line */}
+      <circle cx="50" cy="50" r="27.6" fill="none" stroke="#fffaf0" strokeOpacity=".92" strokeWidth="1.6" />
     </svg>
   );
 }
