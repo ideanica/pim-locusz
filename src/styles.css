@@ -60,10 +60,10 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .is-dark .theme-toggle-thumb { color:#7e64bd; }
 .hero-section { margin-top:24px;margin-bottom:25px; }
 .carousel-stage { position:relative;height:clamp(205px,29vw,270px);perspective:1100px;isolation:isolate; }
-.hero-card { position:absolute;inset:0;width:100%;height:100%;border:2px solid #d4b4f5;border-radius:30px;overflow:hidden;box-shadow:0 5px 0 #e7d3fb;background:linear-gradient(135deg,#dcb8fd,#f6eafe 90%);transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s,filter .45s; }
+.hero-card { position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:30px;overflow:hidden;box-shadow:0 5px 0 #e7d3fb;background:linear-gradient(135deg,#dcb8fd,#f6eafe 90%);transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s,filter .45s; }
 .hero-card::before { content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,#ffffff50 1px,transparent 1px),linear-gradient(#ffffff40 1px,transparent 1px);background-size:30px 30px;mask-image:linear-gradient(120deg,#000,transparent 75%); }
-.hero-card.pink { background:linear-gradient(135deg,#ffc9e9,#f8e5fb);border-color:#f4a9db; }
-.hero-card.cream { background:linear-gradient(135deg,#ffe9b8,#fff8e9);border-color:#f4d39b; }
+.hero-card.pink { background:linear-gradient(135deg,#ffc9e9,#f8e5fb); }
+.hero-card.cream { background:linear-gradient(135deg,#ffe9b8,#fff8e9); }
 .hero-card.active { z-index:3;opacity:1;transform:translateX(0) scale(1);filter:none;pointer-events:auto; }
 .hero-card.left { z-index:1;opacity:1;transform:translateX(-98%) scale(.82);filter:saturate(.82);pointer-events:none; }
 .hero-card.right { z-index:1;opacity:1;transform:translateX(98%) scale(.82);filter:saturate(.82);pointer-events:none; }
@@ -77,8 +77,6 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .hero-card:nth-child(2) .hero-art,.hero-card:nth-child(3) .hero-art { height:78%;bottom:8%; }
 .hero-spark { position:absolute;color:#fff;text-shadow:0 0 9px #fff;font-size:20px; }
 .spark-a { top:18%;left:46%; }.spark-b { right:12%;top:22%;font-size:15px; }
-.carousel-arrow { position:absolute;z-index:5;top:50%;transform:translateY(-50%);width:34px;height:34px;display:grid;place-items:center;border:1px solid #ffffffa8;border-radius:50%;background:#ffffff80;color:#8e60c8;cursor:pointer;backdrop-filter:blur(6px); }
-.carousel-arrow svg { width:18px;height:18px; }.carousel-arrow.prev { left:12px;transform:translateY(-50%) rotate(180deg); }.carousel-arrow.next { right:12px; }
 .promos { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:30px; }
 .promos { transform: translateY(-5px); }
 .promo { position:relative;min-height:135px;border:2px solid #fff;border-radius:24px;overflow:hidden;box-shadow:inset 0 0 0 1px #f1b5e2,0 5px 0 #e5d0fa,0 12px 22px #ba8bd51c; }
@@ -151,7 +149,6 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
  .hero-art { right:8px;height:86%;max-width:48%; }
  .hero-card.left { transform:translateX(-96%) scale(.78); }
  .hero-card.right { transform:translateX(96%) scale(.78); }
- .carousel-arrow { width:28px;height:28px; }
  .promos { gap:10px;margin-bottom:24px; }
  .promo { min-height:122px;border-radius:19px; }
  .promo h2 { left:13px;bottom:11px;font-size:16px; }
@@ -2576,7 +2573,6 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 
 /* Night palette for the pastel cards and controls. */
 [data-theme="dark"] .hero-card {
-  border-color: #6d4d8b;
   background: linear-gradient(135deg, #4a3567, #3a2a4d 88%);
   box-shadow: 0 5px 0 #241a33;
 }
@@ -2600,11 +2596,6 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 }
 [data-theme="dark"] .hero-pill:hover { background: #ffffff1f; }
 [data-theme="dark"] .hero-art { filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .28)); }
-[data-theme="dark"] .carousel-arrow {
-  border-color: #8d6fb0;
-  background: #3a2a4dcc;
-  color: #f0c9ff;
-}
 
 [data-theme="dark"] .promos > .promo {
   border-color: #5a3f73;
@@ -2863,7 +2854,6 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 
 /* Photo banner frame follows the night palette. */
 [data-theme="dark"] .hero-card {
-  border-color: #6d4d8b;
   background: #2a1d38;
   box-shadow: 0 5px 0 #140d1e;
 }

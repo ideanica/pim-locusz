@@ -719,7 +719,6 @@ export default function App() {
       setSettingsSaving(false);
     }
   };
-  const goSlide = (index) => setSlide((index + slides.length) % slides.length);
   const goHome = () => { setPage('home'); if (window.location.hash) window.location.hash = ''; window.history.pushState({ page: 'home', checkoutMode: 'choice' }, ''); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const goTestimonials = () => { setPage('testimonials'); window.history.pushState({ page: 'testimonials', checkoutMode: 'choice' }, ''); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const goSidebarMenu = (target) => {
@@ -1170,7 +1169,7 @@ export default function App() {
       </aside>
     </div>}
     {page === 'home' && <>
-      <section className="hero-section reveal" aria-label="Promo utama"><div className="carousel-stage">{slides.map((item,index) => { const position = index === slide ? 'active' : index === (slide+1)%slides.length ? 'right' : 'left'; return <article key={index} className={`hero-card ${item.tone} ${position}`} aria-hidden={index !== slide}><img className="hero-art" src={getImageSrc(item.image)} alt={item.adminTitle || item.title || 'Banner promo'} /></article>;})}<button className="carousel-arrow prev" aria-label="Banner sebelumnya" onClick={() => goSlide(slide-1)}><ChevronIcon /></button><button className="carousel-arrow next" aria-label="Banner berikutnya" onClick={() => goSlide(slide+1)}><ChevronIcon /></button></div></section>
+      <section className="hero-section reveal" aria-label="Promo utama"><div className="carousel-stage">{slides.map((item,index) => { const position = index === slide ? 'active' : index === (slide+1)%slides.length ? 'right' : 'left'; return <article key={index} className={`hero-card ${item.tone} ${position}`} aria-hidden={index !== slide}><img className="hero-art" src={getImageSrc(item.image)} alt={item.adminTitle || item.title || 'Banner promo'} /></article>;})}</div></section>
       <section className="promos store-intro reveal" aria-label="Tentang Locuzs">
         <article className="promo promo-cream store-intro-card">
           <div className="binder-rings" aria-hidden="true"><i/><i/><i/><i/></div>
