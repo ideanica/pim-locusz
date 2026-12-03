@@ -287,11 +287,17 @@ export function DownloadIcon({ className = '' }) {
 export function GreetingSun({ className = '' }) {
   return (
     <svg className={className} viewBox="0 0 100 100" fill="none" aria-hidden="true">
-      <g stroke="#f2d9a6" strokeWidth="5.5" strokeLinecap="round" opacity=".8">
-        <path d="M50 14v11M50 86v11M14 50h11M86 50h11" />
-        <path d="m24.5 24.5 7.7-7.7M75.5 75.5l7.7 7.7M24.5 75.5l7.7 7.7M75.5 24.5l7.7-7.7" />
+      <g stroke="#f2d9a6" strokeWidth="5.5" strokeLinecap="round" opacity=".9">
+        <path d="M50 15v11" />
+        <path d="M50 15v11" transform="rotate(45 50 50)" />
+        <path d="M50 15v11" transform="rotate(90 50 50)" />
+        <path d="M50 15v11" transform="rotate(135 50 50)" />
+        <path d="M50 15v11" transform="rotate(180 50 50)" />
+        <path d="M50 15v11" transform="rotate(225 50 50)" />
+        <path d="M50 15v11" transform="rotate(270 50 50)" />
+        <path d="M50 15v11" transform="rotate(315 50 50)" />
       </g>
-      <circle cx="50" cy="50" r="30" fill="#fff3d8" fillOpacity=".88" stroke="#fffaf0" strokeOpacity=".9" strokeWidth="2.5" />
+      <circle cx="50" cy="50" r="30" fill="#fff3d8" fillOpacity=".88" />
     </svg>
   );
 }
