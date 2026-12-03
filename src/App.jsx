@@ -210,7 +210,6 @@ export default function App() {
   const [orderWhatsApp, setOrderWhatsApp] = useState('6281234567890');
   const [qrisImage, setQrisImage] = useState('');
   const [orderGreeting, setOrderGreeting] = useState('Halo Locuzs! Saya ingin konfirmasi pesanan:');
-  const [homeGreeting, setHomeGreeting] = useState('Halo, selamat berbelanja! 👋');
   const [dataLoading, setDataLoading] = useState(true);
   const [productSaving, setProductSaving] = useState(false);
   const [slideSaving, setSlideSaving] = useState(false);
@@ -238,8 +237,6 @@ export default function App() {
   const [rekapSupplierDropdownOpen, setRekapSupplierDropdownOpen] = useState(false);
   const [accountEditing, setAccountEditing] = useState(false);
   const [contactsEditing, setContactsEditing] = useState(false);
-  const [homeGreetingEditing, setHomeGreetingEditing] = useState(false);
-  const [homeGreetingDraft, setHomeGreetingDraft] = useState('');
   const [contactDraft, setContactDraft] = useState({ adminWhatsApp: '', whatsappHandle: '', xUrl: '' });
   const [paymentEditing, setPaymentEditing] = useState(false);
   const [paymentDraft, setPaymentDraft] = useState({ orderWhatsApp: '', qrisImage: '', orderGreeting: '' });
@@ -382,7 +379,6 @@ export default function App() {
         setOrderWhatsApp(settingsResult.settings.orderWhatsApp || '6281234567890');
         setQrisImage(settingsResult.settings.qrisImage || '');
         setOrderGreeting(settingsResult.settings.orderGreeting || 'Halo Locuzs! Saya ingin konfirmasi pesanan:');
-        setHomeGreeting(settingsResult.settings.homeGreeting || 'Halo, selamat berbelanja! 👋');
       }
     }).finally(() => {
       if (active) setDataLoading(false);
@@ -691,28 +687,6 @@ export default function App() {
       }
       setPaymentEditing(false);
       setToast('Pengaturan pembayaran tersimpan');
-    } catch (error) {
-      setToast(error.message || 'Pengaturan gagal disimpan.');
-    } finally {
-      setSettingsSaving(false);
-    }
-  };
-  const saveHomeGreetingSettings = async (draft = { homeGreeting }) => {
-    setSettingsSaving(true);
-    try {
-      const response = await fetch('/api/settings', {
-        method: 'PATCH',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(draft),
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.message || 'Pengaturan gagal disimpan.');
-      if (result.settings) {
-        setHomeGreeting(result.settings.homeGreeting || 'Halo, selamat berbelanja! 👋');
-      }
-      setHomeGreetingEditing(false);
-      setToast('Personalisasi top bar tersimpan');
     } catch (error) {
       setToast(error.message || 'Pengaturan gagal disimpan.');
     } finally {
@@ -1150,7 +1124,7 @@ export default function App() {
     <main className="app-shell">
     <div className="ambient ambient-one" aria-hidden="true" /><div className="ambient ambient-two" aria-hidden="true" />
     <img className="cloud cloud-top reveal" src={cloudTopImg} alt="" aria-hidden="true" />
-    <header className="topbar reveal"><div className="topbar-lead"><button type="button" className="icon-btn nav-menu-btn" aria-label="Buka menu" aria-haspopup="dialog" aria-expanded={showSidebar} aria-controls="app-sidebar" onClick={() => setShowSidebar(true)}><SidebarIcon className="icon" /></button><button className="brand-mark brand-button" onClick={goHome}><SparkleFour color="#fff" outline="#c18cf0" /><span>{homeGreeting || 'locuzs'}</span></button></div><div className="top-actions">{page === 'admin' && adminAccess && authSession?.user ? <div className="admin-menu-root"><button type="button" className={`icon-btn admin-menu-btn ${showAdminMenu ? 'is-open' : ''}`} aria-label="Menu pengaturan admin" aria-haspopup="menu" aria-expanded={showAdminMenu} onClick={() => setShowAdminMenu((open) => !open)}><SidebarIcon className="icon" /></button>{showAdminMenu && <><div className="admin-menu-scrim" aria-hidden="true" onClick={closeAdminMenu} /><div className="admin-menu" role="menu" aria-label="Pengaturan admin"><span className="admin-menu-heading">Pengaturan</span>{adminMenuItems.map(({ id, label, Icon, count }) => <button key={id} type="button" role="menuitem" className={`admin-menu-item ${adminTab === id ? 'is-active' : ''}`} onClick={() => { setAdminTab(id); closeAdminMenu(); }}><span className="admin-menu-icon"><Icon /></span><span className="admin-menu-label">{label}</span>{typeof count === 'number' && <b className="admin-menu-count">{count}</b>}</button>)}<span className="admin-menu-divider" /><button type="button" role="menuitem" className="admin-menu-item" onClick={() => { closeAdminMenu(); goHome(); }}><span className="admin-menu-icon"><ExternalLinkIcon /></span><span className="admin-menu-label">Lihat toko</span></button><button type="button" role="menuitem" className="admin-menu-item is-danger" onClick={() => { closeAdminMenu(); handleAdminLogout(); }}><span className="admin-menu-icon"><ArrowRightIcon /></span><span className="admin-menu-label">Keluar akun</span></button></div></>}</div> : <button className="icon-btn cart-btn" aria-label="Keranjang" onClick={goCart}><CartIcon className="icon" />{totalQty > 0 && <b>{totalQty}</b>}</button>}<button className={`theme-toggle ${theme === 'dark' ? 'is-dark' : ''}`} role="switch" aria-checked={theme === 'dark'} aria-label="Toggle dark mode" onClick={() => setTheme(t => t === 'dark' ? 'light' : 'dark')}><span className="theme-toggle-track"><span className="theme-toggle-thumb">{theme === 'dark' ? <MoonIcon /> : <SunIcon />}</span></span></button></div>    </header>
+    <header className="topbar reveal"><div className="topbar-lead"><button type="button" className="icon-btn nav-menu-btn" aria-label="Buka menu" aria-haspopup="dialog" aria-expanded={showSidebar} aria-controls="app-sidebar" onClick={() => setShowSidebar(true)}><SidebarIcon className="icon" /></button><button className="brand-mark brand-button" onClick={goHome}><SparkleFour color="#fff" outline="#c18cf0" /><span>locuzs store</span></button></div><div className="top-actions">{page === 'admin' && adminAccess && authSession?.user ? <div className="admin-menu-root"><button type="button" className={`icon-btn admin-menu-btn ${showAdminMenu ? 'is-open' : ''}`} aria-label="Menu pengaturan admin" aria-haspopup="menu" aria-expanded={showAdminMenu} onClick={() => setShowAdminMenu((open) => !open)}><SidebarIcon className="icon" /></button>{showAdminMenu && <><div className="admin-menu-scrim" aria-hidden="true" onClick={closeAdminMenu} /><div className="admin-menu" role="menu" aria-label="Pengaturan admin"><span className="admin-menu-heading">Pengaturan</span>{adminMenuItems.map(({ id, label, Icon, count }) => <button key={id} type="button" role="menuitem" className={`admin-menu-item ${adminTab === id ? 'is-active' : ''}`} onClick={() => { setAdminTab(id); closeAdminMenu(); }}><span className="admin-menu-icon"><Icon /></span><span className="admin-menu-label">{label}</span>{typeof count === 'number' && <b className="admin-menu-count">{count}</b>}</button>)}<span className="admin-menu-divider" /><button type="button" role="menuitem" className="admin-menu-item" onClick={() => { closeAdminMenu(); goHome(); }}><span className="admin-menu-icon"><ExternalLinkIcon /></span><span className="admin-menu-label">Lihat toko</span></button><button type="button" role="menuitem" className="admin-menu-item is-danger" onClick={() => { closeAdminMenu(); handleAdminLogout(); }}><span className="admin-menu-icon"><ArrowRightIcon /></span><span className="admin-menu-label">Keluar akun</span></button></div></>}</div> : <button className="icon-btn cart-btn" aria-label="Keranjang" onClick={goCart}><CartIcon className="icon" />{totalQty > 0 && <b>{totalQty}</b>}</button>}<button className={`theme-toggle ${theme === 'dark' ? 'is-dark' : ''}`} role="switch" aria-checked={theme === 'dark'} aria-label="Toggle dark mode" onClick={() => setTheme(t => t === 'dark' ? 'light' : 'dark')}><span className="theme-toggle-track"><span className="theme-toggle-thumb">{theme === 'dark' ? <MoonIcon /> : <SunIcon />}</span></span></button></div>    </header>
     {showSidebar && <div className="sidebar-layer">
       <div className="sidebar-scrim" aria-hidden="true" onClick={() => setShowSidebar(false)} />
       <aside id="app-sidebar" className="app-sidebar" role="dialog" aria-modal="true" aria-labelledby="app-sidebar-title">
@@ -1488,25 +1462,6 @@ export default function App() {
 
   <article className="admin-detail-card">
     <div className="admin-detail-head">
-      <span className="admin-detail-icon"><SparkleFour color="#c18cf0" outline="#c18cf0" /></span>
-      <div className="admin-detail-heading">
-        <span className="heading-kicker">PERSONALISASI TOP BAR</span>
-        <h2>Teks greeting top bar</h2>
-        <p>Teks di sisi kiri atas halaman toko (menggantikan "locusz").</p>
-      </div>
-      <button type="button" className="admin-add" onClick={()=>{ setHomeGreetingDraft(homeGreeting); setHomeGreetingEditing(true); }}>Edit greeting</button>
-    </div>
-    <div className="admin-detail-grid">
-      <div>
-        <span>Teks greeting</span>
-        <b>{homeGreeting || '-'}</b>
-        <small>Ditampilkan di top bar halaman toko</small>
-      </div>
-    </div>
-  </article>
-
-  <article className="admin-detail-card">
-    <div className="admin-detail-head">
       <span className="admin-detail-icon"><WhatsAppIcon /></span>
       <div className="admin-detail-heading">
         <span className="heading-kicker">KONTAK FOOTER</span>
@@ -1544,18 +1499,6 @@ export default function App() {
         <label>Link X (Twitter)<input value={contactDraft.xUrl} onChange={(event)=>setContactDraft({...contactDraft,xUrl:event.target.value})} placeholder="https://x.com/locuzs" /></label>
         <button type="button" className="primary-action" onClick={()=>saveSettings(contactDraft)} disabled={settingsSaving}>{settingsSaving ? 'Menyimpan...' : 'Simpan kontak footer'}</button>
         <button type="button" className="admin-cancel" onClick={()=>setContactsEditing(false)}>Batal</button>
-      </div>
-    </section>
-  </div>}
-
-  {homeGreetingEditing && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setHomeGreetingEditing(false); }}>
-    <section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-home-greeting-title">
-      <button className="modal-close" onClick={()=>setHomeGreetingEditing(false)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon" /></button>
-      <div className="admin-editor">
-        <div className="admin-list-head"><h2 id="admin-home-greeting-title">Edit greeting top bar</h2><button type="button" onClick={()=>setHomeGreetingEditing(false)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon" /></button></div>
-        <label>Teks greeting<input value={homeGreetingDraft} onChange={(event)=>setHomeGreetingDraft(event.target.value)} placeholder="Halo, selamat berbelanja! 👋" /></label>
-        <button type="button" className="primary-action" onClick={()=>saveHomeGreetingSettings({ homeGreeting: homeGreetingDraft })} disabled={settingsSaving}>{settingsSaving ? 'Menyimpan...' : 'Simpan greeting'}</button>
-        <button type="button" className="admin-cancel" onClick={()=>setHomeGreetingEditing(false)}>Batal</button>
       </div>
     </section>
   </div>}
