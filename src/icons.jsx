@@ -316,7 +316,7 @@ export function GreetingSun({ className = '' }) {
         <circle cx="50" cy="50" r="30" fill="#fff3d8" fillOpacity=".88" />
       </g>
       <g clipPath="url(#greetingSunFaceClip)">
-        <circle cx="50" cy="50" r="21.5" fill="#fcebd1" fillOpacity=".96" transform="translate(13 5)" />
+        <circle cx="50" cy="50" r="23" fill="#fcebd1" fillOpacity=".96" transform="translate(13 5)" />
       </g>
       {/* inner cream line */}
       <circle cx="50" cy="50" r="27.6" fill="none" stroke="#fffaf0" strokeOpacity=".92" strokeWidth="1.6" />
