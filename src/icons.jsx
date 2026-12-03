@@ -289,7 +289,7 @@ export function GreetingSun({ className = '' }) {
     <svg className={className} viewBox="0 0 100 100" fill="none" aria-hidden="true">
       <defs>
         <filter id="greetingSunOutline" x="-25%" y="-25%" width="150%" height="150%">
-          <feMorphology in="SourceAlpha" operator="dilate" radius="3" result="dilated" />
+          <feMorphology in="SourceAlpha" operator="dilate" radius="1.5" result="dilated" />
           <feFlood floodColor="#ffffff" result="white" />
           <feComposite in="white" in2="dilated" operator="in" result="outline" />
           <feComposite in="outline" in2="SourceAlpha" operator="out" result="outlineOnly" />
@@ -301,14 +301,14 @@ export function GreetingSun({ className = '' }) {
       </defs>
       <g filter="url(#greetingSunOutline)">
         <g stroke="#fff3d8" strokeWidth="5.5" strokeLinecap="round" opacity=".88">
-          <path d="M50 15v11" />
-          <path d="M50 15v11" transform="rotate(45 50 50)" />
-          <path d="M50 15v11" transform="rotate(90 50 50)" />
-          <path d="M50 15v11" transform="rotate(135 50 50)" />
-          <path d="M50 15v11" transform="rotate(180 50 50)" />
-          <path d="M50 15v11" transform="rotate(225 50 50)" />
-          <path d="M50 15v11" transform="rotate(270 50 50)" />
-          <path d="M50 15v11" transform="rotate(315 50 50)" />
+          <path d="M50 13v11" />
+          <path d="M50 13v11" transform="rotate(45 50 50)" />
+          <path d="M50 13v11" transform="rotate(90 50 50)" />
+          <path d="M50 13v11" transform="rotate(135 50 50)" />
+          <path d="M50 13v11" transform="rotate(180 50 50)" />
+          <path d="M50 13v11" transform="rotate(225 50 50)" />
+          <path d="M50 13v11" transform="rotate(270 50 50)" />
+          <path d="M50 13v11" transform="rotate(315 50 50)" />
         </g>
         <circle cx="50" cy="50" r="30" fill="#fff3d8" fillOpacity=".88" />
       </g>
