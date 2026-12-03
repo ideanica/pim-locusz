@@ -1171,6 +1171,16 @@ export default function App() {
     </div>}
     {page === 'home' && <>
       <section className="hero-section reveal" aria-label="Promo utama"><div className="carousel-stage">{slides.map((item,index) => { const position = index === slide ? 'active' : index === (slide+1)%slides.length ? 'right' : 'left'; return <article key={index} className={`hero-card ${item.tone} ${position}`} aria-hidden={index !== slide}><img className="hero-art" src={getImageSrc(item.image)} alt={item.adminTitle || item.title || 'Banner promo'} /></article>;})}<button className="carousel-arrow prev" aria-label="Banner sebelumnya" onClick={() => goSlide(slide-1)}><ChevronIcon /></button><button className="carousel-arrow next" aria-label="Banner berikutnya" onClick={() => goSlide(slide+1)}><ChevronIcon /></button></div><div className="dots" role="tablist">{slides.map((_,n)=><button key={n} className={slide===n?'dot active':'dot'} onClick={()=>goSlide(n)} aria-label={`Slide ${n+1}`} />)}</div></section>
+      <section className="promos store-intro reveal" aria-label="Tentang Locuzs">
+        <article className="promo promo-cream store-intro-card">
+          <div className="binder-rings" aria-hidden="true"><i/><i/><i/><i/></div>
+          <div className="promo-copy">
+            <span className="promo-kicker">SELAMAT DATANG DI LOCUZS</span>
+            <h2>Selamat datang di Locuzs 👋</h2>
+            <p>Locuzs menyediakan akun premium dan produk digital untuk game, streaming, edukasi, editing, desain, musik, sampai pulsa dan e-wallet. Pilih paket yang kamu butuhkan, bayar lewat QRIS, lalu pesanan langsung diproses admin.</p>
+          </div>
+        </article>
+      </section>
       <section className="promos reveal" aria-label="Panduan pembelian dan testimoni pelanggan">
         <article className="promo promo-cream promo-guide" role="button" tabIndex={0} onClick={()=>setShowGuideModal(true)} onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();setShowGuideModal(true);}}} aria-label="Buka panduan pembelian">
           <div className="binder-rings" aria-hidden="true"><i/><i/><i/><i/></div>

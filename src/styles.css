@@ -3473,3 +3473,32 @@ body {
 @keyframes sidebarFade { from { opacity: 0; } to { opacity: 1; } }
 :root[data-theme="dark"] .sidebar-link-icon { background: #40304f; color: #e3c6ff; }
 @media (prefers-reduced-motion: reduce) { .app-sidebar, .sidebar-scrim { animation: none; } }
+
+
+/* Store greeting card under the hero banner, reusing the promo card styling. */
+.promos.store-intro {
+  grid-template-columns: 1fr;
+  grid-auto-rows: auto;
+  margin-bottom: 16px;
+}
+.store-intro > .promo { min-height: 0; }
+.store-intro .promo-copy {
+  position: static;
+  width: 100%;
+  padding: 24px 26px 24px 42px;
+  gap: 7px;
+  transform: none;
+}
+.store-intro .promo-copy h2 { font-size: clamp(19px, 2.6vw, 28px); }
+.store-intro .promo-copy p { max-width: 640px; font-size: 12.5px; }
+@media (max-width: 760px) {
+  .store-intro .promo-copy { padding: 18px 16px 18px 30px; gap: 5px; }
+  .store-intro .promo-copy h2 { font-size: 19px; }
+  .store-intro .promo-copy p { font-size: 11px; }
+}
+@media (max-width: 560px) {
+  .store-intro .promo-copy { padding: 16px 14px 16px 30px; }
+}
+
+/* Keep the greeting copy readable: the decorative wave would sit behind the text. */
+.store-intro > .promo::after { display: none; }
