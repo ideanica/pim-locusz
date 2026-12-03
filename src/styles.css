@@ -3480,7 +3480,8 @@ body {
   gap: 7px;
   padding: 24px 26px;
   border-radius: 0 0 30px 30px;
-  box-shadow: inset 0 0 0 3px #fff;
+  background: #f7efff;
+  box-shadow: inset 0 0 0 1.5px #d9c2f5;
   overflow: hidden;
 }
 /* Soft pastel blobs and sparkles decorate the greeting card. */
@@ -3541,6 +3542,10 @@ body {
 [data-theme="dark"] .hero-shell {
   background: #2a1d38;
   box-shadow: 0 5px 0 #140d1e;
+}
+[data-theme="dark"] .hero-intro {
+  background: #33244a;
+  box-shadow: inset 0 0 0 1.5px #6d4d8b;
 }
 [data-theme="dark"] .hero-intro::before {
   background: radial-gradient(circle at 35% 35%, #6a3f77, #4a3567 62%, #ffffff00 72%);
