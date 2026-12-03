@@ -170,9 +170,9 @@ export function ColumnsIcon({ className = '' }) {
 export function SidebarIcon({ className = '' }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="3.2" y="3.8" width="17.6" height="16.4" rx="3.6" stroke="currentColor" strokeWidth="2" />
-      <path d="M9.4 4.4v15.2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <path d="M5.7 8.1h1.7M5.7 11.8h1.7M5.7 15.5h1.7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <rect x="3.4" y="4" width="17.2" height="16" rx="4.2" stroke="currentColor" strokeWidth="2" />
+      <path d="M9.7 4.6v14.8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path d="M6.6 9h.02M6.6 12h.02M6.6 15h.02" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
     </svg>
   );
 }

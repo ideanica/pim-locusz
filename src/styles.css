@@ -3433,12 +3433,26 @@ body {
 /* Sidebar navigation drawer. */
 .topbar-lead { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .topbar-lead .brand-mark { min-width: 0; }
-.nav-menu-btn { flex: none; }
+.nav-menu-btn {
+  flex: none; display: grid; place-items: center; box-sizing: border-box;
+  width: 40px; height: 40px; padding: 0;
+  border: 2px solid #fff; border-radius: 14px; color: #a86bcf; cursor: pointer;
+  background: linear-gradient(145deg, #ffffff 0%, #ffeaf8 55%, #f2e6ff 100%);
+  box-shadow: inset 0 0 0 1px #f1b5e2, 0 4px 0 #e5d0fa, 0 9px 18px rgba(186, 139, 213, .16);
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+.nav-menu-btn:hover { transform: translateY(-1px); filter: brightness(1.03); }
+.nav-menu-btn:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 0 0 1px #f1b5e2, 0 2px 0 #e5d0fa, 0 5px 10px rgba(186, 139, 213, .14);
+}
+.nav-menu-btn .icon { width: 19px; height: 19px; }
 .sidebar-layer { position: fixed; inset: 0; z-index: 900; }
 .sidebar-scrim { position: absolute; inset: 0; background: #24132e66; backdrop-filter: blur(4px); animation: sidebarFade .2s ease-out; }
 .app-sidebar {
   position: absolute; inset: 0 auto 0 0; display: flex; flex-direction: column; gap: 16px;
-  width: min(86vw, 320px); height: 100%; padding: 22px 18px 18px; overflow-y: auto;
+  width: fit-content; min-width: 236px; max-width: min(86vw, 320px);
+  height: 100%; padding: 22px 18px 18px; overflow-y: auto;
   border-radius: 0 26px 26px 0;
   background: linear-gradient(165deg, #fff7fd, #f6ecff 62%, #fff5ea);
   box-shadow: inset 0 0 0 1px #ffffffb0, 16px 0 42px #3d245633;
@@ -3482,6 +3496,11 @@ body {
   background: linear-gradient(165deg, #3a2a4d, #2a1d38 62%, #33264a);
   box-shadow: inset 0 0 0 1px #ffffff10, 16px 0 42px #0000004d;
 }
+:root[data-theme="dark"] .nav-menu-btn {
+  border-color: #6d4d8b; background: linear-gradient(145deg, #3b2749 0%, #452e50 55%, #3a2a54 100%);
+  color: #f0a9d4; box-shadow: inset 0 0 0 1px #8d5f9f, 0 4px 0 #1b1327, 0 9px 18px rgba(0, 0, 0, .24);
+}
+:root[data-theme="dark"] .nav-menu-btn:active { box-shadow: inset 0 0 0 1px #8d5f9f, 0 2px 0 #1b1327; }
 :root[data-theme="dark"] .sidebar-head h2 { color: #f3dcff; }
 :root[data-theme="dark"] .sidebar-close {
   border-color: #5a3f73; background: linear-gradient(145deg, #4c3763, #3a2a4d); color: #e3c6ff;
@@ -3498,7 +3517,8 @@ body {
 :root[data-theme="dark"] .sidebar-note {
   border-color: #5a3f73; background: #ffffff0a; color: #c6b2d8;
 }
-@media (prefers-reduced-motion: reduce) { .app-sidebar, .sidebar-scrim { animation: none; } }
+@media (max-width: 520px) { .nav-menu-btn { width: 38px; height: 38px; border-radius: 13px; } }
+@media (prefers-reduced-motion: reduce) { .app-sidebar, .sidebar-scrim { animation: none; } .nav-menu-btn { transition: none; } }
 
 
 /* Banner and store greeting share one card frame. */
