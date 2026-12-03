@@ -3566,8 +3566,8 @@ body {
 .intro-art-dots {
   position: absolute;
   inset: 8px 8px 8px 38%;
-  background-image: radial-gradient(#c9a9ec 1.2px, transparent 1.35px);
-  background-size: 12px 12px;
+  background-image: radial-gradient(#c9a9ec 1.25px, transparent 1.4px);
+  background-size: 10px 10px;
   opacity: .48;
   -webkit-mask-image: radial-gradient(230px 180px at 88% 52%, #000 0%, #0000 100%);
   mask-image: radial-gradient(230px 180px at 88% 52%, #000 0%, #0000 100%);
