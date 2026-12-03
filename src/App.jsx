@@ -1176,8 +1176,14 @@ export default function App() {
             <span className="hero-intro-kicker">SELAMAT DATANG DI LOCUZS</span>
             <h2>Selamat datang di Locuzs 👋</h2>
             <p>Locuzs menyediakan akun premium dan produk digital: game, streaming, edukasi, editing, desain, musik, sampai pulsa dan e-wallet. Bayar lewat QRIS, pesanan langsung diproses admin.</p>
-            <span className="hero-intro-spark spark-a" aria-hidden="true">✦</span>
-            <span className="hero-intro-spark spark-b" aria-hidden="true">✦</span>
+            <span className="hero-intro-art" aria-hidden="true">
+              <span className="intro-art-dots" />
+              <span className="intro-art-rings" />
+              <span className="intro-art-blob" />
+              <span className="hero-intro-spark spark-a"><SparkleFour color="#ffffff" outline="#e0c3fb" /></span>
+              <span className="hero-intro-spark spark-b"><SparkleFour color="#fff6ea" outline="#f3c3e2" /></span>
+              <span className="hero-intro-spark spark-c"><SparkleFour color="#fffbff" outline="#c9a1f4" /></span>
+            </span>
           </div>
         </div>
       </section>
