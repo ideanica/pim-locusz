@@ -3479,7 +3479,42 @@ body {
   flex-direction: column;
   gap: 7px;
   padding: 24px 26px;
+  overflow: hidden;
 }
+/* Soft pastel blobs and sparkles decorate the greeting card. */
+.hero-intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -46px;
+  bottom: -70px;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffd9ef, #ffe9c9 62%, #ffffff00 72%);
+  opacity: .9;
+}
+.hero-intro::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 64px;
+  top: 20px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #ffffff70;
+  box-shadow: 0 0 0 12px #ffffff33;
+}
+.hero-intro-spark {
+  position: absolute;
+  color: #e98ec9;
+  font-size: 18px;
+  line-height: 1;
+  pointer-events: none;
+}
+.hero-intro-spark.spark-a { right: 128px; top: 30px; color: #c9a1f4; }
+.hero-intro-spark.spark-b { right: 34px; bottom: 22px; font-size: 13px; }
 .hero-intro-kicker {
   color: #a35e9c;
   font-size: 9px;
@@ -3505,12 +3540,21 @@ body {
   background: #2a1d38;
   box-shadow: 0 5px 0 #140d1e;
 }
+[data-theme="dark"] .hero-intro::before {
+  background: radial-gradient(circle at 35% 35%, #6a3f77, #4a3567 62%, #ffffff00 72%);
+  opacity: .75;
+}
+[data-theme="dark"] .hero-intro::after { background: #ffffff12; box-shadow: 0 0 0 12px #ffffff0a; }
 [data-theme="dark"] .hero-intro-kicker { color: #e3a8de; }
 [data-theme="dark"] .hero-intro h2 { color: #f3dcff; }
 [data-theme="dark"] .hero-intro p { color: #c6b2d8; }
 @media (max-width: 760px) {
   .hero-shell { border-radius: 23px; }
   .hero-intro { padding: 18px 16px; gap: 5px; }
+  .hero-intro::before { right: -60px; bottom: -80px; width: 160px; height: 160px; }
+  .hero-intro::after { right: 34px; top: 14px; width: 38px; height: 38px; }
+  .hero-intro-spark.spark-a { right: 84px; top: 18px; }
+  .hero-intro-spark.spark-b { display: none; }
   .hero-intro h2 { font-size: 19px; }
   .hero-intro p { font-size: 11px; }
 }
