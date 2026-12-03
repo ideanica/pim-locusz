@@ -3443,3 +3443,33 @@ body {
 .rekap-compact-main small { color: var(--muted); font-size: 11px; }
 .rekap-compact-actions { display: flex; gap: 8px; }
 .rekap-compact-actions .admin-add { min-height: 38px; padding: 0 16px; border-radius: 11px; font-size: 12px; font-weight: 800; }
+
+
+/* Sidebar navigation drawer. */
+.topbar-lead { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.topbar-lead .brand-mark { min-width: 0; }
+.nav-menu-btn { flex: none; }
+.sidebar-layer { position: fixed; inset: 0; z-index: 900; }
+.sidebar-scrim { position: absolute; inset: 0; background: #24132e66; backdrop-filter: blur(4px); animation: sidebarFade .2s ease-out; }
+.app-sidebar {
+  position: absolute; inset: 0 auto 0 0; display: flex; flex-direction: column; gap: 18px;
+  width: min(86vw, 320px); height: 100%; padding: 22px 18px 18px; overflow-y: auto;
+  background: var(--surface-solid); border-right: 1px solid var(--border);
+  box-shadow: 18px 0 45px #3d245633; animation: sidebarSlide .28s cubic-bezier(.2,.8,.2,1);
+}
+.sidebar-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.sidebar-head h2 { margin: 3px 0 0; color: var(--text); font: 800 22px/1.1 'Baloo 2', cursive; }
+.sidebar-close { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); color: var(--text); cursor: pointer; }
+.sidebar-close svg { width: 16px; height: 16px; }
+.sidebar-nav { display: flex; flex-direction: column; gap: 6px; }
+.sidebar-link { display: flex; align-items: center; gap: 11px; width: 100%; padding: 11px 12px; border: 1px solid transparent; border-radius: 14px; background: transparent; color: var(--text); font: 800 13px Nunito, sans-serif; text-align: left; cursor: pointer; }
+.sidebar-link:hover, .sidebar-link:focus-visible { background: var(--surface); border-color: var(--border); }
+.sidebar-link-icon { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: linear-gradient(135deg, #f9d7ec, #e7d8fb); color: #8c5eae; }
+.sidebar-link-icon svg { width: 16px; height: 16px; }
+.sidebar-link-arrow { width: 14px; height: 14px; margin-left: auto; opacity: .45; }
+.sidebar-note { margin: auto 0 0; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; }
+.terms-modal .guide-steps { margin-bottom: 14px; }
+@keyframes sidebarSlide { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes sidebarFade { from { opacity: 0; } to { opacity: 1; } }
+:root[data-theme="dark"] .sidebar-link-icon { background: #40304f; color: #e3c6ff; }
+@media (prefers-reduced-motion: reduce) { .app-sidebar, .sidebar-scrim { animation: none; } }
