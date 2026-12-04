@@ -3665,3 +3665,46 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .hero-intro-sky svg { animation: none; }
 }
+
+
+/* Small layered clouds drift across the lower edge of the greeting sun. */
+.hero-intro-sky.is-sun .greeting-sun-cloud {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  height: 15px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fffdf5 0%, #fff0d6 100%);
+  box-shadow: 0 2px 4px rgba(202, 139, 55, .13);
+  pointer-events: none;
+}
+.hero-intro-sky.is-sun .greeting-sun-cloud::before,
+.hero-intro-sky.is-sun .greeting-sun-cloud::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  border-radius: 50%;
+  background: inherit;
+}
+.hero-intro-sky.is-sun .greeting-sun-cloud-back {
+  width: 39px;
+  right: 12px;
+  bottom: 26px;
+  opacity: .94;
+}
+.hero-intro-sky.is-sun .greeting-sun-cloud-back::before { width: 17px; height: 17px; left: 6px; }
+.hero-intro-sky.is-sun .greeting-sun-cloud-back::after { width: 13px; height: 13px; right: 5px; }
+.hero-intro-sky.is-sun .greeting-sun-cloud-front {
+  width: 48px;
+  left: 9px;
+  bottom: 18px;
+  height: 13px;
+  opacity: .98;
+}
+.hero-intro-sky.is-sun .greeting-sun-cloud-front::before { width: 19px; height: 19px; left: 7px; }
+.hero-intro-sky.is-sun .greeting-sun-cloud-front::after { width: 15px; height: 15px; right: 6px; }
+[data-theme="dark"] .hero-intro-sky.is-sun .greeting-sun-cloud { display: none; }
+@media (max-width: 860px) {
+  .hero-intro-sky.is-sun .greeting-sun-cloud-back { right: 4px; bottom: 20px; transform: scale(.78); }
+  .hero-intro-sky.is-sun .greeting-sun-cloud-front { left: 2px; bottom: 13px; transform: scale(.82); }
+}
