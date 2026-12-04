@@ -288,6 +288,11 @@ export function GreetingSun({ className = '' }) {
   return (
     <svg className={className} viewBox="0 0 100 100" fill="none" aria-hidden="true">
       <defs>
+        <radialGradient id="greetingSunGlow" cx="38%" cy="32%" r="72%">
+          <stop offset="0" stopColor="#FFF7A8" />
+          <stop offset=".48" stopColor="#FFD94A" />
+          <stop offset="1" stopColor="#FF9D1C" />
+        </radialGradient>
         <clipPath id="greetingSunFaceClip">
           <circle cx="50" cy="50" r="30" />
         </clipPath>
@@ -303,7 +308,7 @@ export function GreetingSun({ className = '' }) {
         </filter>
       </defs>
       <g filter="url(#greetingSunOutline)">
-        <g fill="#fff3d8" fillOpacity=".88">
+        <g fill="#FFB52E" fillOpacity=".98">
           <path d="M50 7.5 52.8 15.5 51.8 24h-3.6l-1-8.5Z" />
           <path d="M50 7.5 52.8 15.5 51.8 24h-3.6l-1-8.5Z" transform="rotate(45 50 50)" />
           <path d="M50 7.5 52.8 15.5 51.8 24h-3.6l-1-8.5Z" transform="rotate(90 50 50)" />
@@ -313,10 +318,10 @@ export function GreetingSun({ className = '' }) {
           <path d="M50 7.5 52.8 15.5 51.8 24h-3.6l-1-8.5Z" transform="rotate(270 50 50)" />
           <path d="M50 7.5 52.8 15.5 51.8 24h-3.6l-1-8.5Z" transform="rotate(315 50 50)" />
         </g>
-        <circle cx="50" cy="50" r="30" fill="#fff3d8" fillOpacity=".88" />
+        <circle cx="50" cy="50" r="30" fill="url(#greetingSunGlow)" />
       </g>
       <g clipPath="url(#greetingSunFaceClip)">
-        <circle cx="50" cy="50" r="23" fill="#fcebd1" fillOpacity=".96" transform="translate(8 3)" />
+        <circle cx="50" cy="50" r="23" fill="#FFE77A" fillOpacity=".72" transform="translate(8 3)" />
       </g>
       {/* inner cream line */}
       <circle cx="50" cy="50" r="27.6" fill="none" stroke="#fffaf0" strokeOpacity=".92" strokeWidth="1.6" />
