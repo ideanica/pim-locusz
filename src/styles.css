@@ -3674,8 +3674,8 @@ body {
   display: block;
   height: 19px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #fffefa 0%, #f8f6ef 100%);
-  box-shadow: 0 2px 4px rgba(117, 105, 83, .10);
+  background: linear-gradient(180deg, #fffaff 0%, #f3edfb 100%);
+  box-shadow: 0 2px 4px rgba(126, 99, 157, .10);
   pointer-events: none;
 }
 .hero-intro-sky.is-sun .greeting-sun-cloud::before,
