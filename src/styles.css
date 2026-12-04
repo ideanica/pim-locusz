@@ -3672,7 +3672,7 @@ body {
   position: absolute;
   z-index: 2;
   display: block;
-  height: 15px;
+  height: 19px;
   border-radius: 999px;
   background: linear-gradient(180deg, #fffdf5 0%, #fff0d6 100%);
   box-shadow: 0 2px 4px rgba(202, 139, 55, .13);
@@ -3682,29 +3682,29 @@ body {
 .hero-intro-sky.is-sun .greeting-sun-cloud::after {
   content: "";
   position: absolute;
-  bottom: 4px;
+  bottom: 5px;
   border-radius: 50%;
   background: inherit;
 }
 .hero-intro-sky.is-sun .greeting-sun-cloud-back {
-  width: 39px;
-  right: 12px;
+  width: 52px;
+  right: 8px;
   bottom: 48px;
   opacity: .98;
 }
-.hero-intro-sky.is-sun .greeting-sun-cloud-back::before { width: 17px; height: 17px; left: 6px; }
-.hero-intro-sky.is-sun .greeting-sun-cloud-back::after { width: 13px; height: 13px; right: 5px; }
+.hero-intro-sky.is-sun .greeting-sun-cloud-back::before { width: 22px; height: 22px; left: 8px; }
+.hero-intro-sky.is-sun .greeting-sun-cloud-back::after { width: 17px; height: 17px; right: 6px; }
 .hero-intro-sky.is-sun .greeting-sun-cloud-front {
-  width: 48px;
-  left: 9px;
+  width: 64px;
+  left: 5px;
   bottom: 38px;
-  height: 13px;
+  height: 17px;
   opacity: .98;
 }
-.hero-intro-sky.is-sun .greeting-sun-cloud-front::before { width: 19px; height: 19px; left: 7px; }
-.hero-intro-sky.is-sun .greeting-sun-cloud-front::after { width: 15px; height: 15px; right: 6px; }
+.hero-intro-sky.is-sun .greeting-sun-cloud-front::before { width: 25px; height: 25px; left: 9px; }
+.hero-intro-sky.is-sun .greeting-sun-cloud-front::after { width: 19px; height: 19px; right: 8px; }
 [data-theme="dark"] .hero-intro-sky.is-sun .greeting-sun-cloud { display: none; }
 @media (max-width: 860px) {
-  .hero-intro-sky.is-sun .greeting-sun-cloud-back { right: 4px; bottom: 39px; transform: scale(.82); }
-  .hero-intro-sky.is-sun .greeting-sun-cloud-front { left: 2px; bottom: 30px; transform: scale(.86); }
+  .hero-intro-sky.is-sun .greeting-sun-cloud-back { right: 2px; bottom: 39px; transform: scale(.96); }
+  .hero-intro-sky.is-sun .greeting-sun-cloud-front { left: 0; bottom: 30px; transform: scale(1); }
 }
