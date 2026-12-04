@@ -1152,7 +1152,11 @@ export default function App() {
             <span className="hero-intro-art" aria-hidden="true">
               <span className="intro-art-dots" />
               <span className={`hero-intro-sky ${theme === 'dark' ? 'is-moon' : 'is-sun'}`}>
-                {theme === 'dark' ? <GreetingMoon /> : <GreetingSun />}
+                {theme === 'dark' ? <GreetingMoon /> : <>
+                  <GreetingSun />
+                  <span className="greeting-sun-cloud greeting-sun-cloud-back" aria-hidden="true" />
+                  <span className="greeting-sun-cloud greeting-sun-cloud-front" aria-hidden="true" />
+                </>}
               </span>
             </span>
           </div>
