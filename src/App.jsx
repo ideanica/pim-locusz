@@ -1709,7 +1709,58 @@ export default function App() {
     </div>
   </section>
 </div>}
-{showTermsModal && <div className="modal-backdrop" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)setShowTermsModal(false);}}><section className="option-modal guide-modal terms-modal" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title"><button className="modal-close" onClick={()=>setShowTermsModal(false)} aria-label="Tutup syarat dan ketentuan"><CloseIcon className="admin-inline-icon" /></button><div className="guide-modal-heading"><span className="heading-kicker">TERMS &amp; CONDITIONS</span><h2 id="terms-modal-title">Syarat &amp; Ketentuan</h2><p>Ketentuan berikut berlaku untuk setiap pembelian di Locuzs.</p></div><ol className="guide-steps"><li><span>01</span><div><b>Pesanan dan pembayaran</b><p>Pesanan diproses setelah pembayaran diterima sesuai nominal pada halaman checkout.</p></div></li><li><span>02</span><div><b>Harga dan ketersediaan</b><p>Harga dapat berubah tanpa pemberitahuan. Ketersediaan stok dikonfirmasi oleh admin sebelum pesanan diproses.</p></div></li><li><span>03</span><div><b>Data pesanan</b><p>Pastikan data akun atau kontak yang diberikan sudah benar. Kesalahan data menjadi tanggung jawab pembeli.</p></div></li><li><span>04</span><div><b>Garansi dan klaim</b><p>Klaim kendala produk diajukan maksimal 1x24 jam setelah pesanan selesai dengan menyertakan bukti pembelian.</p></div></li><li><span>05</span><div><b>Pembatalan dan refund</b><p>Pesanan yang sudah diproses atau dikirim tidak dapat dibatalkan. Refund hanya berlaku sesuai kesepakatan dengan admin.</p></div></li><li><span>06</span><div><b>Privasi</b><p>Data pelanggan hanya digunakan untuk memproses pesanan dan tidak dibagikan ke pihak lain tanpa izin.</p></div></li></ol><button className="primary-action guide-modal-action" onClick={()=>setShowTermsModal(false)}>Setuju dan tutup</button></section></div>}{showGuideModal && <div className="modal-backdrop" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)setShowGuideModal(false);}}><section className="option-modal guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title"><button className="modal-close" onClick={()=>setShowGuideModal(false)} aria-label="Tutup panduan"><CloseIcon className="admin-inline-icon" /></button><div className="guide-modal-heading"><span className="heading-kicker">SHOPPING GUIDE</span><h2 id="guide-modal-title">Panduan Pembelian</h2><p>Ikuti langkah berikut untuk menyelesaikan pesanan di Locuzs.</p></div><ol className="guide-steps"><li><span>01</span><div><b>Pilih produk</b><p>Temukan produk yang kamu inginkan, lalu buka pilihan paket atau variannya.</p></div></li><li><span>02</span><div><b>Tentukan varian dan jumlah</b><p>Pilih durasi atau varian yang sesuai, kemudian tambahkan produk ke keranjang.</p></div></li><li><span>03</span><div><b>Periksa keranjang</b><p>Pastikan produk, varian, jumlah, dan total pesanan sudah benar sebelum checkout.</p></div></li><li><span>04</span><div><b>Lakukan pembayaran</b><p>Ikuti instruksi checkout dan selesaikan pembayaran melalui QRIS sesuai nominal pesanan.</p></div></li><li><span>05</span><div><b>Konfirmasi ke admin</b><p>Kirim bukti pembayaran melalui WhatsApp admin dan sertakan informasi pesanan agar dapat diproses.</p></div></li></ol><button className="primary-action guide-modal-action" onClick={()=>setShowGuideModal(false)}>Mengerti, mulai belanja <span><HeartIcon className="inline-heart" /></span></button></section></div>}{optionProduct && <div className="modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setOptionProduct(null)}}><section className="option-modal" role="dialog" aria-modal="true" aria-labelledby="option-title"><button className="modal-close" onClick={()=>setOptionProduct(null)} aria-label="Tutup"><CloseIcon className="admin-inline-icon" /></button><div className="option-product-head"><img src={getImageSrc(optionProduct.image)} alt={optionProduct.name}/><div><span className="heading-kicker">PILIH PAKET</span><h2 id="option-title">{optionProduct.name}</h2><p>Pilih durasi subscription yang kamu inginkan.</p></div></div><div className="variant-list">{(optionProduct.variants||[{label:'1 bulan',price:optionProduct.price}]).map(v=><button type="button" className={selectedVariant===v.label?'variant-option selected':'variant-option'} key={v.label} onClick={()=>setSelectedVariant(v.label)}><span className="variant-radio"/><span className="variant-label"><b>{v.label}</b><small>{v.description||'Akses premium'}</small></span><strong>{rupiah(v.price)}</strong></button>)}</div><div className="modal-bottom"><div><small>Total per item</small><b>{rupiah(optionProduct.variants?.find(v=>v.label===selectedVariant)?.price||optionProduct.price)}</b></div><button className="primary-action" onClick={addSelectedToCart}>Tambah ke cart <span><HeartIcon className="inline-heart" /></span></button></div></section></div>}
+{showTermsModal && (
+  <div className="modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setShowTermsModal(false); }}>
+    <section className="option-modal guide-modal terms-modal" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title">
+      <button className="modal-close" onClick={() => setShowTermsModal(false)} aria-label="Tutup syarat dan ketentuan"><CloseIcon className="admin-inline-icon" /></button>
+      <div className="guide-modal-heading">
+        <span className="heading-kicker">TERMS &amp; CONDITIONS</span>
+        <h2 id="terms-modal-title">Syarat &amp; Ketentuan</h2>
+        <p>TnC Locuzs Store 🧚</p>
+      </div>
+      <ul className="guide-steps">
+        <li><span>•</span><div><p>Semua orderan dikerjakan sesuai urutan orderan. <b>MOHON BERSABAR</b></p></div></li>
+        <li><span>•</span><div><p>Payment wajib dilakukan di awal, dan customer wajib memberikan bukti transfer yang jelas.</p></div></li>
+        <li><span>•</span><div><p>Aplikasi durasi 1 bulan tidak selalu full sebulan, melainkan 25–30 hari dianggap sebulan.</p></div></li>
+        <li><span>•</span><div><p>No rush order, proses 10–30 menit.</p></div></li>
+        <li><span>•</span><div><p>Estimasi garansi 3x24, kalau massal 7x24.</p></div></li>
+        <li><span>•</span><div><p>Harus bersedia mengikuti SNK yang berlaku.</p></div></li>
+      </ul>
+      <div className="terms-warning-list">
+        <p>⚠️ <b>Login wajib 1x24</b> setelah akun diterima.</p>
+        <p>⚠️ <b>No SS no garansi.</b> Klaim garansi wajib disertai screenshot.</p>
+      </div>
+      <ol className="guide-steps terms-detail-list">
+        <li><span>01</span><div><b>Cara pemesanan</b><p>1. Pilih layanan dan paket di pricelist, lalu chat admin lewat WhatsApp.</p><p>2. Pesanan dianggap sah setelah pembayaran via QRIS dan bukti bayar dikirim ke admin.</p><p>3. Akun atau layanan dikirim setelah pembayaran dikonfirmasi. Waktu proses menyesuaikan stok dan jam operasional.</p></div></li>
+        <li><span>02</span><div><b>Harga &amp; pembayaran</b><p>Harga yang berlaku adalah harga saat pesanan dibuat. Harga dapat berubah sewaktu-waktu tanpa pemberitahuan. Pembayaran dilakukan melalui QRIS.</p></div></li>
+        <li><span>03</span><div><b>Jenis akun</b><p>Akun <b>Sharing</b> dipakai bersama pengguna lain, jadi jangan mengubah password, email, atau profil akun. Akun <b>Private</b> hanya untuk kamu dan boleh digunakan sesuai durasi paket.</p></div></li>
+        <li><span>04</span><div><b>Garansi &amp; kendala akun</b><p>Garansi mengikuti masa aktif dan jenis paket yang dibeli. Jika akun bermasalah selama masa garansi, hubungi admin dengan menyertakan bukti dan detail pesanan. Garansi tidak berlaku jika akun diubah, dipindahtangankan, atau dipakai melanggar aturan platform.</p></div></li>
+        <li><span>05</span><div><b>Refund &amp; pembatalan</b><p>Pesanan yang sudah dikirim tidak dapat dibatalkan atau di-refund, kecuali terjadi kesalahan dari pihak kami. Pengajuan refund wajib disertai bukti.</p></div></li>
+        <li><span>06</span><div><b>Tanggung jawab pembeli</b><p>Pembeli bertanggung jawab atas penggunaan akun yang dibeli dan wajib mengikuti aturan masing-masing platform. Locuzs Store tidak bertanggung jawab atas penyalahgunaan akun setelah pesanan diterima.</p></div></li>
+      </ol>
+      <button className="primary-action guide-modal-action" onClick={() => setShowTermsModal(false)}>Mengerti dan tutup</button>
+    </section>
+  </div>
+)}
+{showGuideModal && (
+  <div className="modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setShowGuideModal(false); }}>
+    <section className="option-modal guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
+      <button className="modal-close" onClick={() => setShowGuideModal(false)} aria-label="Tutup panduan"><CloseIcon className="admin-inline-icon" /></button>
+      <div className="guide-modal-heading">
+        <span className="heading-kicker">SHOPPING GUIDE</span>
+        <h2 id="guide-modal-title">Cara order</h2>
+        <p>Ikuti 3 langkah berikut untuk menyelesaikan pesanan di Locuzs Store.</p>
+      </div>
+      <ol className="guide-steps">
+        <li><span>01</span><div><b>Pilih paket</b><p>Cari layanan di pricelist, lalu tap paketmu.</p></div></li>
+        <li><span>02</span><div><b>Bayar via QRIS</b><p>Scan QRIS, lalu kirim bukti bayar.</p></div></li>
+        <li><span>03</span><div><b>Akun dikirim</b><p>Kami proses dan kirim akunmu langsung.</p></div></li>
+      </ol>
+      <button className="primary-action guide-modal-action" onClick={() => setShowGuideModal(false)}>Mengerti, mulai belanja <span><HeartIcon className="inline-heart" /></span></button>
+    </section>
+  </div>
+)}
+{optionProduct && <div className="modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setOptionProduct(null)}}><section className="option-modal" role="dialog" aria-modal="true" aria-labelledby="option-title"><button className="modal-close" onClick={()=>setOptionProduct(null)} aria-label="Tutup"><CloseIcon className="admin-inline-icon" /></button><div className="option-product-head"><img src={getImageSrc(optionProduct.image)} alt={optionProduct.name}/><div><span className="heading-kicker">PILIH PAKET</span><h2 id="option-title">{optionProduct.name}</h2><p>Pilih durasi subscription yang kamu inginkan.</p></div></div><div className="variant-list">{(optionProduct.variants||[{label:'1 bulan',price:optionProduct.price}]).map(v=><button type="button" className={selectedVariant===v.label?'variant-option selected':'variant-option'} key={v.label} onClick={()=>setSelectedVariant(v.label)}><span className="variant-radio"/><span className="variant-label"><b>{v.label}</b><small>{v.description||'Akses premium'}</small></span><strong>{rupiah(v.price)}</strong></button>)}</div><div className="modal-bottom"><div><small>Total per item</small><b>{rupiah(optionProduct.variants?.find(v=>v.label===selectedVariant)?.price||optionProduct.price)}</b></div><button className="primary-action" onClick={addSelectedToCart}>Tambah ke cart <span><HeartIcon className="inline-heart" /></span></button></div></section></div>}
       <img className="cloud cloud-bottom-left reveal" src={cloudBottomLeftImg} alt="" aria-hidden="true" />
       <img className="cloud cloud-bottom-right reveal" src={cloudBottomRightImg} alt="" aria-hidden="true" /><div className={toast?'toast show':'toast'} role="status" aria-live="polite">{toast}</div>
     </main>
