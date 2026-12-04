@@ -303,15 +303,15 @@ export function GreetingSun({ className = '' }) {
         </filter>
       </defs>
       <g filter="url(#greetingSunOutline)">
-        <g stroke="#fff3d8" strokeWidth="5.5" strokeLinecap="round" opacity=".88">
-          <path d="M50 13v11" />
-          <path d="M50 13v11" transform="rotate(45 50 50)" />
-          <path d="M50 13v11" transform="rotate(90 50 50)" />
-          <path d="M50 13v11" transform="rotate(135 50 50)" />
-          <path d="M50 13v11" transform="rotate(180 50 50)" />
-          <path d="M50 13v11" transform="rotate(225 50 50)" />
-          <path d="M50 13v11" transform="rotate(270 50 50)" />
-          <path d="M50 13v11" transform="rotate(315 50 50)" />
+        <g fill="#fff3d8" fillOpacity=".88">
+          <path d="M50 7.5 52.8 15.5 51.8 24h-3.6l-1-8.5Z" />
+          <path d="M50 7.5 52.8 15.5 51.8 24h-3.6l-1-8.5Z" transform="rotate(45 50 50)" />
+          <path d="M50 7.5 52.8 15.5 51.8 24h-3.6l-1-8.5Z" transform="rotate(90 50 50)" />
+          <path d="M50 7.5 52.8 15.5 51.8 24h-3.6l-1-8.5Z" transform="rotate(135 50 50)" />
+          <path d="M50 7.5 52.8 15.5 51.8 24h-3.6l-1-8.5Z" transform="rotate(180 50 50)" />
+          <path d="M50 7.5 52.8 15.5 51.8 24h-3.6l-1-8.5Z" transform="rotate(225 50 50)" />
+          <path d="M50 7.5 52.8 15.5 51.8 24h-3.6l-1-8.5Z" transform="rotate(270 50 50)" />
+          <path d="M50 7.5 52.8 15.5 51.8 24h-3.6l-1-8.5Z" transform="rotate(315 50 50)" />
         </g>
         <circle cx="50" cy="50" r="30" fill="#fff3d8" fillOpacity=".88" />
       </g>
