@@ -1526,7 +1526,7 @@ export default function App() {
 {adminTab==='suppliers' && <div className="admin-content admin-detail-content">
   <div className="admin-list">
     <div className="admin-list-head"><h2>Supplier</h2><button className="admin-add" onClick={()=>openSupplierModal()}><PlusIcon className="admin-inline-icon" /> Tambah supplier</button></div>
-    {suppliers.length ? suppliers.map((supplier) => (
+    {suppliers.length ? <div className="supplier-list">{suppliers.map((supplier) => (
       <article className="supplier-compact-card" key={supplier.id}>
         <div className="supplier-compact-main">
           <b>{supplier.name}</b>
@@ -1536,7 +1536,7 @@ export default function App() {
           <button type="button" className="admin-add" onClick={()=>setViewingSupplier(supplier)}>Detail</button>
         </div>
       </article>
-    )) : <p className="admin-detail-note">Belum ada supplier. Tambahkan supplier pertama.</p>}
+    ))}</div> : <p className="admin-detail-note">Belum ada supplier. Tambahkan supplier pertama.</p>}
   </div>
 </div>}
 {adminTab==='rekap' && <div className="admin-content admin-detail-content">

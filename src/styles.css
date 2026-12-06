@@ -3400,12 +3400,18 @@ body {
 .supplier-chip { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: var(--surface-solid); border: 1px solid var(--border); font-size: 11px; font-weight: 800; color: var(--text); box-shadow: 0 2px 6px rgba(166,116,218,.08); transition: transform .15s ease, box-shadow .15s ease; }
 .supplier-chip:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
 
+/* Daftar supplier memakai ritme baris yang sama dengan daftar rekap. */
+.supplier-list { display: flex; flex-direction: column; gap: 10px; }
+.supplier-compact-card, .rekap-compact-card { min-height: 62px; }
 .supplier-compact-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); transition: transform .15s ease, box-shadow .15s ease; }
 .supplier-compact-card:hover { transform: translateY(-1px); box-shadow: 0 14px 32px rgba(166,116,218,.18); }
 .supplier-compact-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.supplier-compact-main b { color: var(--accent); font-size: 14px; font-weight: 800; }
-.supplier-compact-main small { color: var(--muted); font-size: 11px; }
+.supplier-compact-main b, .rekap-compact-main b { font-size: 13px; line-height: 1.25; }
+.supplier-compact-main b { color: var(--accent); font-weight: 800; }
+.supplier-compact-main small, .rekap-compact-main small { font-size: 11px; line-height: 1.35; }
+.supplier-compact-main small { color: var(--muted); }
 .supplier-compact-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.supplier-compact-actions .admin-add { min-height: 38px; padding: 0 16px; border-radius: 11px; font-size: 12px; font-weight: 800; }
 
 .supplier-detail-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; margin-top: 8px; }
 .supplier-detail-actions .admin-add { min-height: 38px; padding: 0 16px; border-radius: 11px; font-size: 12px; font-weight: 800; }
@@ -3424,10 +3430,21 @@ body {
 .rekap-compact-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); transition: transform .15s ease, box-shadow .15s ease; }
 .rekap-compact-card:hover { transform: translateY(-1px); box-shadow: 0 14px 32px rgba(166,116,218,.18); }
 .rekap-compact-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.rekap-compact-main b { color: var(--text); font-size: 13px; font-weight: 800; }
-.rekap-compact-main small { color: var(--muted); font-size: 11px; }
+.rekap-compact-main b { color: var(--text); font-weight: 800; }
+.rekap-compact-main small { color: var(--muted); }
 .rekap-compact-actions { display: flex; gap: 8px; }
 .rekap-compact-actions .admin-add { min-height: 38px; padding: 0 16px; border-radius: 11px; font-size: 12px; font-weight: 800; }
+
+/* Tombol tutup di kepala modal: hanya ikon X, tanpa kotak default browser. */
+.admin-list-head > button:not(.admin-add) {
+  flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0;
+  border: 0; border-radius: 10px; background: transparent; color: #a568c3; cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.admin-list-head > button:not(.admin-add):hover { background: #f6e9ff; color: #8a4fb8; }
+.admin-list-head > button:not(.admin-add) .admin-inline-icon { width: 17px; height: 17px; vertical-align: 0; }
+[data-theme="dark"] .admin-list-head > button:not(.admin-add) { color: #e3b8ff; }
+[data-theme="dark"] .admin-list-head > button:not(.admin-add):hover { background: #4a3563; color: #fff; }
 
 
 /* Sidebar navigation drawer. */
