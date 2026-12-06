@@ -3400,11 +3400,15 @@ body {
 .supplier-chip { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: var(--surface-solid); border: 1px solid var(--border); font-size: 11px; font-weight: 800; color: var(--text); box-shadow: 0 2px 6px rgba(166,116,218,.08); transition: transform .15s ease, box-shadow .15s ease; }
 .supplier-chip:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
 
-/* Daftar supplier memakai ritme baris yang sama dengan daftar rekap. */
-.supplier-list { display: flex; flex-direction: column; gap: 10px; }
-.supplier-compact-card, .rekap-compact-card { min-height: 62px; }
-.supplier-compact-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); transition: transform .15s ease, box-shadow .15s ease; }
-.supplier-compact-card:hover { transform: translateY(-1px); box-shadow: 0 14px 32px rgba(166,116,218,.18); }
+/* Daftar supplier dan rekap memakai ritme baris katalog: hanya garis pemisah. */
+.supplier-list, .rekap-list { display: flex; flex-direction: column; gap: 0; }
+.supplier-compact-card, .rekap-compact-card { min-height: 56px; }
+.supplier-compact-card, .rekap-compact-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 0; border: 0; border-top: 1px solid var(--border); border-radius: 0;
+  background: transparent; box-shadow: none; transition: background .15s ease;
+}
+.supplier-compact-card:hover, .rekap-compact-card:hover { background: rgba(166,116,218,.06); }
 .supplier-compact-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .supplier-compact-main b, .rekap-compact-main b { font-size: 13px; line-height: 1.25; }
 .supplier-compact-main b { color: var(--accent); font-weight: 800; }
@@ -3421,14 +3425,11 @@ body {
 .rekap-actions { display: flex; gap: 8px; align-items: center; }
 .rekap-actions .admin-add { width: 38px; min-height: 38px; height: 38px; margin: 0; padding: 0; border-radius: 11px; font-size: 12px; font-weight: 800; box-shadow: none; display: flex; align-items: center; justify-content: center; }
 .rekap-actions .primary-action { flex: 1; min-height: 38px; height: 38px; margin: 0; padding: 0 16px; border-radius: 11px; font-size: 12px; font-weight: 800; box-shadow: none; }
-.rekap-list { display: flex; flex-direction: column; gap: 10px; }
 .rekap-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
 .rekap-row-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .rekap-row-main b { color: var(--text); font-size: 13px; font-weight: 800; }
 .rekap-row-main small { color: var(--muted); font-size: 11px; }
 
-.rekap-compact-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); transition: transform .15s ease, box-shadow .15s ease; }
-.rekap-compact-card:hover { transform: translateY(-1px); box-shadow: 0 14px 32px rgba(166,116,218,.18); }
 .rekap-compact-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .rekap-compact-main b { color: var(--text); font-weight: 800; }
 .rekap-compact-main small { color: var(--muted); }
