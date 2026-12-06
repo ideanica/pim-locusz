@@ -36,9 +36,13 @@ const routes = {
   "admin/setup": adminSetup,
 };
 
-function getRoute(req) {
-  const url = String(req.url || "/");
-  const pathname = url.split("?")[0].split("#")[0];
+function splitUrl(rawUrl) {
+  const url = String(rawUrl || "/");
+  const index = url.indexOf("?");
+  return index === -1 ? [url, ""] : [url.slice(0, index), url.slice(index + 1)];
+}
+
+function getRoute(pathname) {
   let decoded = pathname;
   try {
     decoded = decodeURIComponent(pathname);
@@ -52,7 +56,28 @@ function getRoute(req) {
 }
 
 export default async function handler(req, res) {
-  const route = getRoute(req);
+  const [pathname, search] = splitUrl(req.url);
+  const params = new URLSearchParams(search);
+
+  /*
+   * Vercel hanya mencocokkan satu segmen path untuk function di folder `api`
+   * (tanpa framework), sehingga `/api/auth/sign-in/email` tidak pernah sampai
+   * ke sini. vercel.json menulis ulang semua `/api/*` ke function ini dan
+   * menitipkan path aslinya di `?__path=...`.
+   */
+  const forwarded = params.get("__path");
+  params.delete("__path");
+
+  const route = getRoute(forwarded !== null ? `/api/${forwarded}` : pathname);
+  const query = params.toString();
+
+  // Kembalikan URL asli supaya better-auth dan endpoint lain membaca path yang benar.
+  req.url = `/api/${route}${query ? `?${query}` : ""}`;
+  try {
+    req.query = { ...(req.query || {}), ...Object.fromEntries(params) };
+  } catch {
+    // Sebagian runtime membuat req.query read-only; abaikan saja.
+  }
 
   // better-auth menangani sendiri semua sub-path /api/auth/*.
   if (route === "auth" || route.startsWith("auth/")) {
