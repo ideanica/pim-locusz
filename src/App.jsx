@@ -1264,8 +1264,6 @@ export default function App() {
         <span className="bookmark-tab bookmark-tab-login" aria-hidden="true" />
         <button className="login-back" type="button">LOCUSZ CONTROL CENTER</button>
         <p className="login-intro">Masuk menggunakan akun administrator untuk mengelola toko.</p>
-        <button type="button" className="google-login-btn" onClick={handleGoogleLogin} disabled={loginBusy || authPending}><GoogleIcon className="google-login-icon" /> Masuk dengan Google</button>
-        <div className="login-divider" aria-hidden="true"><span>atau pakai email</span></div>
         {!loginError && !authPending && authSession?.user && !adminAccess && <p className="login-error" role="alert">Akun {authSession.user.email} belum terdaftar sebagai administrator. <button type="button" className="login-error-link" onClick={handleAdminLogout}>Keluar</button></p>}
         <form className="admin-login-form" onSubmit={handleAdminLogin}>
           <label htmlFor="admin-email">Email administrator</label>
@@ -1275,6 +1273,8 @@ export default function App() {
           {loginError && <p className="login-error" role="alert">{loginError}</p>}
           <button className="primary-action login-submit" type="submit" disabled={loginBusy || authPending}>{loginBusy ? 'Memverifikasi...' : 'Masuk sebagai admin'}</button>
         </form>
+        <div className="login-divider" aria-hidden="true"><span>atau</span></div>
+        <button type="button" className="google-login-btn" onClick={handleGoogleLogin} disabled={loginBusy || authPending}><GoogleIcon className="google-login-icon" /> Masuk dengan Google</button>
         <p className="login-footnote">Akses terbatas untuk administrator yang terdaftar.</p>
       </div>
     </section>}
