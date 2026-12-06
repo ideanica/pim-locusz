@@ -20,6 +20,10 @@ export const pool = new Pool({
   connectionTimeoutMillis: 8_000,
 });
 
+const googleClientId = process.env.GOOGLE_CLIENT_ID;
+const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
+const googleEnabled = Boolean(googleClientId && googleClientSecret);
+
 export const auth = betterAuth({
   database: pool,
   secret: process.env.BETTER_AUTH_SECRET,
@@ -31,6 +35,17 @@ export const auth = betterAuth({
     minPasswordLength: 8,
     maxPasswordLength: 128,
   },
+  socialProviders: googleEnabled
+    ? {
+        google: {
+          clientId: googleClientId,
+          clientSecret: googleClientSecret,
+          // Login Google hanya untuk akun yang sudah terdaftar di database,
+          // supaya tidak ada akun baru yang mendaftar sendiri lewat Google.
+          disableSignUp: true,
+        },
+      }
+    : {},
   session: {
     expiresIn: 60 * 60 * 24 * 7,
     updateAge: 60 * 60 * 24,

@@ -9,7 +9,7 @@ import cloudBottomRightImg from './assets/cloud-bottom-right.webp';
 import { ShopArt } from './illustrations';
 import TestimonialReviewPage from './TestimonialReviewPage.jsx';
 import { prepareTestimonialPhoto } from './lib/photo.js';
-import { CartIcon, ChevronIcon, GreetingMoon, GreetingSun, SunIcon, GridIcon, HeartIcon, ListIcon, MoonIcon, SearchIcon, SparkleFour, StarFive, CategoryAllIcon, GamepadIcon, PhoneCreditIcon, StreamingIcon, EducationIcon, EditingIcon, DesignIcon, MusicIcon, WalletIcon, MoreCategoryIcon, GearIcon, ArrowRightIcon, ArrowLeftIcon, ExternalLinkIcon, WhatsAppIcon, XIcon, PlusIcon, MinusIcon, CloseIcon, SidebarIcon, ColumnsIcon, DownloadIcon } from './icons';
+import { CartIcon, ChevronIcon, GreetingMoon, GreetingSun, SunIcon, GridIcon, HeartIcon, ListIcon, MoonIcon, SearchIcon, SparkleFour, StarFive, CategoryAllIcon, GamepadIcon, PhoneCreditIcon, StreamingIcon, EducationIcon, EditingIcon, DesignIcon, MusicIcon, WalletIcon, MoreCategoryIcon, GearIcon, ArrowRightIcon, ArrowLeftIcon, ExternalLinkIcon, WhatsAppIcon, XIcon, PlusIcon, MinusIcon, CloseIcon, SidebarIcon, ColumnsIcon, DownloadIcon, GoogleIcon } from './icons';
 
 const getImageSrc = (url) => {
   if (!url) return '';
@@ -201,7 +201,7 @@ export default function App() {
   const [loginPassword, setLoginPassword] = useState('');
   const [showLoginPassword, setShowLoginPassword] = useState(false);
   const [loginBusy, setLoginBusy] = useState(false);
-  const [loginError, setLoginError] = useState('');
+  const [loginError, setLoginError] = useState(() => (new URLSearchParams(window.location.search).has('googleError') ? 'Login Google gagal. Akun Google ini belum terdaftar sebagai administrator.' : ''));
   const [products, setProducts] = useState([]);
   const [slides, setSlides] = useState([]);
   const [adminWhatsApp, setAdminWhatsApp] = useState('6281234567890');
@@ -271,7 +271,11 @@ export default function App() {
   const [slide, setSlide] = useState(0);
   const [cart, setCart] = useState({});
   const [toast, setToast] = useState('');
-  const [page, setPage] = useState(() => /^ulasan\//i.test(window.location.hash.replace(/^#/, '')) ? 'review' : 'home');
+  const [page, setPage] = useState(() => {
+    if (/^ulasan\//i.test(window.location.hash.replace(/^#/, ''))) return 'review';
+    if (new URLSearchParams(window.location.search).has('googleError')) return 'login';
+    return 'home';
+  });
   const [reviewToken, setReviewToken] = useState(() => {
     const hash = window.location.hash.replace(/^#/, '');
     return /^ulasan\//i.test(hash) ? hash.slice('ulasan/'.length) : '';
@@ -300,6 +304,12 @@ export default function App() {
     syncFromHash();
     return () => window.removeEventListener('hashchange', syncFromHash);
   }, [adminAccess, authSession?.user?.id]);
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has('googleError')) return;
+    url.searchParams.delete('googleError');
+    window.history.replaceState(window.history.state, '', url);
+  }, []);
   useEffect(() => {
     if (!window.history.state) window.history.replaceState({ page, checkoutMode }, '');
     const onPopState = (event) => {
@@ -913,6 +923,21 @@ export default function App() {
       setLoginBusy(false);
     }
   };
+  const handleGoogleLogin = async () => {
+    setLoginError('');
+    setLoginBusy(true);
+    try {
+      const origin = window.location.origin;
+      await authClient.signIn.social({
+        provider: 'google',
+        callbackURL: `${origin}/#admin`,
+        errorCallbackURL: `${origin}/?googleError=1`,
+      });
+    } catch (error) {
+      setLoginError(error.message || 'Login Google tidak dapat dimulai. Coba lagi.');
+      setLoginBusy(false);
+    }
+  };
   const handleAdminLogout = async () => {
     await authClient.signOut();
     setAdminAccess(false);
@@ -1239,6 +1264,9 @@ export default function App() {
         <span className="bookmark-tab bookmark-tab-login" aria-hidden="true" />
         <button className="login-back" type="button">LOCUSZ CONTROL CENTER</button>
         <p className="login-intro">Masuk menggunakan akun administrator untuk mengelola toko.</p>
+        <button type="button" className="google-login-btn" onClick={handleGoogleLogin} disabled={loginBusy || authPending}><GoogleIcon className="google-login-icon" /> Masuk dengan Google</button>
+        <div className="login-divider" aria-hidden="true"><span>atau pakai email</span></div>
+        {!loginError && !authPending && authSession?.user && !adminAccess && <p className="login-error" role="alert">Akun {authSession.user.email} belum terdaftar sebagai administrator. <button type="button" className="login-error-link" onClick={handleAdminLogout}>Keluar</button></p>}
         <form className="admin-login-form" onSubmit={handleAdminLogin}>
           <label htmlFor="admin-email">Email administrator</label>
           <input id="admin-email" type="email" autoComplete="username" value={loginEmail} onChange={(event) => setLoginEmail(event.target.value)} placeholder="admin@example.com" required />

@@ -2997,6 +2997,22 @@ body {
   color: #a33353;
 }
 .login-footnote { margin-top: 20px; color: #9a7cab; }
+.google-login-btn {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  width: 100%; padding: 13px 16px;
+  border: 1.5px solid #e8d2f6; border-radius: 14px;
+  background: var(--surface-solid); color: #6f4a9c;
+  font: 800 13px 'Baloo 2', cursive; cursor: pointer;
+  box-shadow: 0 3px 0 #f1e2fb;
+  transition: filter .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.google-login-btn:hover:not(:disabled) { filter: brightness(1.02); transform: translateY(-1px); }
+.google-login-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #f1e2fb; }
+.google-login-btn:disabled { opacity: .65; cursor: wait; }
+.google-login-icon { width: 18px; height: 18px; flex: none; }
+.login-divider { display: flex; align-items: center; gap: 10px; margin: 16px 0 4px; color: #ad93c0; font-size: 11px; font-weight: 800; }
+.login-divider::before, .login-divider::after { content: ""; flex: 1; height: 1px; background: #eddaf8; }
+.login-error-link { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 
 @media (max-width: 520px) {
   .login-card { padding: 22px 18px 22px 40px; border-radius: 22px; }
@@ -3049,6 +3065,12 @@ body {
   box-shadow: 0 4px 0 #241a33, 0 10px 20px rgba(0, 0, 0, .32);
 }
 [data-theme="dark"] .login-footnote { color: #c2a9df; }
+[data-theme="dark"] .google-login-btn {
+  border-color: #5a3f73; background: #3a2a4d; color: #f0c9ff;
+  box-shadow: 0 3px 0 #241a33;
+}
+[data-theme="dark"] .login-divider { color: #a98cc9; }
+[data-theme="dark"] .login-divider::before, [data-theme="dark"] .login-divider::after { background: #5a3f73; }
 [data-theme="dark"] .bookmark-tab-login { filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .4)); }
 
 /* Reveal from bottom: ensure hidden initially and transition wins over component transitions */
