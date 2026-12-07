@@ -3714,11 +3714,11 @@ body {
 /* A sun by day, a moon at night. */
 .hero-intro-sky {
   position: absolute;
-  top: 50%;
+  top: 60px;
   right: 34px;
   width: 118px;
   height: 118px;
-  translate: 0 -50%;
+  translate: none;
   display: grid;
   place-items: center;
 }
