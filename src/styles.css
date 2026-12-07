@@ -4246,3 +4246,27 @@ body {
     font-size: 10px;
   }
 }
+
+
+/* Keep personalization menu items in one consistent horizontal alignment,
+   overriding the generic mobile admin-detail stacking rule. */
+.admin-detail-content.personalization-wide-list .personalization-accordion-trigger {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  text-align: left;
+}
+.admin-detail-content.personalization-wide-list .personalization-accordion-trigger .admin-detail-heading {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+}
+.admin-detail-content.personalization-wide-list .personalization-accordion-trigger .admin-account-avatar,
+.admin-detail-content.personalization-wide-list .personalization-accordion-trigger .admin-detail-icon {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  margin: 0;
+}
