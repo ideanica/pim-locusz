@@ -786,7 +786,7 @@ export default function App() {
     { id: 'suppliers', label: 'Supplier', Icon: MoreCategoryIcon, count: suppliers.length },
     { id: 'rekap', label: 'Rekap pesanan', Icon: ListIcon, count: rekapOrders.length },
     { id: 'paymentProofs', label: 'Cek bukti', Icon: ListIcon, count: paymentProofs.length },
-    { id: 'account', label: 'Akun & Personalisasi', Icon: GearIcon },
+    { id: 'account', label: 'Personalisasi', Icon: GearIcon },
   ];
   const closeAdminMenu = () => setShowAdminMenu(false);
   const productName = (id) => products.find((p) => String(p.id) === String(id))?.name || `Produk #${id}`;
@@ -974,7 +974,7 @@ export default function App() {
   };
   const storeGreeting = (() => {
     if (homeGreetingMode !== 'auto') return homeGreeting || 'Selamat datang di Locuzs 👋';
-    const hour = new Date().getHours();
+    const hour = Number(new Intl.DateTimeFormat('en-US', { hour: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Jakarta' }).format(new Date()));
     const salutation = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam';
     return `${salutation}, selamat datang di Locuzs 👋`;
   })();
