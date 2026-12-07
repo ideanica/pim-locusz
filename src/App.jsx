@@ -236,6 +236,11 @@ export default function App() {
   const [orderWhatsApp, setOrderWhatsApp] = useState('6281234567890');
   const [qrisImage, setQrisImage] = useState('');
   const [orderGreeting, setOrderGreeting] = useState('Halo Locuzs! Saya ingin konfirmasi pesanan:');
+  const [homeGreeting, setHomeGreeting] = useState('Selamat datang di Locuzs 👋');
+  const [homeGreetingMode, setHomeGreetingMode] = useState('auto');
+  const [homeGreetingDescription, setHomeGreetingDescription] = useState('Akun premium & produk digital, dari game sampai pulsa. Bayar lewat QRIS, langsung diproses admin.');
+  const [personalizationEditing, setPersonalizationEditing] = useState(false);
+  const [personalizationDraft, setPersonalizationDraft] = useState({ homeGreetingMode: 'auto', homeGreeting: 'Selamat datang di Locuzs 👋', homeGreetingDescription: 'Akun premium & produk digital, dari game sampai pulsa. Bayar lewat QRIS, langsung diproses admin.' });
   const [dataLoading, setDataLoading] = useState(true);
   const [productSaving, setProductSaving] = useState(false);
   const [slideSaving, setSlideSaving] = useState(false);
@@ -426,6 +431,9 @@ export default function App() {
         setOrderWhatsApp(settingsResult.settings.orderWhatsApp || '6281234567890');
         setQrisImage(settingsResult.settings.qrisImage || '');
         setOrderGreeting(settingsResult.settings.orderGreeting || 'Halo Locuzs! Saya ingin konfirmasi pesanan:');
+        setHomeGreeting(settingsResult.settings.homeGreeting || 'Selamat datang di Locuzs 👋');
+        setHomeGreetingMode(settingsResult.settings.homeGreetingMode || 'auto');
+        setHomeGreetingDescription(settingsResult.settings.homeGreetingDescription || 'Akun premium & produk digital, dari game sampai pulsa. Bayar lewat QRIS, langsung diproses admin.');
       }
     }).finally(() => {
       if (active) setDataLoading(false);
@@ -713,6 +721,22 @@ export default function App() {
       setSettingsSaving(false);
     }
   };
+  const savePersonalization = async () => {
+    setSettingsSaving(true);
+    try {
+      const response = await fetch('/api/settings', { method: 'PATCH', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(personalizationDraft) });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message || 'Personalisasi gagal disimpan.');
+      if (result.settings) {
+        setHomeGreeting(result.settings.homeGreeting || 'Selamat datang di Locuzs 👋');
+        setHomeGreetingMode(result.settings.homeGreetingMode || 'auto');
+        setHomeGreetingDescription(result.settings.homeGreetingDescription || '');
+      }
+      setPersonalizationEditing(false);
+      setToast('Personalisasi greeting tersimpan');
+    } catch (error) { setToast(error.message || 'Personalisasi gagal disimpan.'); }
+    finally { setSettingsSaving(false); }
+  };
   const savePaymentSettings = async (draft = { orderWhatsApp, qrisImage, orderGreeting }) => {
     setSettingsSaving(true);
     try {
@@ -759,11 +783,10 @@ export default function App() {
     { id: 'categories', label: 'Kelola kategori', Icon: GridIcon, count: Object.values(categoryVisibility || {}).filter((value) => value !== false).length },
     { id: 'slides', label: 'Carousel banner', Icon: ColumnsIcon, count: slides.length },
     { id: 'testimonials', label: 'Testimoni', Icon: HeartIcon, count: adminTestimonials.length },
-    { id: 'payment', label: 'Pembayaran & Pesanan', Icon: WalletIcon },
     { id: 'suppliers', label: 'Supplier', Icon: MoreCategoryIcon, count: suppliers.length },
     { id: 'rekap', label: 'Rekap pesanan', Icon: ListIcon, count: rekapOrders.length },
     { id: 'paymentProofs', label: 'Cek bukti', Icon: ListIcon, count: paymentProofs.length },
-    { id: 'account', label: 'Akun dan Personalisasi', Icon: GearIcon },
+    { id: 'account', label: 'Akun & Personalisasi', Icon: GearIcon },
   ];
   const closeAdminMenu = () => setShowAdminMenu(false);
   const productName = (id) => products.find((p) => String(p.id) === String(id))?.name || `Produk #${id}`;
@@ -949,6 +972,12 @@ export default function App() {
     XLSX.utils.book_append_sheet(wb, ws, 'Rekap Pesanan');
     XLSX.writeFile(wb, 'rekap-pesanan.xlsx');
   };
+  const storeGreeting = (() => {
+    if (homeGreetingMode !== 'auto') return homeGreeting || 'Selamat datang di Locuzs 👋';
+    const hour = new Date().getHours();
+    const salutation = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam';
+    return `${salutation}, selamat datang di Locuzs 👋`;
+  })();
   const adminGreeting = (() => {
     const hour = new Date().getHours();
     const salutation = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam';
@@ -1282,8 +1311,8 @@ export default function App() {
         <div className="hero-shell">
           <div className="carousel-stage">{slides.map((item,index) => { const position = index === slide ? 'active' : index === (slide+1)%slides.length ? 'right' : 'left'; return <article key={index} className={`hero-card ${item.tone} ${position}`} aria-hidden={index !== slide}><img className="hero-art" src={getImageSrc(item.image)} alt="Banner promo" /></article>;})}</div>
           <div className="hero-intro" aria-label="Tentang Locuzs">
-            <h2>Selamat datang di Locuzs 👋</h2>
-            <p>Akun premium &amp; produk digital, dari game sampai pulsa. Bayar lewat QRIS, langsung diproses admin.</p>
+            <h2>{storeGreeting}</h2>
+            <p>{homeGreetingDescription}</p>
             <span className="hero-intro-art" aria-hidden="true">
               <span className="intro-art-dots" />
               <span className={`hero-intro-sky ${theme === 'dark' ? 'is-moon' : 'is-sun'}`}>
@@ -1643,7 +1672,8 @@ export default function App() {
     </section>
   </div>}
 </div>}
-{adminTab==='payment' && <div className="admin-content admin-detail-content">
+{adminTab==='account' && <div className="admin-content admin-detail-content">
+
   <article className="admin-detail-card">
     <div className="admin-detail-head">
       <span className="admin-detail-icon"><WalletIcon /></span>
@@ -1689,9 +1719,7 @@ export default function App() {
       </div>
     </section>
   </div>}
-</div>}
 
-{adminTab==='account' && <div className="admin-content admin-detail-content">
   <article className="admin-detail-card">
     <div className="admin-detail-head">
       <span className="admin-account-avatar">{(accountName || accountEmail || 'A').trim().charAt(0).toUpperCase()}</span>
@@ -1710,6 +1738,38 @@ export default function App() {
     </div>
     <p className="admin-detail-note">Detail akun hanya ditampilkan sebagai ringkasan. Klik Edit akun bila ingin mengganti nama, email, atau password.</p>
   </article>
+
+
+  <article className="admin-detail-card">
+    <div className="admin-detail-head">
+      <span className="admin-detail-icon"><GearIcon /></span>
+      <div className="admin-detail-heading">
+        <span className="heading-kicker">PERSONALISASI TOKO</span>
+        <h2>Greeting di bawah banner</h2>
+        <p>Atur sapaan otomatis berdasarkan waktu atau gunakan teks manual, termasuk deskripsinya.</p>
+      </div>
+      <button type="button" className="admin-add" onClick={()=>{ setPersonalizationDraft({ homeGreetingMode, homeGreeting, homeGreetingDescription }); setPersonalizationEditing(true); }}>Edit greeting</button>
+    </div>
+    <div className="admin-detail-grid">
+      <div><span>Mode sapaan</span><b>{homeGreetingMode === 'auto' ? 'Otomatis berdasarkan waktu' : 'Manual'}</b></div>
+      <div><span>Judul greeting</span><b>{homeGreetingMode === 'auto' ? 'Selamat pagi/siang/sore/malam, selamat datang di Locuzs 👋' : homeGreeting}</b></div>
+      <div><span>Deskripsi</span><b>{homeGreetingDescription || '-'}</b></div>
+    </div>
+  </article>
+  {personalizationEditing && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setPersonalizationEditing(false); }}>
+    <section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-personalization-title">
+      <button className="modal-close" onClick={()=>setPersonalizationEditing(false)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon" /></button>
+      <div className="admin-editor">
+        <div className="admin-list-head"><h2 id="admin-personalization-title">Personalisasi greeting</h2><button type="button" onClick={()=>setPersonalizationEditing(false)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon" /></button></div>
+        <label>Mode sapaan<select value={personalizationDraft.homeGreetingMode} onChange={(event)=>setPersonalizationDraft({...personalizationDraft,homeGreetingMode:event.target.value})}><option value="auto">Otomatis berdasarkan waktu</option><option value="manual">Tulis manual</option></select></label>
+        {personalizationDraft.homeGreetingMode === 'manual' && <label>Judul greeting<textarea value={personalizationDraft.homeGreeting} onChange={(event)=>setPersonalizationDraft({...personalizationDraft,homeGreeting:event.target.value})} rows={2} placeholder="Contoh: Hai, selamat datang di Locuzs! 👋" /></label>}
+        <label>Deskripsi greeting<textarea value={personalizationDraft.homeGreetingDescription} onChange={(event)=>setPersonalizationDraft({...personalizationDraft,homeGreetingDescription:event.target.value})} rows={3} placeholder="Tulis deskripsi singkat toko..." /></label>
+        <p className="admin-help">Mode otomatis menampilkan Selamat pagi, siang, sore, atau malam mengikuti waktu WIB pengunjung.</p>
+        <button type="button" className="primary-action" onClick={savePersonalization} disabled={settingsSaving}>{settingsSaving ? 'Menyimpan...' : 'Simpan personalisasi'}</button>
+        <button type="button" className="admin-cancel" onClick={()=>setPersonalizationEditing(false)}>Batal</button>
+      </div>
+    </section>
+  </div>}
 
   <article className="admin-detail-card">
     <div className="admin-detail-head">
