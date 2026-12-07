@@ -1842,7 +1842,7 @@ export default function App() {
         <button type="button" className="admin-cancel" onClick={()=>setInviteModal(null)}>Selesai</button>
       </> : <>
         <p className="admin-detail-note">Customer akan membuka halaman form testimoni khusus. Mereka tidak melihat akun atau panel admin.</p>
-        <label>Masa berlaku<select value={inviteModal.expiresInDays} onChange={(event)=>setInviteModal({...inviteModal,expiresInDays:Number(event.target.value)})}><option value={7}>7 hari</option><option value={14}>14 hari</option><option value={30}>30 hari</option><option value={90}>90 hari</option></select></label>
+        <label>Masa berlaku<AdminDropdown value={inviteModal.expiresInDays} options={[{value:7,label:'7 hari'},{value:14,label:'14 hari'},{value:30,label:'30 hari'},{value:90,label:'90 hari'}]} onChange={(value)=>setInviteModal({...inviteModal,expiresInDays:Number(value)})} placeholder="Pilih masa berlaku" /></label>
         <button type="button" className="primary-action" onClick={createInvite} disabled={inviteSaving}>{inviteSaving ? 'Membuat link...' : 'Buat link testimoni'}</button>
         <button type="button" className="admin-cancel" onClick={()=>setInviteModal(null)}>Batal</button>
       </>}
