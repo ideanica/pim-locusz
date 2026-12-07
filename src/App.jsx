@@ -9,7 +9,7 @@ import cloudBottomRightImg from './assets/cloud-bottom-right.webp';
 import { ShopArt } from './illustrations';
 import TestimonialReviewPage from './TestimonialReviewPage.jsx';
 import { prepareTestimonialPhoto } from './lib/photo.js';
-import { CartIcon, ChevronIcon, GreetingMoon, GreetingSun, SunIcon, GridIcon, HeartIcon, ListIcon, MoonIcon, SearchIcon, SparkleFour, StarFive, CategoryAllIcon, GamepadIcon, PhoneCreditIcon, StreamingIcon, EducationIcon, EditingIcon, DesignIcon, MusicIcon, WalletIcon, MoreCategoryIcon, GearIcon, ArrowRightIcon, ArrowLeftIcon, ExternalLinkIcon, WhatsAppIcon, XIcon, PlusIcon, MinusIcon, CloseIcon, SidebarIcon, ColumnsIcon, DownloadIcon, GoogleIcon } from './icons';
+import { CartIcon, ChevronIcon, GreetingMoon, GreetingSun, SunIcon, GridIcon, HeartIcon, ListIcon, MoonIcon, SearchIcon, SparkleFour, StarFive, CategoryAllIcon, GamepadIcon, PhoneCreditIcon, StreamingIcon, EducationIcon, EditingIcon, DesignIcon, MusicIcon, WalletIcon, MoreCategoryIcon, GearIcon, ArrowRightIcon, ArrowLeftIcon, ExternalLinkIcon, WhatsAppIcon, XIcon, PlusIcon, MinusIcon, CloseIcon, SidebarIcon, ColumnsIcon, DownloadIcon, GoogleIcon, AlertIcon } from './icons';
 
 const getImageSrc = (url) => {
   if (!url) return '';
@@ -1266,13 +1266,12 @@ export default function App() {
     {page === 'cara-order' && <section className="guide-page flow-page">
       <div className="page-heading guide-page-heading">
         <span className="heading-kicker">SHOPPING GUIDE</span>
-        <h1>Cara order di Locuzs Store <span><SparkleFour color="currentColor" outline="currentColor" className="inline-sparkle-icon" /></span></h1>
-        <p>Belanja di Locuzs Store hanya butuh tiga langkah singkat. Mulai dari memilih paket yang paling pas, menyelesaikan pembayaran lewat QRIS, sampai akunmu siap dipakai — seluruh alurnya kami jelaskan di bawah ini.</p>
+        <h1>Cara Order</h1>
+        <p>Cara order di Locuzs Store</p>
       </div>
       <div className="guide-page-card">
         <div className="guide-page-card-head">
           <span className="heading-kicker">LANGKAH PEMBELIAN</span>
-          <h2>Dari pilih paket sampai akun siap dipakai</h2>
         </div>
         <ol className="guide-steps guide-page-steps">
           <li><span>01</span><div><b>Pilih layanan dan paket</b><p>Buka pricelist, telusuri layanan yang kamu butuhkan, lalu ketuk paket dengan durasi yang paling sesuai. Kamu bisa menambahkan lebih dari satu paket ke keranjang sebelum melanjutkan ke checkout.</p></div></li>
@@ -1286,28 +1285,31 @@ export default function App() {
     {page === 'syarat' && <section className="terms-page flow-page">
       <div className="page-heading terms-page-heading">
         <span className="heading-kicker">TERMS &amp; CONDITIONS</span>
-        <h1>Syarat &amp; Ketentuan <span><SparkleFour color="currentColor" outline="currentColor" className="inline-sparkle-icon" /></span></h1>
-        <p>TnC Locuzs Store 🧚</p>
+        <h1>Syarat &amp; Ketentuan</h1>
+        <p>Ketentuan yang berlaku untuk setiap pesanan di Locuzs Store.</p>
       </div>
       <div className="terms-page-body">
         <ol className="terms-numbered-list">
-          <li><p>Semua orderan dikerjakan sesuai urutan orderan. <b>MOHON BERSABAR</b></p></li>
-          <li><p>Payment wajib dilakukan di awal, dan customer wajib memberikan bukti transfer yang jelas.</p></li>
-          <li><p>Aplikasi durasi 1 bulan tidak selalu full sebulan, melainkan 25–30 hari dianggap sebulan.</p></li>
-          <li><p>No rush order, proses 10–30 menit.</p></li>
-          <li><p>Estimasi garansi 3x24, kalau massal 7x24.</p></li>
-          <li><p>Harus bersedia mengikuti SNK yang berlaku.</p></li>
+          <li><p>Pesanan diproses sesuai urutan yang masuk. Saat antrean sedang ramai, mohon bersabar — kami tidak melompati antrean untuk siapa pun.</p></li>
+          <li><p>Pembayaran dilakukan penuh di awal sebelum pesanan diproses. Kirimkan bukti transfer yang jelas dan terbaca kepada admin agar pesananmu langsung dicatat.</p></li>
+          <li><p>Masa aktif paket 1 bulan tidak selalu genap 30 hari. Pemakaian 25–30 hari sudah dihitung sebagai satu bulan penuh.</p></li>
+          <li><p>Kami tidak menerima rush order. Waktu pengerjaan normal berkisar 10–30 menit setelah pembayaran dikonfirmasi, tergantung antrean dan ketersediaan stok.</p></li>
+          <li><p>Garansi standar berlaku 3×24 jam sejak akun diterima, sedangkan pembelian massal 7×24 jam. Masa garansi mengikuti jenis paket yang kamu pilih.</p></li>
+          <li><p>Dengan melakukan pemesanan, kamu dianggap telah membaca, memahami, dan menyetujui seluruh syarat dan ketentuan yang berlaku di Locuzs Store.</p></li>
         </ol>
-        <aside className="terms-warning-card" role="note" aria-label="Catatan penting">
-          <span className="terms-warning-badge" aria-hidden="true">⚠️</span>
-          <div className="terms-warning-copy">
-            <span className="heading-kicker">CATATAN PENTING</span>
-            <h2>Perhatikan sebelum order</h2>
-            <ul>
-              <li><span>⚠️</span><p><b>Login wajib 1x24</b> setelah akun diterima.</p></li>
-              <li><span>⚠️</span><p><b>No SS no garansi.</b> Klaim garansi wajib disertai screenshot.</p></li>
-            </ul>
+        <aside className="terms-warning-card" role="note" aria-label="Catatan penting sebelum order">
+          <div className="terms-warning-head">
+            <span className="terms-warning-badge" aria-hidden="true"><AlertIcon /></span>
+            <div className="terms-warning-copy">
+              <span className="heading-kicker">CATATAN PENTING</span>
+              <h2>Perhatikan sebelum order</h2>
+              <p>Supaya pesanan dan garansimu tetap aman, pastikan dua hal berikut kamu penuhi.</p>
+            </div>
           </div>
+          <ul className="terms-warning-list">
+            <li><span className="terms-warning-mark" aria-hidden="true">1</span><div><b>Login wajib 1×24 jam</b><p>Segera masuk ke akun setelah detailnya kamu terima. Akun yang tidak login dalam 24 jam dianggap sudah diterima.</p></div></li>
+            <li><span className="terms-warning-mark" aria-hidden="true">2</span><div><b>No screenshot, no garansi</b><p>Setiap kendala wajib disertai screenshot akun dan bukti pesanan. Tanpa bukti tersebut, klaim garansi tidak dapat kami proses.</p></div></li>
+          </ul>
         </aside>
         <section className="terms-faq" aria-label="Pertanyaan yang sering diajukan">
           <div className="terms-faq-heading">
@@ -1317,27 +1319,27 @@ export default function App() {
           </div>
           <details className="terms-faq-item">
             <summary><span className="terms-faq-index">01</span><b>Cara pemesanan</b><ChevronIcon className="terms-faq-arrow" /></summary>
-            <div className="terms-faq-answer"><p>1. Pilih layanan dan paket di pricelist, lalu chat admin lewat WhatsApp.</p><p>2. Pesanan dianggap sah setelah pembayaran via QRIS dan bukti bayar dikirim ke admin.</p><p>3. Akun atau layanan dikirim setelah pembayaran dikonfirmasi. Waktu proses menyesuaikan stok dan jam operasional.</p></div>
+            <div className="terms-faq-answer"><p>1. Pilih layanan dan paket di pricelist, lalu hubungi admin lewat WhatsApp untuk mengonfirmasi ketersediaan.</p><p>2. Pesanan dianggap sah setelah pembayaran via QRIS diterima dan bukti bayar dikirim ke admin.</p><p>3. Akun atau layanan dikirim setelah pembayaran dikonfirmasi. Waktu proses menyesuaikan antrean, stok, dan jam operasional.</p></div>
           </details>
           <details className="terms-faq-item">
             <summary><span className="terms-faq-index">02</span><b>Harga &amp; pembayaran</b><ChevronIcon className="terms-faq-arrow" /></summary>
-            <div className="terms-faq-answer"><p>Harga yang berlaku adalah harga saat pesanan dibuat. Harga dapat berubah sewaktu-waktu tanpa pemberitahuan. Pembayaran dilakukan melalui QRIS.</p></div>
+            <div className="terms-faq-answer"><p>Harga yang berlaku adalah harga pada saat pesanan dibuat. Harga dapat berubah sewaktu-waktu tanpa pemberitahuan sebelumnya, dan seluruh pembayaran dilakukan melalui QRIS.</p></div>
           </details>
           <details className="terms-faq-item">
             <summary><span className="terms-faq-index">03</span><b>Jenis akun</b><ChevronIcon className="terms-faq-arrow" /></summary>
-            <div className="terms-faq-answer"><p>Akun <b>Sharing</b> dipakai bersama pengguna lain, jadi jangan mengubah password, email, atau profil akun. Akun <b>Private</b> hanya untuk kamu dan boleh digunakan sesuai durasi paket.</p></div>
+            <div className="terms-faq-answer"><p>Akun <b>Sharing</b> digunakan bersama pengguna lain, jadi jangan mengubah password, email, atau profil akun. Akun <b>Private</b> hanya untukmu dan boleh dipakai sesuai durasi paket yang dibeli.</p></div>
           </details>
           <details className="terms-faq-item">
             <summary><span className="terms-faq-index">04</span><b>Garansi &amp; kendala akun</b><ChevronIcon className="terms-faq-arrow" /></summary>
-            <div className="terms-faq-answer"><p>Garansi mengikuti masa aktif dan jenis paket yang dibeli. Jika akun bermasalah selama masa garansi, hubungi admin dengan menyertakan bukti dan detail pesanan. Garansi tidak berlaku jika akun diubah, dipindahtangankan, atau dipakai melanggar aturan platform.</p></div>
+            <div className="terms-faq-answer"><p>Masa garansi mengikuti jenis paket dan masa aktif yang dibeli. Jika akun bermasalah selama masa garansi, hubungi admin dengan menyertakan bukti serta detail pesanan. Garansi tidak berlaku bila akun diubah, dipindahtangankan, atau digunakan melanggar aturan platform.</p></div>
           </details>
           <details className="terms-faq-item">
             <summary><span className="terms-faq-index">05</span><b>Refund &amp; pembatalan</b><ChevronIcon className="terms-faq-arrow" /></summary>
-            <div className="terms-faq-answer"><p>Pesanan yang sudah dikirim tidak dapat dibatalkan atau di-refund, kecuali terjadi kesalahan dari pihak kami. Pengajuan refund wajib disertai bukti.</p></div>
+            <div className="terms-faq-answer"><p>Pesanan yang sudah dikirim tidak dapat dibatalkan atau di-refund, kecuali terjadi kesalahan dari pihak kami. Pengajuan refund wajib disertai bukti yang jelas.</p></div>
           </details>
           <details className="terms-faq-item">
             <summary><span className="terms-faq-index">06</span><b>Tanggung jawab pembeli</b><ChevronIcon className="terms-faq-arrow" /></summary>
-            <div className="terms-faq-answer"><p>Pembeli bertanggung jawab atas penggunaan akun yang dibeli dan wajib mengikuti aturan masing-masing platform. Locuzs Store tidak bertanggung jawab atas penyalahgunaan akun setelah pesanan diterima.</p></div>
+            <div className="terms-faq-answer"><p>Pembeli bertanggung jawab penuh atas penggunaan akun yang dibeli dan wajib mengikuti aturan masing-masing platform. Locuzs Store tidak bertanggung jawab atas penyalahgunaan akun setelah pesanan diterima.</p></div>
           </details>
         </section>
       </div>
