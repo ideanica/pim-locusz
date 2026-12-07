@@ -990,7 +990,7 @@ export default function App() {
       item: String(product.name || '-'),
       version: String(product.variant || '-'),
       qty: String(product.qty ?? 0),
-      price: rupiah(product.price * product.qty),
+      price: rupiah(product.price * product.qty).replace(/\u00a0/g, ' '),
     }));
     const widths = {
       item: Math.max('Items'.length, ...rows.map((row) => row.item.length)),
@@ -998,7 +998,7 @@ export default function App() {
       qty: Math.max('Qty'.length, ...rows.map((row) => row.qty.length)),
       price: Math.max('Price'.length, ...rows.map((row) => row.price.length)),
     };
-    const tableWidth = widths.item + widths.version + widths.qty + widths.price + 9;
+    const tableWidth = widths.item + widths.version + widths.qty + widths.price + 6;
     const formatRow = (item, version, qty, price) =>
       `${item.padEnd(widths.item)}  ${version.padEnd(widths.version)}  ${qty.padStart(widths.qty)}  ${price.padStart(widths.price)}`;
     const table = [
@@ -1007,7 +1007,7 @@ export default function App() {
       ...rows.map((row) => formatRow(row.item, row.version, row.qty, row.price)),
       '-'.repeat(tableWidth),
       formatRow('Total', '', '', rupiah(total)),
-    ].join('\\n');
+    ].join('\n');
     const timestamp = new Intl.DateTimeFormat('id-ID', {
       dateStyle: 'long',
       timeStyle: 'short',
