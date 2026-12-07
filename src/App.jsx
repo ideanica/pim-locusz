@@ -1676,9 +1676,23 @@ export default function App() {
 {adminTab==='account' && <div className="admin-content admin-detail-content personalization-wide-list">
 
   <article className="admin-detail-card personalization-accordion-card">
+  <button type="button" className="admin-detail-head personalization-accordion-trigger" aria-expanded={expandedPersonalizationSection === 'account'} onClick={()=>setExpandedPersonalizationSection(expandedPersonalizationSection === 'account' ? '' : 'account')}>
+    <span className="admin-account-avatar">{(accountName || accountEmail || 'A').trim().charAt(0).toUpperCase()}</span>
+    <div className="admin-detail-heading"><h2>Account</h2></div>
+    <span className={"personalization-accordion-chevron " + (expandedPersonalizationSection === 'account' ? "is-open" : "")}><ChevronIcon /></span>
+  </button>
+  {expandedPersonalizationSection === 'account' && <div className="personalization-accordion-body">
+  <button type="button" className="admin-add personalization-edit-action" onClick={()=>setAccountEditing(true)}>Edit akun</button>
+  <div className="admin-detail-grid">
+    <div><span>Nama tampilan</span><b>{accountName || '-'}</b></div><div><span>Email login</span><b>{accountEmail || '-'}</b></div><div><span>Peran</span><b>Administrator</b><small>Akses penuh ke panel admin</small></div><div><span>Keamanan</span><b>Password aktif</b><small>Ganti lewat tombol Edit akun</small></div>
+  </div>
+  <p className="admin-detail-note">Detail akun hanya ditampilkan sebagai ringkasan. Klik Edit akun bila ingin mengganti nama, email, atau password.</p></div>}
+</article>
+
+  <article className="admin-detail-card personalization-accordion-card">
   <button type="button" className="admin-detail-head personalization-accordion-trigger" aria-expanded={expandedPersonalizationSection === 'payment'} onClick={()=>setExpandedPersonalizationSection(expandedPersonalizationSection === 'payment' ? '' : 'payment')}>
     <span className="admin-detail-icon"><WalletIcon /></span>
-    <div className="admin-detail-heading"><span className="heading-kicker">PEMBAYARAN & PESANAN</span><h2>QRIS & WhatsApp Penerima Pesanan</h2><p>Atur gambar QRIS, nomor WhatsApp penerima pesanan, dan teks ucapan yang dikirim pelanggan.</p></div>
+    <div className="admin-detail-heading"><h2>Pembayaran & Pesanan</h2></div>
     <span className={"personalization-accordion-chevron " + (expandedPersonalizationSection === 'payment' ? "is-open" : "")}><ChevronIcon /></span>
   </button>
   {expandedPersonalizationSection === 'payment' && <div className="personalization-accordion-body">
@@ -1707,25 +1721,13 @@ export default function App() {
     </section>
   </div>}
 
-  <article className="admin-detail-card personalization-accordion-card">
-  <button type="button" className="admin-detail-head personalization-accordion-trigger" aria-expanded={expandedPersonalizationSection === 'account'} onClick={()=>setExpandedPersonalizationSection(expandedPersonalizationSection === 'account' ? '' : 'account')}>
-    <span className="admin-account-avatar">{(accountName || accountEmail || 'A').trim().charAt(0).toUpperCase()}</span>
-    <div className="admin-detail-heading"><span className="heading-kicker">AKUN ADMINISTRATOR</span><h2>{accountName || 'Administrator'}</h2><p>{accountEmail || '-'}</p></div>
-    <span className={"personalization-accordion-chevron " + (expandedPersonalizationSection === 'account' ? "is-open" : "")}><ChevronIcon /></span>
-  </button>
-  {expandedPersonalizationSection === 'account' && <div className="personalization-accordion-body">
-  <button type="button" className="admin-add personalization-edit-action" onClick={()=>setAccountEditing(true)}>Edit akun</button>
-  <div className="admin-detail-grid">
-    <div><span>Nama tampilan</span><b>{accountName || '-'}</b></div><div><span>Email login</span><b>{accountEmail || '-'}</b></div><div><span>Peran</span><b>Administrator</b><small>Akses penuh ke panel admin</small></div><div><span>Keamanan</span><b>Password aktif</b><small>Ganti lewat tombol Edit akun</small></div>
-  </div>
-  <p className="admin-detail-note">Detail akun hanya ditampilkan sebagai ringkasan. Klik Edit akun bila ingin mengganti nama, email, atau password.</p></div>}
-</article>
+
 
 
   <article className="admin-detail-card personalization-accordion-card">
   <button type="button" className="admin-detail-head personalization-accordion-trigger" aria-expanded={expandedPersonalizationSection === 'greeting'} onClick={()=>setExpandedPersonalizationSection(expandedPersonalizationSection === 'greeting' ? '' : 'greeting')}>
     <span className="admin-detail-icon"><GearIcon /></span>
-    <div className="admin-detail-heading"><span className="heading-kicker">PERSONALISASI TOKO</span><h2>Greeting di bawah banner</h2><p>Atur sapaan otomatis berdasarkan waktu atau gunakan teks manual, termasuk deskripsinya.</p></div>
+    <div className="admin-detail-heading"><h2>Personalisasi Toko</h2></div>
     <span className={"personalization-accordion-chevron " + (expandedPersonalizationSection === 'greeting' ? "is-open" : "")}><ChevronIcon /></span>
   </button>
   {expandedPersonalizationSection === 'greeting' && <div className="personalization-accordion-body">
@@ -1750,7 +1752,7 @@ export default function App() {
   <article className="admin-detail-card personalization-accordion-card">
   <button type="button" className="admin-detail-head personalization-accordion-trigger" aria-expanded={expandedPersonalizationSection === 'contact'} onClick={()=>setExpandedPersonalizationSection(expandedPersonalizationSection === 'contact' ? '' : 'contact')}>
     <span className="admin-detail-icon"><WhatsAppIcon /></span>
-    <div className="admin-detail-heading"><span className="heading-kicker">KONTAK FOOTER</span><h2>Kontak & WhatsApp Footer</h2><p>Nomor ini dipakai untuk tombol kontak di footer.</p></div>
+    <div className="admin-detail-heading"><h2>Kontak Footer</h2></div>
     <span className={"personalization-accordion-chevron " + (expandedPersonalizationSection === 'contact' ? "is-open" : "")}><ChevronIcon /></span>
   </button>
   {expandedPersonalizationSection === 'contact' && <div className="personalization-accordion-body">
