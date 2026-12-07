@@ -1479,10 +1479,10 @@ export default function App() {
       <div className="admin-editor testimonial-admin-editor">
         <div className="admin-list-head"><h2 id="admin-testimonial-title">Edit testimoni</h2><button type="button" onClick={()=>setEditingTestimonial(null)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon" /></button></div>
         <label>Nama tampilan pelanggan<input maxLength={80} value={editingTestimonial.name} onChange={(event)=>setEditingTestimonial({...editingTestimonial,name:event.target.value})} placeholder="Contoh: N***a" /></label>
-        <label>Rating<select value={editingTestimonial.rating} onChange={(event)=>setEditingTestimonial({...editingTestimonial,rating:Number(event.target.value)})}>{[5,4,3,2,1].map((value)=><option key={value} value={value}>{value} dari 5 bintang</option>)}</select></label>
+        <label>Rating<AdminDropdown value={editingTestimonial.rating} options={[5,4,3,2,1].map((value)=>({value,label:`${value} dari 5 bintang`}))} onChange={(value)=>setEditingTestimonial({...editingTestimonial,rating:Number(value)})} placeholder="Pilih rating" /></label>
         <label>Isi testimoni<textarea rows={4} maxLength={300} value={editingTestimonial.message} onChange={(event)=>setEditingTestimonial({...editingTestimonial,message:event.target.value})} placeholder="Tulis ulasan pelanggan..." /></label>
         <small className="admin-help">{String(editingTestimonial.message || '').length}/300 karakter</small>
-        <label>Status publikasi<select value={editingTestimonial.status || 'approved'} onChange={(event)=>setEditingTestimonial({...editingTestimonial,status:event.target.value})}><option value="pending">Menunggu</option><option value="approved">Dipublikasikan</option><option value="rejected">Ditolak</option></select></label>
+        <label>Status publikasi<AdminDropdown value={editingTestimonial.status || 'approved'} options={[{value:'pending',label:'Menunggu'},{value:'approved',label:'Dipublikasikan'},{value:'rejected',label:'Ditolak'}]} onChange={(value)=>setEditingTestimonial({...editingTestimonial,status:value})} placeholder="Pilih status" /></label>
         <div className="testimonial-upload">
           <span className="testimonial-upload-label">Foto testimoni <small>Opsional</small></span>
           {editingTestimonial.photoPreview && <img className="testimonial-admin-preview" src={editingTestimonial.photoPreview} alt="Preview foto testimoni" />}
