@@ -986,28 +986,15 @@ export default function App() {
     if (!proofFile) return;
 
     const greeting = (orderGreeting || 'Halo Locuzs! Saya ingin konfirmasi pesanan:').trim();
-    const rows = cartItems.map((product) => ({
-      item: String(product.name || '-'),
-      version: String(product.variant || '-'),
-      qty: String(product.qty ?? 0),
-      price: rupiah(product.price * product.qty).replace(/\u00a0/g, ' '),
-    }));
-    const widths = {
-      item: Math.max('Items'.length, ...rows.map((row) => row.item.length)),
-      version: Math.max('Version'.length, ...rows.map((row) => row.version.length)),
-      qty: Math.max('Qty'.length, ...rows.map((row) => row.qty.length)),
-      price: Math.max('Price'.length, ...rows.map((row) => row.price.length)),
-    };
-    const tableWidth = widths.item + widths.version + widths.qty + widths.price + 6;
-    const formatRow = (item, version, qty, price) =>
-      `${item.padEnd(widths.item)}  ${version.padEnd(widths.version)}  ${qty.padStart(widths.qty)}  ${price.padStart(widths.price)}`;
-    const table = [
-      formatRow('Items', 'Version', 'Qty', 'Price'),
-      '-'.repeat(tableWidth),
-      ...rows.map((row) => formatRow(row.item, row.version, row.qty, row.price)),
-      '-'.repeat(tableWidth),
-      formatRow('Total', '', '', rupiah(total)),
-    ].join('\n');
+    const lineBreak = String.fromCharCode(10);
+    const cleanPrice = (value) => rupiah(value).replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+    const itemDetails = cartItems.flatMap((product, index) => [
+      `*${index + 1}. ${String(product.name || '-')}*`,
+      `Versi: ${String(product.variant || '-')}`,
+      `Qty: ${product.qty ?? 0}`,
+      `Harga: ${cleanPrice(product.price * product.qty)}`,
+      '',
+    ]);
     const timestamp = new Intl.DateTimeFormat('id-ID', {
       dateStyle: 'long',
       timeStyle: 'short',
@@ -1016,12 +1003,14 @@ export default function App() {
     const message = [
       greeting,
       '',
-      '```',
-      table,
-      '```',
+      '*RINCIAN PESANAN*',
       '',
-      `Pembayaran dilakukan melalui QRIS. Pesanan ini dikirim kepada admin pada ${timestamp} WIB.`,
-    ].join('\\n');
+      ...itemDetails,
+      `*TOTAL: ${cleanPrice(total)}*`,
+      '',
+      'Pembayaran dilakukan melalui QRIS.',
+      `Bukti pembayaran dan pesanan ini dikirim kepada admin pada ${timestamp} WIB.`,
+    ].join(lineBreak);
 
     const shareData = {
       files: [proofFile],
