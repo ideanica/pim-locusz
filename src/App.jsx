@@ -979,8 +979,10 @@ export default function App() {
   const goCart = () => { setPage('cart'); window.history.pushState({ page: 'cart', checkoutMode: 'choice' }, ''); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const goCheckout = () => { if (!cartItems.length) return; setCheckoutMode('choice'); setPage('checkout'); window.history.pushState({ page: 'checkout', checkoutMode: 'choice' }, ''); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const handleProofUpload = (e) => { const file=e.target.files?.[0]; if(!file)return; setProofFile(file); setProofPreview(URL.createObjectURL(file)); };
-  const sendOrderWhatsApp = (e) => { e.preventDefault(); if(!proofFile)return; const greeting=(orderGreeting || 'Halo Locuzs! Saya ingin konfirmasi pesanan:').trim(); const lines=[greeting,'',...cartItems.map(p=>`- ${p.name} x${p.qty} = ${rupiah(p.price*p.qty)}`),'',`Subtotal: ${rupiah(subtotal)}`,`TOTAL: ${rupiah(total)}`,'','Metode pembayaran: QRIS','Bukti pembayaran: (akan saya lampirkan di chat ini)']; const message=encodeURIComponent(lines.join('\\n')); window.open(`https://wa.me/${orderWhatsApp}?text=${message}`,'_blank','noopener,noreferrer'); };
-  const askAdminWhatsApp = () => { const lines=['Halo Admin Locuzs! Saya ingin bertanya mengenai pesanan ini:','',...cartItems.map(p=>`- ${p.name} (${p.variant}) x${p.qty} = ${rupiah(p.price*p.qty)}`),'',`Subtotal: ${rupiah(subtotal)}`,`Total: ${rupiah(total)}`,'','Apakah produk/paket tersebut masih tersedia? Saya juga ingin bertanya lebih lanjut sebelum melakukan checkout.']; const message=encodeURIComponent(lines.join('\\n')); window.open(`https://wa.me/${orderWhatsApp}?text=${message}`,'_blank','noopener,noreferrer'); };
+  const whatsappNumber = (value) => String(value || '').replace(/\D/g, '');
+  const whatsappUrl = (value) => `https://wa.me//${whatsappNumber(value)}`;
+  const sendOrderWhatsApp = (e) => { e.preventDefault(); if(!proofFile)return; const greeting=(orderGreeting || 'Halo Locuzs! Saya ingin konfirmasi pesanan:').trim(); const lines=[greeting,'',...cartItems.map(p=>`- ${p.name} x${p.qty} = ${rupiah(p.price*p.qty)}`),'',`Subtotal: ${rupiah(subtotal)}`,`TOTAL: ${rupiah(total)}`,'','Metode pembayaran: QRIS','Bukti pembayaran: (akan saya lampirkan di chat ini)']; const message=encodeURIComponent(lines.join('\\n')); window.open(`${whatsappUrl(orderWhatsApp)}?text=${message}`,'_blank','noopener,noreferrer'); };
+  const askAdminWhatsApp = () => { const lines=['Halo Admin Locuzs! Saya ingin bertanya mengenai pesanan ini:','',...cartItems.map(p=>`- ${p.name} (${p.variant}) x${p.qty} = ${rupiah(p.price*p.qty)}`),'',`Subtotal: ${rupiah(subtotal)}`,`Total: ${rupiah(total)}`,'','Apakah produk/paket tersebut masih tersedia? Saya juga ingin bertanya lebih lanjut sebelum melakukan checkout.']; const message=encodeURIComponent(lines.join('\\n')); window.open(`${whatsappUrl(orderWhatsApp)}?text=${message}`,'_blank','noopener,noreferrer'); };
 
   const refreshPublicTestimonials = async () => {
     try {
@@ -1247,7 +1249,7 @@ export default function App() {
         <div className="site-footer-contact">
           <div className="footer-contact-copy"><span className="footer-kicker">LET'S CONNECT</span><h2>Ada yang ingin ditanyakan?</h2><p>Hubungi admin untuk info produk, ketersediaan, atau bantuan pesanan.</p></div>
           <div className="footer-contact-row">
-            <a className="footer-contact-card is-whatsapp" href={`https://wa.me/${adminWhatsApp}?text=${encodeURIComponent('Halo Admin Locuzs! Saya ingin bertanya mengenai produk.')}`} target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp admin">
+            <a className="footer-contact-card is-whatsapp" href={`${whatsappUrl(adminWhatsApp)}?text=${encodeURIComponent('Halo Admin Locuzs! Saya ingin bertanya mengenai produk.')}`} target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp admin">
               <span className="footer-contact-icon"><WhatsAppIcon /></span><span className="footer-contact-meta"><b>WhatsApp</b><small>{whatsappHandle}</small></span>
             </a>
             <a className="footer-contact-card is-x" href={xUrl} target="_blank" rel="noopener noreferrer" aria-label="Kunjungi X (Twitter) Locuzs">
@@ -1563,7 +1565,7 @@ export default function App() {
       <div>
         <span>Nomor WhatsApp penerima pesanan</span>
         <b>{orderWhatsApp || '-'}</b>
-        <a href={`https://wa.me/${orderWhatsApp}`} target="_blank" rel="noopener noreferrer">Buka WhatsApp <ExternalLinkIcon className="inline-action-icon" /></a>
+        <a href={whatsappUrl(orderWhatsApp)} target="_blank" rel="noopener noreferrer">Buka WhatsApp <ExternalLinkIcon className="inline-action-icon" /></a>
       </div>
       <div>
         <span>Gambar QRIS</span>
@@ -1630,7 +1632,7 @@ export default function App() {
       <div>
         <span>Nomor WhatsApp footer</span>
         <b>{adminWhatsApp || '-'}</b>
-        <a href={`https://wa.me/${adminWhatsApp}`} target="_blank" rel="noopener noreferrer">Buka WhatsApp <ExternalLinkIcon className="inline-action-icon" /></a>
+        <a href={whatsappUrl(adminWhatsApp)} target="_blank" rel="noopener noreferrer">Buka WhatsApp <ExternalLinkIcon className="inline-action-icon" /></a>
       </div>
       <div>
         <span>Tampilan nomor di footer</span>
