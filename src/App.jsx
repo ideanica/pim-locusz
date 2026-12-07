@@ -308,8 +308,7 @@ export default function App() {
     const hash = window.location.hash.replace(/^#/, '');
     return /^ulasan\//i.test(hash) ? hash.slice('ulasan/'.length) : '';
   });
-  const [proofFile, setProofFile] = useState(null);
-  const [proofPreview, setProofPreview] = useState('');
+  const [buyerName, setBuyerName] = useState('');
   const [checkoutMode, setCheckoutMode] = useState('choice');
   const [optionProduct, setOptionProduct] = useState(null);
   const [selectedVariant, setSelectedVariant] = useState('1 bulan');
@@ -978,22 +977,14 @@ export default function App() {
   };
   const goCart = () => { setPage('cart'); window.history.pushState({ page: 'cart', checkoutMode: 'choice' }, ''); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const goCheckout = () => { if (!cartItems.length) return; setCheckoutMode('choice'); setPage('checkout'); window.history.pushState({ page: 'checkout', checkoutMode: 'choice' }, ''); window.scrollTo({ top: 0, behavior: 'smooth' }); };
-  const handleProofUpload = (e) => { const file=e.target.files?.[0]; if(!file)return; setProofFile(file); setProofPreview(URL.createObjectURL(file)); };
   const whatsappNumber = (value) => String(value || '').replace(/\D/g, '');
   const whatsappUrl = (value) => `https://wa.me//${whatsappNumber(value)}`;
-  const sendOrderWhatsApp = async (e) => {
+  const sendOrderWhatsApp = (e) => {
     e.preventDefault();
-    if (!proofFile) return;
-
     const adminNumber = whatsappNumber(orderWhatsApp);
-    if (!adminNumber) {
-      setToast('Nomor WhatsApp admin belum diatur. Silakan hubungi admin toko.');
-      return;
-    }
-
-    // Buka tab kosong saat masih berada di dalam klik pengguna agar tidak diblokir browser.
-    const whatsappWindow = window.open('about:blank', '_blank');
-    const greeting = (orderGreeting || 'Halo Locuzs! Saya ingin konfirmasi pesanan:').trim();
+    if (!buyerName.trim()) { setToast('Nama pengirim wajib diisi.'); return; }
+    if (!adminNumber) { setToast('Nomor WhatsApp admin belum diatur. Silakan hubungi admin toko.'); return; }
+    const greeting = (orderGreeting || 'Halo Locusz! Saya ingin konfirmasi pesanan:').trim();
     const lineBreak = String.fromCharCode(10);
     const cleanPrice = (value) => rupiah(value).replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
     const itemDetails = cartItems.flatMap((product, index) => [
@@ -1003,50 +994,23 @@ export default function App() {
       `Harga: ${cleanPrice(product.price * product.qty)}`,
       '',
     ]);
-    const timestamp = new Intl.DateTimeFormat('id-ID', {
-      dateStyle: 'long',
-      timeStyle: 'short',
-      timeZone: 'Asia/Jakarta',
-    }).format(new Date());
-
-    try {
-      setToast('Mengunggah bukti pembayaran...');
-      const compressedProof = await prepareTestimonialPhoto(proofFile);
-      const uploadResponse = await fetch('/api/payment-proof', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ dataUrl: compressedProof }),
-      });
-      const uploadResult = await uploadResponse.json().catch(() => ({}));
-      if (!uploadResponse.ok || !uploadResult.url) {
-        throw new Error(uploadResult.message || 'Bukti pembayaran gagal diunggah. Silakan coba lagi.');
-      }
-
-      const message = [
-        greeting,
-        '',
-        '*RINCIAN PESANAN*',
-        '',
-        ...itemDetails,
-        `*TOTAL: ${cleanPrice(total)}*`,
-        '',
-        'Pembayaran dilakukan melalui QRIS.',
-        `Bukti pembayaran: ${uploadResult.url}`,
-        '',
-        `Pesanan dikirim kepada admin pada ${timestamp} WIB.`,
-      ].join(lineBreak);
-
-      const targetUrl = `${whatsappUrl(orderWhatsApp)}?text=${encodeURIComponent(message)}`;
-      if (whatsappWindow && !whatsappWindow.closed) {
-        whatsappWindow.location.href = targetUrl;
-      } else {
-        window.location.href = targetUrl;
-      }
-      setToast('Bukti pembayaran berhasil diunggah. Melanjutkan ke WhatsApp admin...');
-    } catch (error) {
-      if (whatsappWindow && !whatsappWindow.closed) whatsappWindow.close();
-      setToast(error?.message || 'Terjadi kesalahan saat menyiapkan pesanan.');
-    }
+    const timestamp = new Intl.DateTimeFormat('id-ID', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Asia/Jakarta' }).format(new Date());
+    const message = [
+      greeting,
+      '',
+      `Atas nama: *${buyerName.trim()}*`,
+      '',
+      '*RINCIAN PESANAN*',
+      '',
+      ...itemDetails,
+      `*TOTAL: ${cleanPrice(total)}*`,
+      '',
+      'Pembayaran dilakukan melalui QRIS.',
+      'Saya akan menyertakan bukti pembayaran pada chat ini.',
+      `Pesanan dikirim kepada admin pada ${timestamp} WIB.`,
+    ].join(lineBreak);
+    const targetUrl = `${whatsappUrl(orderWhatsApp)}?text=${encodeURIComponent(message)}`;
+    window.open(targetUrl, '_blank', 'noopener,noreferrer');
   };
   const askAdminWhatsApp = () => { const lines=['Halo Admin Locuzs! Saya ingin bertanya mengenai pesanan ini:','',...cartItems.map(p=>`- ${p.name} (${p.variant}) x${p.qty} = ${rupiah(p.price*p.qty)}`),'',`Subtotal: ${rupiah(subtotal)}`,`Total: ${rupiah(total)}`,'','Apakah produk/paket tersebut masih tersedia? Saya juga ingin bertanya lebih lanjut sebelum melakukan checkout.']; const message=encodeURIComponent(lines.join('\\n')); window.open(`${whatsappUrl(orderWhatsApp)}?text=${message}`,'_blank','noopener,noreferrer'); };
 
@@ -1461,18 +1425,18 @@ export default function App() {
       </div>
     </section>}
     {page === 'cart' && <section className="flow-page"><div className="page-heading"><span className="heading-kicker">YOUR LITTLE HAUL</span><h1>My Cart <span><HeartIcon className="inline-heart" /></span></h1><p>Barang lucu pilihanmu, siap dibawa pulang.</p></div>{cartItems.length ? <div className="cart-layout"><section className="cart-list"><div className="cart-list-head"><b>Produk</b><span>{totalQty} item di keranjang</span></div>{cartItems.map(p=><article className="cart-item" key={p.id}><div className="cart-thumb"><img src={getImageSrc(p.image)} alt={p.name} onError={(event) => { event.currentTarget.style.display = 'none'; }} /></div><div className="cart-item-info"><h3>{p.name}</h3><small>{p.variant} subscription</small><strong>{rupiah(p.price)}</strong><button className="remove-item" onClick={()=>changeQty(p.cartKey,-p.qty)}>Hapus</button></div><div className="qty-control"><button onClick={()=>changeQty(p.cartKey,-1)} aria-label="Kurangi"><MinusIcon className="qty-icon" /></button><b>{p.qty}</b><button onClick={()=>changeQty(p.cartKey,1)} aria-label="Tambah"><PlusIcon className="qty-icon" /></button></div><b className="line-total">{rupiah(p.price*p.qty)}</b></article>)}</section><div className="cart-side"><Summary/><button className="primary-action no-shadow" onClick={goCheckout}>Lanjut ke checkout</button><p className="secure-note"><SparkleFour color="currentColor" outline="currentColor" className="inline-sparkle-icon" /> Checkout aman & nyaman</p></div></div>:<div className="empty-cart"><div className="empty-basket"><HeartIcon className="inline-heart" /></div><h2>Keranjangmu masih kosong</h2><p>Belum ada little things yang kamu pilih.</p><button className="primary-action" onClick={goHome}>Jelajahi produk</button></div>}</section>}
-    {page === 'checkout' && <section className="flow-page">{checkoutMode !== 'choice' && <div className="page-heading"><span className="heading-kicker">ALMOST YOURS</span><h1>Payment <span><HeartIcon className="inline-heart" /></span></h1><p>Scan QRIS, upload bukti pembayaran, lalu kirim pesanan ke WhatsApp.</p></div>}
+    {page === 'checkout' && <section className="flow-page">{checkoutMode !== 'choice' && <div className="page-heading"><span className="heading-kicker">ALMOST YOURS</span><h1>Payment <span><HeartIcon className="inline-heart" /></span></h1><p>Scan QRIS, lalu kirim rincian pesanan dan bukti pembayaran ke WhatsApp admin.</p></div>}
       {checkoutMode === 'choice' ? <div className="checkout-choice-wrap">
         <div className="checkout-choice-intro"><span className="choice-sparkle"><SparkleFour color="currentColor" outline="currentColor" className="inline-sparkle-icon" /></span><h2>Bagaimana kamu ingin melanjutkan?</h2><p>Kamu bisa bertanya dulu kepada admin mengenai ketersediaan produk atau langsung melanjutkan pembayaran.</p></div>
         <div className="checkout-choice-grid">
           <article className="checkout-choice-card ask-choice"><div className="choice-icon"><HeartIcon className="inline-heart" /></div><span className="choice-kicker">BUTUH INFO DULU?</span><h3>Tanyakan ke Admin</h3><p>Konfirmasi ketersediaan, detail paket, atau tanyakan hal lain sebelum memesan.</p><button type="button" className="choice-secondary-action" onClick={askAdminWhatsApp}>Chat Admin via WhatsApp</button></article>
-          <article className="checkout-choice-card direct-choice"><div className="choice-icon"><SparkleFour color="currentColor" outline="currentColor" className="inline-sparkle-icon" /></div><span className="choice-kicker">SUDAH SIAP MEMESAN?</span><h3>Langsung Checkout</h3><p>Lanjutkan ke pembayaran QRIS, lalu kirim bukti pembayaran melalui WhatsApp.</p><button type="button" className="choice-primary-action" onClick={() => { setCheckoutMode('payment'); window.history.pushState({ page: 'checkout', checkoutMode: 'payment' }, ''); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Lanjut ke Pembayaran</button></article>
+          <article className="checkout-choice-card direct-choice"><div className="choice-icon"><SparkleFour color="currentColor" outline="currentColor" className="inline-sparkle-icon" /></div><span className="choice-kicker">SUDAH SIAP MEMESAN?</span><h3>Langsung Checkout</h3><p>Lanjutkan ke pembayaran QRIS, lalu sertakan bukti pembayaran saat mengirim pesanan ke WhatsApp.</p><button type="button" className="choice-primary-action" onClick={() => { setCheckoutMode('payment'); window.history.pushState({ page: 'checkout', checkoutMode: 'payment' }, ''); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Lanjut ke Pembayaran</button></article>
         </div>
       </div> : <form className="payment-page-layout" onSubmit={sendOrderWhatsApp}>
         <section className="payment-main">
           <div className="qris-card"><div className="qris-card-top"><span className="qris-brand"><HeartIcon className="inline-heart" /> locuzs.</span><span className="qris-badge">QRIS PAYMENT</span></div><div className="qris-instruction">Scan QR Code<br/>untuk membayar</div><div className="qris-placeholder">{qrisImage ? <img src={getImageSrc(qrisImage)} alt="QRIS Toko" style={{width:'100%',height:'100%',objectFit:'contain',borderRadius:'21px'}} onError={(event)=>{event.currentTarget.style.display='none';}} /> : <><div className="qris-fake-pattern" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/><i/></div><span>QRIS TOKO</span></>}</div><strong className="qris-amount">{rupiah(total)}</strong><p className="qris-caption">Gunakan aplikasi mobile banking atau e-wallet yang mendukung QRIS.</p><div className="qris-decor-heart"><HeartIcon className="inline-heart" /></div></div>
         </section>
-        <aside className="payment-side"><div className="form-card checkout-review"><div className="form-title"><span>02</span><div><h2>Daftar pesanan</h2><p>{totalQty} item, {rupiah(total)}</p></div></div>{cartItems.map(p=><div className="review-item" key={p.id}><div className="review-thumb"><img src={getImageSrc(p.image)} alt={p.name} onError={(event) => { event.currentTarget.style.display = 'none'; }} /></div><div className="review-info"><b>{p.name}</b><small>{p.variant} · Qty {p.qty}</small></div><strong>{rupiah(p.price*p.qty)}</strong></div>)}<Summary compact/></div><div className="form-card proof-card"><div className="form-title"><span>03</span><div><h2>Upload bukti pembayaran</h2><p>Pastikan nominal dan status pembayaran terlihat.</p></div></div><label className="proof-upload" htmlFor="payment-proof">{proofFile ? <><img src={proofPreview} alt="Preview bukti pembayaran"/><span className="proof-ready">Bukti pembayaran dipilih</span><small>{proofFile.name}</small></>:<><span className="upload-symbol"><PlusIcon className="admin-inline-icon" /></span><b>Pilih foto / screenshot bukti bayar</b><small>PNG, JPG, JPEG</small></>}<input id="payment-proof" type="file" accept="image/png,image/jpeg,image/jpg" onChange={handleProofUpload} required={!proofFile} /></label>{proofFile && <button type="button" className="proof-remove" onClick={()=>{setProofFile(null);setProofPreview('')}}>Hapus file dan pilih ulang</button>}</div><button className="primary-action submit-order" type="submit" disabled={!proofFile}>Kirim pesanan via WhatsApp</button><p className="secure-note">{proofFile?'Bukti pembayaran akan diunggah dan tautannya dikirim langsung ke WhatsApp admin.':'Upload bukti bayar terlebih dahulu untuk melanjutkan.'}</p></aside>
+        <aside className="payment-side"><div className="form-card checkout-review"><div className="form-title"><span>02</span><div><h2>Daftar pesanan</h2><p>{totalQty} item, {rupiah(total)}</p></div></div>{cartItems.map(p=><div className="review-item" key={p.id}><div className="review-thumb"><img src={getImageSrc(p.image)} alt={p.name} onError={(event) => { event.currentTarget.style.display = 'none'; }} /></div><div className="review-info"><b>{p.name}</b><small>{p.variant} · Qty {p.qty}</small></div><strong>{rupiah(p.price*p.qty)}</strong></div>)}<Summary compact/></div><div className="form-card proof-card"><div className="form-title"><span>03</span><div><h2>Data pengirim & konfirmasi</h2><p>Isi nama yang digunakan untuk pembayaran.</p></div></div><label className="buyer-name-field">Atas nama<input type="text" value={buyerName} onChange={(event)=>setBuyerName(event.target.value)} placeholder="Nama sesuai rekening / e-wallet" autoComplete="name" maxLength={80} required /></label><div className="payment-proof-notice"><b>Jangan lupa sertakan bukti pembayaran.</b><p>Setelah WhatsApp admin terbuka, lampirkan foto atau screenshot bukti pembayaran secara manual sebelum mengirim pesan.</p></div></div><button className="primary-action submit-order" type="submit">Kirim pesanan via WhatsApp</button><p className="secure-note">Pesan akan diarahkan langsung ke nomor WhatsApp admin toko.</p></aside>
       </form>}
     </section>}
     {page==='admin' && adminAccess && authSession?.user && <section className="admin-page flow-page"><div className="admin-top"><div><span className="heading-kicker">LOCUSZ CONTROL CENTER</span><h1 className="admin-greeting">{adminGreeting}</h1><p>Kelola pricelist, kategori, testimoni, dan banner toko.</p></div></div><div className="admin-stats"><article className="admin-stat-card is-pink"><span className="admin-stat-icon"><ListIcon /></span><span className="admin-stat-label">Produk</span><strong>{products.length}</strong></article><article className="admin-stat-card is-cream"><span className="admin-stat-icon"><GridIcon /></span><span className="admin-stat-label">Kategori aktif</span><strong>{Object.values(categoryVisibility||{}).filter((value)=>value!==false).length}</strong></article><article className="admin-stat-card is-lilac"><span className="admin-stat-icon"><ColumnsIcon /></span><span className="admin-stat-label">Banner</span><strong>{slides.length}</strong></article><article className="admin-stat-card is-mint"><span className="admin-stat-icon"><HeartIcon /></span><span className="admin-stat-label">Testimoni</span><strong>{adminTestimonials.length}</strong></article></div>
