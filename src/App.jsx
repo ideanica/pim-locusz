@@ -1287,7 +1287,6 @@ export default function App() {
         </section>
 
       </div>
-      <button type="button" className="continue-shopping testimonials-back" onClick={goHome}><ArrowLeftIcon className="inline-action-icon" /> Kembali ke toko</button>
     </section>}
 
     {page === 'cara-order' && <section className="guide-page flow-page">
