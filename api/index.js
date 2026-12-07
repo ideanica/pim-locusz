@@ -1,6 +1,7 @@
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "../src/lib/auth.js";
 import {
+  paymentProofs,
   products,
   rekap,
   settings,
@@ -23,6 +24,7 @@ const authHandler = toNodeHandler(auth);
 
 const routes = {
   products,
+  paymentProofs,
   suppliers,
   slides,
   rekap,

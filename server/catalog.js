@@ -488,8 +488,121 @@ export async function rekap(req, res) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Settings                                                            */
+/* Payment proofs                                                        */
 /* ------------------------------------------------------------------ */
+
+let paymentProofsSchemaPromise;
+
+async function ensurePaymentProofsTable() {
+  if (!paymentProofsSchemaPromise) {
+    paymentProofsSchemaPromise = (async () => {
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS public.locusz_payment_proofs (
+          id BIGSERIAL PRIMARY KEY,
+          payment_code VARCHAR(60) NOT NULL UNIQUE,
+          buyer_name VARCHAR(120) NOT NULL DEFAULT '',
+          items JSONB NOT NULL DEFAULT '[]'::jsonb,
+          total NUMERIC(12,2) NOT NULL DEFAULT 0,
+          proof_image TEXT NOT NULL DEFAULT '',
+          created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )
+      `);
+      await pool.query(
+        `CREATE INDEX IF NOT EXISTS locusz_payment_proofs_created_at_idx ON public.locusz_payment_proofs (created_at DESC)`
+      );
+    })().catch((error) => { paymentProofsSchemaPromise = null; throw error; });
+  }
+  await paymentProofsSchemaPromise;
+}
+
+function mapPaymentProof(row) {
+  return {
+    id: Number(row.id),
+    paymentCode: row.payment_code,
+    buyerName: row.buyer_name || '',
+    items: Array.isArray(row.items) ? row.items : [],
+    total: Number(row.total || 0),
+    proofImage: row.proof_image || '',
+    createdAt: row.created_at instanceof Date ? row.created_at.toISOString() : String(row.created_at),
+  };
+}
+
+async function readPaymentProofs() {
+  const result = await pool.query(
+    `SELECT id, payment_code, buyer_name, items, total, proof_image, created_at
+     FROM public.locusz_payment_proofs
+     ORDER BY created_at DESC, id DESC`
+  );
+  return result.rows.map(mapPaymentProof);
+}
+
+function generatePaymentCode() {
+  const stamp = Date.now().toString(36).toUpperCase();
+  const random = Math.random().toString(36).slice(2, 8).toUpperCase();
+  return `PB-${stamp}-${random}`;
+}
+
+export async function paymentProofs(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  if (!['GET','POST','DELETE'].includes(req.method)) {
+    return methodNotAllowed(res, 'GET, POST, DELETE');
+  }
+  try {
+    await ensurePaymentProofsTable();
+
+    if (req.method === 'GET') {
+      const admin = await isAdmin(req);
+      if (!admin) return res.status(403).json({ message: 'Akses admin diperlukan.' });
+      return res.status(200).json({ proofs: await readPaymentProofs() });
+    }
+
+    const body = getPayload(req);
+
+    if (req.method === 'POST') {
+      const buyerName = typeof body.buyerName === 'string' ? body.buyerName.trim() : '';
+      const items = Array.isArray(body.items) ? body.items : [];
+      const total = Number(body.total);
+      const proofImage = typeof body.proofImage === 'string' ? body.proofImage.trim() : '';
+      if (!buyerName) return res.status(400).json({ message: 'Nama pelanggan wajib diisi.' });
+      if (!items.length) return res.status(400).json({ message: 'Daftar item wajib diisi.' });
+      if (!Number.isFinite(total) || total < 0) return res.status(400).json({ message: 'Total tidak valid.' });
+      if (!proofImage) return res.status(400).json({ message: 'Bukti pembayaran wajib diupload.' });
+
+      let paymentCode = generatePaymentCode();
+      for (let attempt = 0; attempt < 5; attempt++) {
+        try {
+          const result = await pool.query(
+            `INSERT INTO public.locusz_payment_proofs (payment_code, buyer_name, items, total, proof_image)
+             VALUES ($1,$2,$3::jsonb,$4,$5)
+             RETURNING id, payment_code, buyer_name, items, total, proof_image, created_at`,
+            [paymentCode, buyerName, JSON.stringify(items), total, proofImage]
+          );
+          return res.status(201).json({ proof: mapPaymentProof(result.rows[0]) });
+        } catch (error) {
+          if (error?.code === '23505') {
+            paymentCode = generatePaymentCode();
+            continue;
+          }
+          throw error;
+        }
+      }
+      return res.status(500).json({ message: 'Gagal membuat kode pembayaran.' });
+    }
+
+    const admin = await isAdmin(req);
+    if (!admin) return res.status(403).json({ message: 'Akses admin diperlukan.' });
+    if (!validId(body.id)) return res.status(400).json({ message: 'ID bukti tidak valid.' });
+    const result = await pool.query('DELETE FROM public.locusz_payment_proofs WHERE id=$1::bigint RETURNING id', [body.id]);
+    if (!result.rowCount) return res.status(404).json({ message: 'Bukti tidak ditemukan.' });
+    return res.status(200).json({ success: true });
+  } catch (error) {
+    console.error('Payment proofs API error:', error);
+    return res.status(500).json({ message: 'Layanan bukti pembayaran sedang tidak tersedia.' });
+  }
+}
+
+
 
 let settingsSchemaPromise;
 
