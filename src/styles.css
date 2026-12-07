@@ -3850,14 +3850,14 @@ body {
 /* Keep admin product thumbnails compact and locked to a 1:1 frame. */
 .admin-product-media {
   box-sizing: border-box;
-  width: 52px;
-  height: 52px;
-  min-width: 52px;
-  max-width: 52px;
-  min-height: 52px;
-  max-height: 52px;
+  width: 49px;
+  height: 49px;
+  min-width: 49px;
+  max-width: 49px;
+  min-height: 49px;
+  max-height: 49px;
   aspect-ratio: 1 / 1;
-  flex: 0 0 52px;
+  flex: 0 0 49px;
 }
 
 .admin-product-media img {
