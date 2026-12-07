@@ -240,6 +240,7 @@ export default function App() {
   const [homeGreetingMode, setHomeGreetingMode] = useState('auto');
   const [homeGreetingDescription, setHomeGreetingDescription] = useState('Akun premium & produk digital, dari game sampai pulsa. Bayar lewat QRIS, langsung diproses admin.');
   const [personalizationEditing, setPersonalizationEditing] = useState(false);
+  const [expandedPersonalizationSection, setExpandedPersonalizationSection] = useState('');
   const [personalizationDraft, setPersonalizationDraft] = useState({ homeGreetingMode: 'auto', homeGreeting: 'Selamat datang di Locuzs 👋', homeGreetingDescription: 'Akun premium & produk digital, dari game sampai pulsa. Bayar lewat QRIS, langsung diproses admin.' });
   const [dataLoading, setDataLoading] = useState(true);
   const [productSaving, setProductSaving] = useState(false);
@@ -1675,14 +1676,16 @@ export default function App() {
 {adminTab==='account' && <div className="admin-content admin-detail-content">
 
   <article className="admin-detail-card">
-    <div className="admin-detail-head">
+    <button type="button" className="admin-detail-head personalization-accordion-trigger" aria-expanded={expandedPersonalizationSection === 'payment'} onClick={()=>setExpandedPersonalizationSection(expandedPersonalizationSection === 'payment' ? '' : 'payment')}>
       <span className="admin-detail-icon"><WalletIcon /></span>
       <div className="admin-detail-heading">
         <span className="heading-kicker">PEMBAYARAN & PESANAN</span>
         <h2>QRIS & WhatsApp Penerima Pesanan</h2>
         <p>Atur gambar QRIS, nomor WhatsApp penerima pesanan, dan teks ucapan yang dikirim pelanggan.</p>
-      </div>
-      <button type="button" className="admin-add" onClick={()=>{ setPaymentDraft({ orderWhatsApp, qrisImage, orderGreeting }); setPaymentEditing(true); }}>Edit pembayaran</button>
+      <span className={"personalization-accordion-chevron " + (expandedPersonalizationSection === 'payment' ? "is-open" : "")}><ChevronIcon /></span></button>
+  {expandedPersonalizationSection === 'payment' && <div className="personalization-accordion-body">
+    <button type="button" className="admin-add personalization-edit-action" onClick={()=>{ setPaymentDraft({ orderWhatsApp, qrisImage, orderGreeting }); setPaymentEditing(true); }}>Edit pembayaran</button>
+      
     </div>
     <div className="admin-detail-grid">
       <div>
@@ -1702,7 +1705,7 @@ export default function App() {
       </div>
     </div>
     {qrisImage && <div className="admin-image-preview" style={{marginTop:'12px'}}><span>Preview QRIS</span><img src={getImageSrc(qrisImage)} alt="Preview QRIS" onError={(event)=>{event.currentTarget.style.display='none';}} /></div>}
-  </article>
+  </div></article>
 
   {paymentEditing && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setPaymentEditing(false); }}>
     <section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-payment-title">
@@ -1721,14 +1724,16 @@ export default function App() {
   </div>}
 
   <article className="admin-detail-card">
-    <div className="admin-detail-head">
+    <button type="button" className="admin-detail-head personalization-accordion-trigger" aria-expanded={expandedPersonalizationSection === 'account'} onClick={()=>setExpandedPersonalizationSection(expandedPersonalizationSection === 'account' ? '' : 'account')}>
       <span className="admin-account-avatar">{(accountName || accountEmail || 'A').trim().charAt(0).toUpperCase()}</span>
       <div className="admin-detail-heading">
         <span className="heading-kicker">AKUN ADMINISTRATOR</span>
         <h2>{accountName || 'Administrator'}</h2>
         <p>{accountEmail || '-'}</p>
-      </div>
-      <button type="button" className="admin-add" onClick={()=>setAccountEditing(true)}>Edit akun</button>
+      <span className={"personalization-accordion-chevron " + (expandedPersonalizationSection === 'account' ? "is-open" : "")}><ChevronIcon /></span></button>
+  {expandedPersonalizationSection === 'account' && <div className="personalization-accordion-body">
+    <button type="button" className="admin-add personalization-edit-action" onClick={()=>setAccountEditing(true)}>Edit akun</button>
+      
     </div>
     <div className="admin-detail-grid">
       <div><span>Nama tampilan</span><b>{accountName || '-'}</b></div>
@@ -1737,25 +1742,27 @@ export default function App() {
       <div><span>Keamanan</span><b>Password aktif</b><small>Ganti lewat tombol Edit akun</small></div>
     </div>
     <p className="admin-detail-note">Detail akun hanya ditampilkan sebagai ringkasan. Klik Edit akun bila ingin mengganti nama, email, atau password.</p>
-  </article>
+  </div></article>
 
 
   <article className="admin-detail-card">
-    <div className="admin-detail-head">
+    <button type="button" className="admin-detail-head personalization-accordion-trigger" aria-expanded={expandedPersonalizationSection === 'greeting'} onClick={()=>setExpandedPersonalizationSection(expandedPersonalizationSection === 'greeting' ? '' : 'greeting')}>
       <span className="admin-detail-icon"><GearIcon /></span>
       <div className="admin-detail-heading">
         <span className="heading-kicker">PERSONALISASI TOKO</span>
         <h2>Greeting di bawah banner</h2>
         <p>Atur sapaan otomatis berdasarkan waktu atau gunakan teks manual, termasuk deskripsinya.</p>
-      </div>
-      <button type="button" className="admin-add" onClick={()=>{ setPersonalizationDraft({ homeGreetingMode, homeGreeting, homeGreetingDescription }); setPersonalizationEditing(true); }}>Edit greeting</button>
+      <span className={"personalization-accordion-chevron " + (expandedPersonalizationSection === 'greeting' ? "is-open" : "")}><ChevronIcon /></span></button>
+  {expandedPersonalizationSection === 'greeting' && <div className="personalization-accordion-body">
+    <button type="button" className="admin-add personalization-edit-action" onClick={()=>{ setPersonalizationDraft({ homeGreetingMode, homeGreeting, homeGreetingDescription }); setPersonalizationEditing(true); }}>Edit greeting</button>
+      
     </div>
     <div className="admin-detail-grid">
       <div><span>Mode sapaan</span><b>{homeGreetingMode === 'auto' ? 'Otomatis berdasarkan waktu' : 'Manual'}</b></div>
       <div><span>Judul greeting</span><b>{homeGreetingMode === 'auto' ? 'Selamat pagi/siang/sore/malam, selamat datang di Locuzs 👋' : homeGreeting}</b></div>
       <div><span>Deskripsi</span><b>{homeGreetingDescription || '-'}</b></div>
     </div>
-  </article>
+  </div></article>
   {personalizationEditing && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setPersonalizationEditing(false); }}>
     <section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-personalization-title">
       <button className="modal-close" onClick={()=>setPersonalizationEditing(false)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon" /></button>
@@ -1772,14 +1779,16 @@ export default function App() {
   </div>}
 
   <article className="admin-detail-card">
-    <div className="admin-detail-head">
+    <button type="button" className="admin-detail-head personalization-accordion-trigger" aria-expanded={expandedPersonalizationSection === 'contact'} onClick={()=>setExpandedPersonalizationSection(expandedPersonalizationSection === 'contact' ? '' : 'contact')}>
       <span className="admin-detail-icon"><WhatsAppIcon /></span>
       <div className="admin-detail-heading">
         <span className="heading-kicker">KONTAK FOOTER</span>
         <h2>Kontak & WhatsApp Footer</h2>
         <p>Nomor ini dipakai untuk tombol kontak di footer.</p>
-      </div>
-      <button type="button" className="admin-add" onClick={()=>{ setContactDraft({ adminWhatsApp, whatsappHandle, xUrl }); setContactsEditing(true); }}>Edit kontak footer</button>
+      <span className={"personalization-accordion-chevron " + (expandedPersonalizationSection === 'contact' ? "is-open" : "")}><ChevronIcon /></span></button>
+  {expandedPersonalizationSection === 'contact' && <div className="personalization-accordion-body">
+    <button type="button" className="admin-add personalization-edit-action" onClick={()=>{ setContactDraft({ adminWhatsApp, whatsappHandle, xUrl }); setContactsEditing(true); }}>Edit kontak footer</button>
+      
     </div>
     <div className="admin-detail-grid">
       <div>
@@ -1798,7 +1807,7 @@ export default function App() {
         <a href={xUrl} target="_blank" rel="noopener noreferrer">Buka profil <ExternalLinkIcon className="inline-action-icon" /></a>
       </div>
     </div>
-  </article>
+  </div></article>
 
   {contactsEditing && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setContactsEditing(false); }}>
     <section className="option-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-contact-title">
