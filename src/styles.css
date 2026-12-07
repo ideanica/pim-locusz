@@ -263,8 +263,8 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
 .checkout-side { position:sticky;top:18px; }
 .checkout-review { padding:18px; }
 .review-item { display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--border) 60%,transparent); }
-.review-thumb { width:52px;height:52px;flex:none;display:grid;place-items:center;overflow:hidden;border:1px solid #eadcf5;border-radius:13px;background:linear-gradient(145deg,#f7efff 0%,#fff4fa 55%,#fff9ed 100%);box-shadow:inset 0 0 0 3px #ffffffa8; }.review-thumb img { display:block;width:100%;height:100%;padding:4px;border:0;border-radius:10px;background:transparent;object-fit:contain;box-shadow:none; }
-.review-item div { display:flex;flex-direction:column;gap:3px;flex:1;min-width:0; }
+.review-thumb { box-sizing:border-box;width:52px;height:52px;min-width:52px;min-height:52px;aspect-ratio:1 / 1;flex:0 0 52px;display:grid;place-items:center;overflow:hidden;border:1px solid #eadcf5;border-radius:13px;background:linear-gradient(145deg,#f7efff 0%,#fff4fa 55%,#fff9ed 100%);box-shadow:inset 0 0 0 3px #ffffffa8; }.review-thumb img { box-sizing:border-box;display:block;width:100%;height:100%;padding:4px;border:0;border-radius:10px;background:transparent;object-fit:contain;box-shadow:none; }
+.review-item > .review-item-info { display:flex;flex-direction:column;gap:3px;flex:1;min-width:0; }
 .review-item b { color:var(--text);font-size:10px; }.review-item small { color:var(--muted);font-size:9px; }
 .review-item strong { color:#a260c9;font-size:10px;white-space:nowrap; }
 .order-summary.compact { margin-top:13px;padding:0;border:0;box-shadow:none;background:transparent; }
@@ -288,7 +288,7 @@ button:focus-visible,input:focus-visible { outline: 3px solid #c79af3; outline-o
  .cart-item { grid-template-columns:65px minmax(0,1fr) auto;gap:9px;padding:14px 0; }
   .cart-thumb { width:65px;height:65px;border-radius:13px; }
   .cart-thumb img { width:56px;height:56px;padding:3px;border-radius:12px; }
-  .review-thumb { width:44px;height:44px; }
+  .review-thumb { width:44px;height:44px;min-width:44px;min-height:44px;aspect-ratio:1 / 1;flex-basis:44px; }
  .line-total { grid-column:2/4;justify-self:end;margin-top:-4px; }
  .qty-control { gap:5px; }.qty-control button { width:21px;height:21px; }
  .cart-item-info h3 { font-size:12px; }.cart-item-info small { font-size:9px; }
