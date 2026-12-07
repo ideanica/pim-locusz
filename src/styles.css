@@ -3890,8 +3890,8 @@ body {
     flex-basis: 72px;
   }
   .admin-image-preview img {
-    width: min(100%, 220px);
-    height: min(220px, 60vw);
+    width: min(60vw, 220px);
+    height: min(60vw, 220px);
     max-width: 220px;
   }
 }
