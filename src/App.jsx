@@ -1266,22 +1266,21 @@ export default function App() {
     {page === 'cara-order' && <section className="guide-page flow-page">
       <div className="page-heading guide-page-heading">
         <span className="heading-kicker">SHOPPING GUIDE</span>
-        <h1>Cara order <span><SparkleFour color="currentColor" outline="currentColor" className="inline-sparkle-icon" /></span></h1>
-        <p>Ikuti 3 langkah berikut untuk menyelesaikan pesanan di Locuzs Store.</p>
+        <h1>Cara order di Locuzs Store <span><SparkleFour color="currentColor" outline="currentColor" className="inline-sparkle-icon" /></span></h1>
+        <p>Belanja di Locuzs Store hanya butuh tiga langkah singkat. Mulai dari memilih paket yang paling pas, menyelesaikan pembayaran lewat QRIS, sampai akunmu siap dipakai — seluruh alurnya kami jelaskan di bawah ini.</p>
       </div>
       <div className="guide-page-card">
         <div className="guide-page-card-head">
           <span className="heading-kicker">LANGKAH PEMBELIAN</span>
-          <h2>Dari pilih paket sampai akun diterima</h2>
+          <h2>Dari pilih paket sampai akun siap dipakai</h2>
         </div>
         <ol className="guide-steps guide-page-steps">
-          <li><span>01</span><div><b>Pilih paket</b><p>Cari layanan di pricelist, lalu tap paketmu.</p></div></li>
-          <li><span>02</span><div><b>Bayar via QRIS</b><p>Scan QRIS, lalu kirim bukti bayar.</p></div></li>
-          <li><span>03</span><div><b>Akun dikirim</b><p>Kami proses dan kirim akunmu langsung.</p></div></li>
+          <li><span>01</span><div><b>Pilih layanan dan paket</b><p>Buka pricelist, telusuri layanan yang kamu butuhkan, lalu ketuk paket dengan durasi yang paling sesuai. Kamu bisa menambahkan lebih dari satu paket ke keranjang sebelum melanjutkan ke checkout.</p></div></li>
+          <li><span>02</span><div><b>Bayar melalui QRIS</b><p>Setelah pesanan dikonfirmasi, scan kode QRIS yang muncul dan selesaikan pembayaran sesuai nominalnya. Simpan tangkapan layar bukti bayar, lalu kirimkan ke admin lewat WhatsApp agar pesananmu bisa segera diproses.</p></div></li>
+          <li><span>03</span><div><b>Terima akunmu</b><p>Admin akan memeriksa pembayaran dan memproses pesanan sesuai urutan yang masuk. Begitu siap, detail akun dikirim langsung ke kamu lengkap dengan panduan login, durasi pemakaian, dan informasi garansi.</p></div></li>
         </ol>
         <button type="button" className="primary-action guide-page-action" onClick={goHome}>Mulai belanja <span><HeartIcon className="inline-heart" /></span></button>
       </div>
-      <button type="button" className="continue-shopping testimonials-back" onClick={goHome}><ArrowLeftIcon className="inline-action-icon" /> Kembali ke toko</button>
     </section>}
 
     {page === 'syarat' && <section className="terms-page flow-page">
@@ -1342,7 +1341,6 @@ export default function App() {
           </details>
         </section>
       </div>
-      <button type="button" className="continue-shopping testimonials-back" onClick={goHome}><ArrowLeftIcon className="inline-action-icon" /> Kembali ke toko</button>
     </section>}
 
     {page === 'login' && <section className="admin-login-page flow-page">
