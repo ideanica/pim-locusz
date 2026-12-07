@@ -3867,3 +3867,8 @@ body {
   aspect-ratio: 1 / 1;
   object-fit: contain;
 }
+
+/* Center the product image inside its existing admin preview area. */
+.admin-image-preview:not(.banner-preview) img {
+  align-self: center;
+}
