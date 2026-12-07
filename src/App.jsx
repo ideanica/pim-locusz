@@ -313,6 +313,7 @@ export default function App() {
   const [proofFile, setProofFile] = useState(null);
   const [proofPreview, setProofPreview] = useState('');
   const [orderSubmitting, setOrderSubmitting] = useState(false);
+  const [pendingWhatsappOrder, setPendingWhatsappOrder] = useState(null);
   const [checkoutMode, setCheckoutMode] = useState('choice');
   const [optionProduct, setOptionProduct] = useState(null);
   const [selectedVariant, setSelectedVariant] = useState('1 bulan');
@@ -1052,7 +1053,9 @@ export default function App() {
         'Bukti pembayaran sudah diupload ke sistem dengan kode di atas.',
         `Pesanan dikirim kepada admin pada ${timestamp} WIB.`,
       ].join(lineBreak);
-      window.open(`${whatsappUrl(orderWhatsApp)}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+      const whatsappOrderUrl = `${whatsappUrl(orderWhatsApp)}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappOrderUrl, '_blank', 'noopener,noreferrer');
+      setPendingWhatsappOrder({ url: whatsappOrderUrl, message, paymentCode, confirmed: false });
       setPaymentProofs((prev) => [result.proof, ...prev]);
       setToast('Bukti pembayaran tersimpan. Kirim pesan WhatsApp untuk konfirmasi.');
     } catch (error) {
@@ -1481,6 +1484,27 @@ export default function App() {
           <article className="checkout-choice-card ask-choice"><div className="choice-icon"><HeartIcon className="inline-heart" /></div><span className="choice-kicker">BUTUH INFO DULU?</span><h3>Tanyakan ke Admin</h3><p>Konfirmasi ketersediaan, detail paket, atau tanyakan hal lain sebelum memesan.</p><button type="button" className="choice-secondary-action" onClick={askAdminWhatsApp}>Chat Admin via WhatsApp</button></article>
           <article className="checkout-choice-card direct-choice"><div className="choice-icon"><SparkleFour color="currentColor" outline="currentColor" className="inline-sparkle-icon" /></div><span className="choice-kicker">SUDAH SIAP MEMESAN?</span><h3>Langsung Checkout</h3><p>Lanjutkan ke pembayaran QRIS, lalu kirim bukti pembayaran melalui WhatsApp.</p><button type="button" className="choice-primary-action" onClick={() => { setCheckoutMode('payment'); window.history.pushState({ page: 'checkout', checkoutMode: 'payment' }, ''); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Lanjut ke Pembayaran</button></article>
         </div>
+      </div> : pendingWhatsappOrder ? <div className="whatsapp-followup-wrap">
+        <section className="form-card whatsapp-followup-card">
+          <span className="whatsapp-followup-icon"><HeartIcon className="inline-heart" /></span>
+          {pendingWhatsappOrder.confirmed ? <>
+            <span className="whatsapp-followup-kicker">KONFIRMASI PESANAN</span>
+            <h2>Pesan WhatsApp sudah kamu kirim?</h2>
+            <p>Terima kasih! Admin akan memeriksa bukti pembayaran dan detail pesananmu. Simpan kode pembayaran ini jika diperlukan.</p>
+            <div className="whatsapp-followup-code"><small>Kode pembayaran</small><b>{pendingWhatsappOrder.paymentCode}</b></div>
+            <button type="button" className="primary-action" onClick={goHome}>Kembali ke toko</button>
+          </> : <>
+            <span className="whatsapp-followup-kicker">TINGGAL SATU LANGKAH LAGI</span>
+            <h2>Apakah pesan WhatsApp sudah berhasil kamu kirim?</h2>
+            <p>WhatsApp sudah dibuka dengan rincian pesananmu. Pastikan kamu menekan tombol <b>Kirim</b> di WhatsApp agar admin menerima konfirmasi pesanan.</p>
+            <div className="whatsapp-followup-code"><small>Kode pembayaran</small><b>{pendingWhatsappOrder.paymentCode}</b></div>
+            <div className="whatsapp-followup-actions">
+              <button type="button" className="primary-action" onClick={() => setPendingWhatsappOrder((current) => current ? { ...current, confirmed: true } : current)}>Sudah terkirim</button>
+              <button type="button" className="whatsapp-resend-action" onClick={() => window.open(pendingWhatsappOrder.url, '_blank', 'noopener,noreferrer')}>Kirim ulang</button>
+            </div>
+            <small className="whatsapp-followup-hint">Kirim ulang akan membuka pesan yang sama dengan kode pembayaran dan rincian pesanan yang sama. Bukti pembayaran tidak akan diupload ulang.</small>
+          </>}
+        </section>
       </div> : <form className="payment-page-layout" onSubmit={sendOrderWhatsApp}>
         <section className="payment-main">
           <div className="qris-card"><div className="qris-card-top"><span className="qris-brand"><HeartIcon className="inline-heart" /> locuzs.</span><span className="qris-badge">QRIS PAYMENT</span></div><div className="qris-instruction">Scan QR Code<br/>untuk membayar</div><div className="qris-placeholder">{qrisImage ? <img src={getImageSrc(qrisImage)} alt="QRIS Toko" style={{width:'100%',height:'100%',objectFit:'contain',borderRadius:'21px'}} onError={(event)=>{event.currentTarget.style.display='none';}} /> : <><div className="qris-fake-pattern" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/><i/></div><span>QRIS TOKO</span></>}</div><strong className="qris-amount">{rupiah(total)}</strong><p className="qris-caption">Gunakan aplikasi mobile banking atau e-wallet yang mendukung QRIS.</p><div className="qris-decor-heart"><HeartIcon className="inline-heart" /></div></div>
