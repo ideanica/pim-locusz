@@ -1109,7 +1109,7 @@ export default function App() {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ label: inviteModal.label || '', expiresInDays: Number(inviteModal.expiresInDays) || 14 }),
+        body: JSON.stringify({ expiresInDays: Number(inviteModal.expiresInDays) || 14 }),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result?.invite) throw new Error(result?.message || 'Link testimoni gagal dibuat.');
@@ -1428,7 +1428,7 @@ export default function App() {
       <h2>Kelola testimoni</h2>
       <p>Buat link testimoni lalu kirimkan ke customer. Customer mengisi form khusus tanpa melihat akun admin, dan testimoni yang masuk berstatus menunggu untuk kamu tinjau.</p>
     </div>
-    <button type="button" className="admin-add" onClick={()=>setInviteModal({ label: '', expiresInDays: 14, created: null })}><PlusIcon className="admin-inline-icon" /> Buat link testimoni</button>
+    <button type="button" className="admin-add" onClick={()=>setInviteModal({ expiresInDays: 14, created: null })}><PlusIcon className="admin-inline-icon" /> Buat link testimoni</button>
   </div>
 
   <div className="invite-panel">
@@ -1833,7 +1833,6 @@ export default function App() {
         <button type="button" className="admin-cancel" onClick={()=>setInviteModal(null)}>Selesai</button>
       </> : <>
         <p className="admin-detail-note">Customer akan membuka halaman form testimoni khusus. Mereka tidak melihat akun atau panel admin.</p>
-        <label>Nama customer (opsional)<input value={inviteModal.label} onChange={(event)=>setInviteModal({...inviteModal,label:event.target.value})} maxLength={80} placeholder="Contoh: Nabila" /></label>
         <label>Masa berlaku<select value={inviteModal.expiresInDays} onChange={(event)=>setInviteModal({...inviteModal,expiresInDays:Number(event.target.value)})}><option value={7}>7 hari</option><option value={14}>14 hari</option><option value={30}>30 hari</option><option value={90}>90 hari</option></select></label>
         <button type="button" className="primary-action" onClick={createInvite} disabled={inviteSaving}>{inviteSaving ? 'Membuat link...' : 'Buat link testimoni'}</button>
         <button type="button" className="admin-cancel" onClick={()=>setInviteModal(null)}>Batal</button>
