@@ -1027,27 +1027,23 @@ export default function App() {
       const greeting = (orderGreeting || 'Halo Locuzs! Saya ingin konfirmasi pesanan:').trim();
       const lineBreak = String.fromCharCode(10);
       const cleanPrice = (value) => rupiah(value).replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
-      const itemDetails = cartItems.flatMap((product, index) => [
-        `*${index + 1}. ${String(product.name || '-')}*`,
-        `Versi: ${String(product.variant || '-')}`,
-        `Qty: ${product.qty ?? 0}`,
-        `Harga: ${cleanPrice(product.price * product.qty)}`,
-        '',
-      ]);
+      const itemDetails = cartItems.map((product, index) => {
+        const productName = [product.name, product.variant].filter(Boolean).join(' ').trim() || '-';
+        const quantity = Number(product.qty) > 1 ? ` (x${product.qty})` : '';
+        return `*${index + 1}. ${productName}${quantity}*`;
+      });
       const timestamp = new Intl.DateTimeFormat('id-ID', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Asia/Jakarta' }).format(new Date());
       const message = [
         greeting,
         '',
         `Kode pembayaran: *${paymentCode}*`,
         '',
-        '*RINCIAN PESANAN*',
-        '',
+        'Rincian Pesanan:',
         ...itemDetails,
+        '',
         `*TOTAL: ${cleanPrice(total)}*`,
         '',
-        'Pembayaran dilakukan melalui QRIS.',
-        'Bukti pembayaran sudah diupload ke sistem dengan kode di atas.',
-        `Pesanan dikirim kepada admin pada ${timestamp} WIB.`,
+        `> Pesanan dikirim kepada admin pada ${timestamp} WIB.`,
       ].join(lineBreak);
       const whatsappOrderUrl = `${whatsappUrl(orderWhatsApp)}?text=${encodeURIComponent(message)}`;
       window.open(whatsappOrderUrl, '_blank', 'noopener,noreferrer');
