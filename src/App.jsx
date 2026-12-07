@@ -642,7 +642,7 @@ export default function App() {
       setToast(error.message || 'Produk gagal dihapus.');
     }
   };
-  const openNewSlide = () => { setBannerToneDropdownOpen(false); setEditingSlide({ id: null, title: 'Banner Promo', caption: '', image: '', tone: 'lavender', adminTitle: '' }); };
+  const openNewSlide = () => { setBannerToneDropdownOpen(false); setEditingSlide({ id: null, image: '', tone: 'lavender' }); };
   const openSlideEditor = (slide) => { setBannerToneDropdownOpen(false); setEditingSlide({ ...slide }); };
   const deleteSlide = async (slide) => {
     if (!slide) return;
@@ -668,11 +668,8 @@ export default function App() {
     setSlideSaving(true);
     try {
       const payload = {
-        title: draft.title || 'Banner Promo',
-        caption: draft.caption || '',
         image: draft.image || '',
         tone: draft.tone || 'lavender',
-        adminTitle: draft.adminTitle || '',
       };
       const response = await fetch('/api/slides', {
         method: isNew ? 'POST' : 'PATCH',
@@ -1287,7 +1284,7 @@ export default function App() {
     {page === 'home' && <>
       <section className="hero-section reveal" aria-label="Promo utama">
         <div className="hero-shell">
-          <div className="carousel-stage">{slides.map((item,index) => { const position = index === slide ? 'active' : index === (slide+1)%slides.length ? 'right' : 'left'; return <article key={index} className={`hero-card ${item.tone} ${position}`} aria-hidden={index !== slide}><img className="hero-art" src={getImageSrc(item.image)} alt={item.adminTitle || item.title || 'Banner promo'} /></article>;})}</div>
+          <div className="carousel-stage">{slides.map((item,index) => { const position = index === slide ? 'active' : index === (slide+1)%slides.length ? 'right' : 'left'; return <article key={index} className={`hero-card ${item.tone} ${position}`} aria-hidden={index !== slide}><img className="hero-art" src={getImageSrc(item.image)} alt="Banner promo" /></article>;})}</div>
           <div className="hero-intro" aria-label="Tentang Locuzs">
             <h2>Selamat datang di Locuzs 👋</h2>
             <p>Akun premium &amp; produk digital, dari game sampai pulsa. Bayar lewat QRIS, langsung diproses admin.</p>
@@ -1608,12 +1605,10 @@ export default function App() {
     {slides.length ? <div className="admin-slide-grid">
       {slides.map((sl,i)=><article className="admin-slide-card" key={sl.id}>
         <div className="admin-slide-art">
-          {sl.image ? <img src={getImageSrc(sl.image)} alt={sl.adminTitle || `Banner ${i+1}`} onError={(event)=>{event.currentTarget.style.display='none';}} /> : <span className="admin-slide-art-empty">Belum ada gambar</span>}
+          {sl.image ? <img src={getImageSrc(sl.image)} alt={`Banner ${i+1}`} onError={(event)=>{event.currentTarget.style.display='none';}} /> : <span className="admin-slide-art-empty">Belum ada gambar</span>}
         </div>
         <div className="admin-slide-copy">
           <span className="admin-slide-order">Slide {i+1}</span>
-          <b>{sl.adminTitle || sl.caption || 'Tanpa judul'}</b>
-          <small>{sl.caption || 'Belum ada caption'}</small>
         </div>
         <div className="admin-slide-actions">
           <button type="button" onClick={()=>openSlideEditor(sl)}>Edit</button>
