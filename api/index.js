@@ -12,6 +12,7 @@ import {
   adminSession,
   adminSetup,
 } from "../server/admin.js";
+import { paymentProof } from "../server/payment-proof.js";
 import {
   testimonialInvite,
   testimonialInvites,
@@ -27,6 +28,7 @@ const routes = {
   slides,
   rekap,
   settings,
+  "payment-proof": paymentProof,
   testimonials,
   "testimonials/photo": testimonialPhoto,
   "testimonial-invite": testimonialInvite,
