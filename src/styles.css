@@ -4335,3 +4335,40 @@ body {
   }
 }
 
+
+
+/* Pin the light-mode sun to the greeting card's lower-right corner.
+   This is independent of the theme attribute and never participates in layout. */
+.hero-intro-sky.is-sun {
+  position: absolute;
+  top: auto;
+  right: -22px;
+  bottom: 8px;
+  translate: none;
+  width: 120px;
+  height: 120px;
+}
+@media (max-width: 1000px) {
+  .hero-intro-sky.is-sun {
+    right: -24px;
+    bottom: 8px;
+    width: 102px;
+    height: 102px;
+  }
+}
+@media (max-width: 860px) {
+  .hero-intro-sky.is-sun {
+    right: -18px;
+    bottom: 8px;
+    width: 62px;
+    height: 62px;
+  }
+}
+@media (max-width: 760px) {
+  .hero-intro-sky.is-sun {
+    right: -16px;
+    bottom: 8px;
+    width: 52px;
+    height: 52px;
+  }
+}
