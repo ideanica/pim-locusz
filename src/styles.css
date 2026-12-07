@@ -3815,21 +3815,25 @@ body {
 [data-theme="dark"] .terms-warning-list p { color:#e0c79b; }
 .terms-faq { display:flex; flex-direction:column; gap:10px; }
 .terms-faq-item { overflow:hidden; border:1px solid var(--border); border-radius:16px; background:var(--surface); box-shadow:var(--shadow); }
-.terms-faq-item summary { display:flex; align-items:center; gap:11px; padding:13px 14px; color:var(--text); list-style:none; cursor:pointer; }
+.terms-faq-item summary { display:flex; align-items:center; gap:11px; padding:13px 16px; color:var(--text); list-style:none; cursor:pointer; }
 .terms-faq-item summary::-webkit-details-marker { display:none; }
 .terms-faq-item summary:hover { background:color-mix(in srgb,#f9d7ec 18%,transparent); }
 .terms-faq-index { flex:none; display:grid; place-items:center; width:28px; height:28px; border-radius:9px; background:linear-gradient(135deg,#f9d7ec,#e7d8fb); color:#8c5eae; font-size:10px; font-weight:900; }
 .terms-faq-item summary b { flex:1; font-size:12.5px; }
 .terms-faq-arrow { flex:none; width:15px; height:15px; color:#b58fd4; transform:rotate(90deg); transition:transform .2s ease; }
 .terms-faq-item[open] .terms-faq-arrow { transform:rotate(-90deg); }
-.terms-faq-answer { padding:0 14px 14px 53px; }
-.terms-faq-answer p { margin:0; color:var(--muted); font-size:12px; line-height:1.65; }
-.terms-faq-answer p + p { margin-top:6px; }
+.terms-faq-answer { padding:14px 16px 16px 55px; border-top:1px dashed color-mix(in srgb,var(--border) 70%,transparent); color:var(--muted); font-size:12.5px; line-height:1.68; }
+.terms-faq-answer p { margin:0; }
+.terms-faq-answer p + p { margin-top:8px; }
+.terms-faq-answer b { color:var(--text); }
+.terms-faq-answer ol { margin:0; padding-left:18px; display:flex; flex-direction:column; gap:7px; }
+.terms-faq-answer li { padding-left:2px; }
+.terms-faq-answer li::marker { color:#b58fd4; font-weight:800; }
 [data-theme="dark"] .terms-faq-item summary:hover { background:#ffffff0d; }
 @media(max-width:620px) {
   .guide-page-card { padding:17px; border-radius:19px; }
   .terms-numbered-list { padding:4px 16px; border-radius:19px; }
   .terms-warning-card { padding:18px; border-radius:19px; }
   .terms-warning-list { grid-template-columns:minmax(0,1fr); }
-  .terms-faq-answer { padding-left:16px; }
+  .terms-faq-answer { padding-left:18px; }
 }
