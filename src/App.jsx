@@ -240,6 +240,7 @@ export default function App() {
   const [homeGreetingMode, setHomeGreetingMode] = useState('auto');
   const [homeGreetingDescription, setHomeGreetingDescription] = useState('Akun premium & produk digital, dari game sampai pulsa. Bayar lewat QRIS, langsung diproses admin.');
   const [personalizationEditing, setPersonalizationEditing] = useState(false);
+  const [greetingModeDropdownOpen, setGreetingModeDropdownOpen] = useState(false);
   const [expandedPersonalizationSection, setExpandedPersonalizationSection] = useState('');
   const [personalizationDraft, setPersonalizationDraft] = useState({ homeGreetingMode: 'auto', homeGreeting: 'Selamat datang di Locuzs 👋', homeGreetingDescription: 'Akun premium & produk digital, dari game sampai pulsa. Bayar lewat QRIS, langsung diproses admin.' });
   const [dataLoading, setDataLoading] = useState(true);
@@ -1739,7 +1740,18 @@ export default function App() {
       <button className="modal-close" onClick={()=>setPersonalizationEditing(false)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon" /></button>
       <div className="admin-editor">
         <div className="admin-list-head"><h2 id="admin-personalization-title">Personalisasi greeting</h2><button type="button" onClick={()=>setPersonalizationEditing(false)} aria-label="Tutup editor"><CloseIcon className="admin-inline-icon" /></button></div>
-        <label>Mode sapaan<select value={personalizationDraft.homeGreetingMode} onChange={(event)=>setPersonalizationDraft({...personalizationDraft,homeGreetingMode:event.target.value})}><option value="auto">Otomatis berdasarkan waktu</option><option value="manual">Tulis manual</option></select></label>
+        <label>Mode sapaan
+          <div style={{position:'relative'}}>
+            <button type="button" aria-expanded={greetingModeDropdownOpen} onClick={()=>setGreetingModeDropdownOpen((open)=>!open)} style={{width:'100%',padding:'10px 12px',border:'1px solid var(--border)',borderRadius:11,background:'var(--surface-solid)',color:'var(--text)',fontSize:12,fontWeight:600,textAlign:'left',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+              <span>{personalizationDraft.homeGreetingMode === 'auto' ? 'Otomatis berdasarkan waktu' : 'Tulis manual'}</span>
+              <span style={{fontSize:10,color:'var(--muted)'}}>{greetingModeDropdownOpen ? '▲' : '▼'}</span>
+            </button>
+            {greetingModeDropdownOpen && <div style={{marginTop:4,border:'1px solid var(--border)',borderRadius:11,background:'var(--surface-solid)',padding:8,boxShadow:'0 8px 24px rgba(0,0,0,.15)',display:'flex',flexDirection:'column',gap:6}}>
+              <button type="button" onClick={()=>{setPersonalizationDraft((prev)=>({...prev,homeGreetingMode:'auto'}));setGreetingModeDropdownOpen(false);}} style={{textAlign:'left',padding:'8px 10px',border:'none',borderRadius:8,background:personalizationDraft.homeGreetingMode==='auto'?'var(--accent)':'transparent',color:personalizationDraft.homeGreetingMode==='auto'?'#fff':'var(--text)',fontSize:12,fontWeight:600,cursor:'pointer'}}>Otomatis berdasarkan waktu</button>
+              <button type="button" onClick={()=>{setPersonalizationDraft((prev)=>({...prev,homeGreetingMode:'manual'}));setGreetingModeDropdownOpen(false);}} style={{textAlign:'left',padding:'8px 10px',border:'none',borderRadius:8,background:personalizationDraft.homeGreetingMode==='manual'?'var(--accent)':'transparent',color:personalizationDraft.homeGreetingMode==='manual'?'#fff':'var(--text)',fontSize:12,fontWeight:600,cursor:'pointer'}}>Tulis manual</button>
+            </div>}
+          </div>
+        </label>
         {personalizationDraft.homeGreetingMode === 'manual' && <label>Judul greeting<textarea value={personalizationDraft.homeGreeting} onChange={(event)=>setPersonalizationDraft({...personalizationDraft,homeGreeting:event.target.value})} rows={2} placeholder="Contoh: Hai, selamat datang di Locuzs! 👋" /></label>}
         <label>Deskripsi greeting<textarea value={personalizationDraft.homeGreetingDescription} onChange={(event)=>setPersonalizationDraft({...personalizationDraft,homeGreetingDescription:event.target.value})} rows={3} placeholder="Tulis deskripsi singkat toko..." /></label>
         <p className="admin-help">Mode otomatis menampilkan Selamat pagi, siang, sore, atau malam mengikuti waktu WIB pengunjung.</p>
