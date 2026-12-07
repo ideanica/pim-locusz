@@ -3938,3 +3938,91 @@ body {
 }
 
 
+
+
+/* Payment confirmation card: keep its layout and controls consistent with checkout forms. */
+.payment-side .proof-card {
+  margin-top: 16px;
+  padding: 18px;
+}
+.payment-side .proof-card .form-title {
+  margin-bottom: 18px;
+}
+.payment-side .buyer-name-grid {
+  margin: 0;
+}
+.payment-side .buyer-name-grid label {
+  gap: 7px;
+}
+.payment-side .buyer-name-grid input {
+  min-height: 42px;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.payment-side .buyer-name-grid input:focus {
+  border-color: #c58bdc;
+  box-shadow: 0 0 0 3px #efdffc;
+}
+.payment-proof-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 16px;
+  padding: 13px 14px;
+  border: 1px solid color-mix(in srgb, #d9b4ed 52%, var(--border));
+  border-radius: 13px;
+  background: linear-gradient(135deg, #fff9ff 0%, #f8f2ff 100%);
+  color: var(--text);
+}
+.payment-proof-notice-icon {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #f0e2fb;
+  color: #9862bf;
+}
+.payment-proof-notice-icon svg {
+  width: 16px;
+  height: 16px;
+}
+.payment-proof-notice-copy {
+  min-width: 0;
+  padding-top: 1px;
+}
+.payment-proof-notice-copy b {
+  display: block;
+  margin: 0 0 4px;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 900;
+}
+.payment-proof-notice-copy p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+  font-weight: 600;
+}
+[data-theme="dark"] .payment-side .buyer-name-grid input:focus {
+  border-color: #b986d2;
+  box-shadow: 0 0 0 3px #604775;
+}
+[data-theme="dark"] .payment-proof-notice {
+  border-color: #62466f;
+  background: linear-gradient(135deg, #382b46 0%, #32273f 100%);
+}
+[data-theme="dark"] .payment-proof-notice-icon {
+  background: #514064;
+  color: #e0b9f4;
+}
+@media (max-width: 520px) {
+  .payment-side .proof-card {
+    padding: 15px;
+  }
+  .payment-proof-notice {
+    gap: 9px;
+    padding: 11px 12px;
+  }
+}
