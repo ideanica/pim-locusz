@@ -4075,7 +4075,9 @@ body {
   border-radius: 14px;
   background: var(--surface);
   color: #9862bf;
-  font: 800 12px inherit;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
   cursor: pointer;
 }
 .whatsapp-followup-hint {
