@@ -3829,6 +3829,7 @@ body {
 .terms-faq-answer ol { margin:0; padding-left:18px; display:flex; flex-direction:column; gap:7px; }
 .terms-faq-answer li { padding-left:2px; }
 .terms-faq-answer li::marker { color:#b58fd4; font-weight:800; }
+[data-theme="dark"] .guide-page-card,[data-theme="dark"] .terms-numbered-list,[data-theme="dark"] .terms-faq-item { box-shadow:inset 0 0 0 1px #8d5f9f,0 5px 0 #241a33,0 12px 22px rgba(0,0,0,.28); }
 [data-theme="dark"] .terms-faq-item summary:hover { background:#ffffff0d; }
 @media(max-width:620px) {
   .guide-page-card { padding:17px; border-radius:19px; }
