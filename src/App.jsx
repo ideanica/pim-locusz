@@ -1688,7 +1688,7 @@ export default function App() {
     <div><span>Gambar QRIS</span><b>{qrisImage ? 'Sudah diatur' : 'Belum diatur'}</b><small>{qrisImage || 'Menggunakan placeholder'}</small></div>
     <div><span>Ucapan pengiriman pesanan</span><b>{orderGreeting || '-'}</b><small>Digunakan sebagai pembuka pesan WhatsApp</small></div>
   </div>
-  {qrisImage && <div className="admin-image-preview" style={{marginTop:'12px'}}><span>Preview QRIS</span><img src={getImageSrc(qrisImage)} alt="Preview QRIS" onError={(event)=>{event.currentTarget.style.display='none';}} /></div></div>}
+  {qrisImage ? <div className="admin-image-preview" style={{marginTop:'12px'}}><span>Preview QRIS</span><img src={getImageSrc(qrisImage)} alt="Preview QRIS" onError={(event)=>{event.currentTarget.style.display='none';}} /></div> : null}</div>}
 </article>
 
   {paymentEditing && <div className="modal-backdrop" role="presentation" onMouseDown={(event)=>{ if(event.target===event.currentTarget) setPaymentEditing(false); }}>
