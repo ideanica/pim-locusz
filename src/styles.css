@@ -3775,7 +3775,7 @@ body {
 /* Dedicated "Cara order" and "Syarat & Ketentuan" pages. */
 .guide-page,.terms-page { padding-bottom:46px; }
 .guide-page-heading,.terms-page-heading { max-width:720px; margin:25px auto 28px; }
-.guide-page-card { width:min(100%,720px); margin:0 auto; padding:24px; border:1.5px solid var(--border); border-radius:23px; background:var(--surface); box-shadow:var(--shadow); }
+.guide-page-card { width:min(100%,720px); margin:0 auto; padding:24px; border:1.5px solid var(--border); border-radius:23px; background:var(--surface); box-shadow:inset 0 0 0 1px #f1b5e2,0 5px 0 #e5d0fa,0 12px 22px #ba8bd51c; }
 .guide-page-card-head h2 { margin:4px 0 0; color:var(--text); font:800 22px 'Baloo 2',cursive; }
 .guide-page-steps { margin:20px 0 4px; gap:14px; }
 .guide-page-steps li > span { flex:0 0 38px; width:38px; height:38px; font-size:12px; }
@@ -3783,7 +3783,7 @@ body {
 .guide-page-steps p { font-size:12px; }
 .guide-page-action { max-width:280px; margin:20px auto 0; }
 .terms-page-body { width:min(100%,780px); margin:0 auto; display:flex; flex-direction:column; gap:18px; }
-.terms-numbered-list { display:flex; flex-direction:column; margin:0; padding:6px 22px; border:1.5px solid var(--border); border-radius:23px; background:var(--surface); box-shadow:var(--shadow); list-style:none; counter-reset:tnc; }
+.terms-numbered-list { display:flex; flex-direction:column; margin:0; padding:6px 22px; border:1.5px solid var(--border); border-radius:23px; background:var(--surface); box-shadow:inset 0 0 0 1px #f1b5e2,0 5px 0 #e5d0fa,0 12px 22px #ba8bd51c; list-style:none; counter-reset:tnc; }
 .terms-numbered-list li { display:flex; align-items:flex-start; gap:12px; padding:14px 0; border-bottom:1px dashed color-mix(in srgb,var(--border) 70%,transparent); }
 .terms-numbered-list li:last-child { border-bottom:0; }
 .terms-numbered-list li::before { counter-increment:tnc; content:counter(tnc); flex:0 0 26px; display:grid; place-items:center; width:26px; height:26px; margin-top:1px; border-radius:999px; background:linear-gradient(135deg,#f9d7ec,#e7d8fb); color:#8c5eae; font-size:11px; font-weight:900; }
@@ -3814,7 +3814,7 @@ body {
 [data-theme="dark"] .terms-warning-list b { color:#fbe6bd; }
 [data-theme="dark"] .terms-warning-list p { color:#e0c79b; }
 .terms-faq { display:flex; flex-direction:column; gap:10px; }
-.terms-faq-item { overflow:hidden; border:1px solid var(--border); border-radius:16px; background:var(--surface); box-shadow:var(--shadow); }
+.terms-faq-item { overflow:hidden; border:1px solid var(--border); border-radius:16px; background:var(--surface); box-shadow:inset 0 0 0 1px #f1b5e2,0 5px 0 #e5d0fa,0 12px 22px #ba8bd51c; }
 .terms-faq-item summary { display:flex; align-items:center; gap:11px; padding:13px 16px; color:var(--text); list-style:none; cursor:pointer; }
 .terms-faq-item summary::-webkit-details-marker { display:none; }
 .terms-faq-item summary:hover { background:color-mix(in srgb,#f9d7ec 18%,transparent); }
