@@ -3872,3 +3872,15 @@ body {
 .admin-image-preview:not(.banner-preview) img {
   align-self: center;
 }
+
+/* Keep the thumbnail square: the generic row rule also targets this div and stretches it. */
+.admin-product-row > .admin-product-media {
+  box-sizing: border-box;
+  flex: 0 0 49px;
+  width: 49px;
+  min-width: 49px;
+  max-width: 49px;
+  height: 49px;
+  min-height: 49px;
+  max-height: 49px;
+}
