@@ -1312,11 +1312,6 @@ export default function App() {
           </ul>
         </aside>
         <section className="terms-faq" aria-label="Pertanyaan yang sering diajukan">
-          <div className="terms-faq-heading">
-            <span className="heading-kicker">FAQ</span>
-            <h2>Pertanyaan seputar pesanan</h2>
-            <p>Ketuk setiap pertanyaan untuk melihat detailnya.</p>
-          </div>
           <details className="terms-faq-item">
             <summary><span className="terms-faq-index">01</span><b>Cara pemesanan</b><ChevronIcon className="terms-faq-arrow" /></summary>
             <div className="terms-faq-answer"><p>1. Pilih layanan dan paket di pricelist, lalu hubungi admin lewat WhatsApp untuk mengonfirmasi ketersediaan.</p><p>2. Pesanan dianggap sah setelah pembayaran via QRIS diterima dan bukti bayar dikirim ke admin.</p><p>3. Akun atau layanan dikirim setelah pembayaran dikonfirmasi. Waktu proses menyesuaikan antrean, stok, dan jam operasional.</p></div>

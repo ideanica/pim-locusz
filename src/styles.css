@@ -3813,12 +3813,8 @@ body {
 [data-theme="dark"] .terms-warning-mark { background:#55432a; color:#f0c274; }
 [data-theme="dark"] .terms-warning-list b { color:#fbe6bd; }
 [data-theme="dark"] .terms-warning-list p { color:#e0c79b; }
-.terms-faq { padding:22px; border:1.5px solid var(--border); border-radius:23px; background:var(--surface); box-shadow:var(--shadow); }
-.terms-faq-heading { margin-bottom:14px; }
-.terms-faq-heading h2 { margin:3px 0 4px; color:var(--text); font:800 22px 'Baloo 2',cursive; }
-.terms-faq-heading p { margin:0; color:var(--muted); font-size:11px; }
-.terms-faq-item { overflow:hidden; border:1px solid var(--border); border-radius:14px; background:var(--surface-solid); }
-.terms-faq-item + .terms-faq-item { margin-top:9px; }
+.terms-faq { display:flex; flex-direction:column; gap:10px; }
+.terms-faq-item { overflow:hidden; border:1px solid var(--border); border-radius:16px; background:var(--surface); box-shadow:var(--shadow); }
 .terms-faq-item summary { display:flex; align-items:center; gap:11px; padding:13px 14px; color:var(--text); list-style:none; cursor:pointer; }
 .terms-faq-item summary::-webkit-details-marker { display:none; }
 .terms-faq-item summary:hover { background:color-mix(in srgb,#f9d7ec 18%,transparent); }
@@ -3831,7 +3827,7 @@ body {
 .terms-faq-answer p + p { margin-top:6px; }
 [data-theme="dark"] .terms-faq-item summary:hover { background:#ffffff0d; }
 @media(max-width:620px) {
-  .guide-page-card,.terms-faq { padding:17px; border-radius:19px; }
+  .guide-page-card { padding:17px; border-radius:19px; }
   .terms-numbered-list { padding:4px 16px; border-radius:19px; }
   .terms-warning-card { padding:18px; border-radius:19px; }
   .terms-warning-list { grid-template-columns:minmax(0,1fr); }
