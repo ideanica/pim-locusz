@@ -4149,3 +4149,80 @@ body {
   .whatsapp-followup-card { padding: 24px 18px; border-radius: 20px; }
   .whatsapp-followup-actions { grid-template-columns: 1fr; }
 }
+
+
+/* Collapsible cards inside admin personalization */
+.personalization-accordion-card {
+  overflow: hidden;
+}
+.personalization-accordion-trigger {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  font: inherit;
+}
+.personalization-accordion-trigger .admin-detail-heading {
+  flex: 1;
+  min-width: 0;
+}
+.personalization-accordion-trigger .admin-detail-heading h2 {
+  margin: 2px 0 4px;
+}
+.personalization-accordion-trigger .admin-detail-heading p {
+  margin: 0;
+}
+.personalization-accordion-chevron {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--muted);
+  transition: transform .2s ease, background .2s ease, color .2s ease;
+}
+.personalization-accordion-chevron svg {
+  width: 15px;
+  height: 15px;
+}
+.personalization-accordion-chevron.is-open {
+  transform: rotate(180deg);
+  color: var(--text);
+  background: var(--surface);
+}
+.personalization-accordion-body {
+  padding: 0 20px 20px;
+  animation: personalization-expand .18s ease-out;
+}
+.personalization-edit-action {
+  margin: 0 0 14px;
+}
+.personalization-accordion-trigger:focus-visible {
+  outline: 2px solid var(--accent, #a568c3);
+  outline-offset: -3px;
+}
+@keyframes personalization-expand {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 600px) {
+  .personalization-accordion-trigger {
+    gap: 11px;
+    padding: 15px;
+  }
+  .personalization-accordion-body {
+    padding: 0 15px 16px;
+  }
+  .personalization-accordion-trigger .admin-detail-heading p {
+    font-size: 10px;
+  }
+}
