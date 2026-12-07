@@ -34,7 +34,7 @@ export async function paymentProof(req, res) {
       await ensurePaymentProofTable();
       const body = getPayload(req);
       const match = typeof body.dataUrl === "string"
-        ? body.dataUrl.match(/^data:(image\\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+=*)$/)
+        ? body.dataUrl.match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+=*)$/)
         : null;
       if (!match) return res.status(400).json({ message: "Format bukti pembayaran tidak valid." });
 
