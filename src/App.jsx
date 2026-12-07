@@ -290,6 +290,7 @@ export default function App() {
   });
   const [editingProduct,setEditingProduct]=useState(null);
   const [editingSlide,setEditingSlide]=useState(null);
+  const [bannerToneDropdownOpen,setBannerToneDropdownOpen]=useState(false);
   const [view, setView] = useState('grid');
   const [theme, setTheme] = useState(() => localStorage.getItem('pim-locusz-theme') || 'light');
   const [slide, setSlide] = useState(0);
@@ -634,8 +635,8 @@ export default function App() {
       setToast(error.message || 'Produk gagal dihapus.');
     }
   };
-  const openNewSlide = () => setEditingSlide({ id: null, title: 'Banner Promo', caption: '', image: '', tone: 'lavender', adminTitle: '' });
-  const openSlideEditor = (slide) => setEditingSlide({ ...slide });
+  const openNewSlide = () => { setBannerToneDropdownOpen(false); setEditingSlide({ id: null, title: 'Banner Promo', caption: '', image: '', tone: 'lavender', adminTitle: '' }); };
+  const openSlideEditor = (slide) => { setBannerToneDropdownOpen(false); setEditingSlide({ ...slide }); };
   const deleteSlide = async (slide) => {
     if (!slide) return;
     try {
@@ -1525,9 +1526,17 @@ export default function App() {
       <div className="admin-editor">
         <div className="admin-modal-body">
           <div className="admin-list-head"><h2 id="admin-slide-title">{editingSlide.id==null ? 'Tambah banner' : 'Edit banner'}</h2></div>
-          <label>Judul banner<input value={editingSlide.adminTitle || ''} onChange={(event)=>setEditingSlide({...editingSlide,adminTitle:event.target.value})} placeholder="Discover | the Best Deals!" /></label>
-          <label>Caption<input value={editingSlide.caption || ''} onChange={(event)=>setEditingSlide({...editingSlide,caption:event.target.value})} placeholder="Promo spesial Locuzs" /></label>
-          <label>Warna latar<select value={editingSlide.tone || 'lavender'} onChange={(event)=>setEditingSlide({...editingSlide,tone:event.target.value})}><option value="lavender">Lavender</option><option value="pink">Pink</option><option value="cream">Cream</option></select></label>
+          <label>Warna latar
+            <div style={{position:'relative'}}>
+              <button type="button" onClick={()=>setBannerToneDropdownOpen((open)=>!open)} style={{width:'100%',padding:'10px 12px',border:'1px solid var(--border)',borderRadius:11,background:'var(--surface-solid)',color:'var(--text)',fontSize:12,fontWeight:600,textAlign:'left',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+                <span>{({lavender:'Lavender',pink:'Pink',cream:'Cream'})[editingSlide.tone || 'lavender']}</span>
+                <span style={{fontSize:10,color:'var(--muted)'}}>{bannerToneDropdownOpen ? '▲' : '▼'}</span>
+              </button>
+              {bannerToneDropdownOpen && <div style={{position:'absolute',zIndex:20,top:'calc(100% + 4px)',left:0,right:0,border:'1px solid var(--border)',borderRadius:11,background:'var(--surface-solid)',padding:8,boxShadow:'0 8px 24px rgba(0,0,0,.15)',display:'flex',flexDirection:'column',gap:6}}>
+                {['lavender','pink','cream'].map((tone)=> <button type="button" key={tone} onClick={()=>{setEditingSlide((prev)=>({...prev,tone}));setBannerToneDropdownOpen(false);}} style={{textAlign:'left',padding:'8px 10px',border:'none',borderRadius:8,background:(editingSlide.tone || 'lavender')===tone?'var(--accent)':'transparent',color:(editingSlide.tone || 'lavender')===tone?'#fff':'var(--text)',fontSize:12,fontWeight:600,cursor:'pointer'}}>{tone.charAt(0).toUpperCase()+tone.slice(1)}</button>)}
+              </div>}
+            </div>
+          </label>
           <label>Google Drive / Image URL<input value={editingSlide.image || ''} onChange={(event)=>setEditingSlide({...editingSlide,image:event.target.value})} placeholder="Paste link Google Drive di sini" /></label>
           <p className="image-url-help">Upload banner ke Google Drive, aktifkan <b>Anyone with the link</b>, lalu paste link di sini.</p>
           {editingSlide.image && <div className="admin-image-preview banner-preview"><span>Preview banner</span><img src={getImageSrc(editingSlide.image)} alt="Preview banner" onError={(event)=>{event.currentTarget.style.display='none';}} /></div>}
