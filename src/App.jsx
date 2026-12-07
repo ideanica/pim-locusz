@@ -1043,7 +1043,7 @@ export default function App() {
         '',
         `*TOTAL: ${cleanPrice(total)}*`,
         '',
-        `> Pesanan dikirim kepada admin pada ${timestamp} WIB.`,
+        `Pembayaran dilakukan melalui QRIS dan pesanan dikirim kepada admin pada ${timestamp} WIB.`,
       ].join(lineBreak);
       const whatsappOrderUrl = `${whatsappUrl(orderWhatsApp)}?text=${encodeURIComponent(message)}`;
       window.open(whatsappOrderUrl, '_blank', 'noopener,noreferrer');
