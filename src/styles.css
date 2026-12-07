@@ -3847,28 +3847,17 @@ body {
 }
 
 
-/* Admin product photos: keep the preview frame square like the customer catalog. */
-.admin-image-preview img {
-  display: block;
-  box-sizing: border-box;
-  width: min(100%, 240px);
-  height: 240px;
-  max-width: 240px;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
-}
-
-/* Keep product thumbnails in the admin list locked to a true 1:1 frame. */
+/* Keep admin product thumbnails compact and locked to a 1:1 frame. */
 .admin-product-media {
   box-sizing: border-box;
-  width: 88px;
-  height: 88px;
-  min-width: 88px;
-  max-width: 88px;
-  min-height: 88px;
-  max-height: 88px;
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  max-width: 52px;
+  min-height: 52px;
+  max-height: 52px;
   aspect-ratio: 1 / 1;
-  flex: 0 0 88px;
+  flex: 0 0 52px;
 }
 
 .admin-product-media img {
@@ -3877,21 +3866,4 @@ body {
   height: 100%;
   aspect-ratio: 1 / 1;
   object-fit: contain;
-}
-
-@media (max-width: 560px) {
-  .admin-product-media {
-    width: 72px;
-    height: 72px;
-    min-width: 72px;
-    max-width: 72px;
-    min-height: 72px;
-    max-height: 72px;
-    flex-basis: 72px;
-  }
-  .admin-image-preview img {
-    width: min(60vw, 220px);
-    height: min(60vw, 220px);
-    max-width: 220px;
-  }
 }
