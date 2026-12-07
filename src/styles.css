@@ -4270,3 +4270,52 @@ body {
   flex: 0 0 44px;
   margin: 0;
 }
+
+/* Slightly slimmer personalization accordion cards. */
+.admin-detail-content.personalization-wide-list {
+  gap: 9px;
+}
+.admin-detail-content.personalization-wide-list .personalization-accordion-card {
+  width: calc(100% - 6px);
+  margin: 0 auto;
+  min-height: 60px;
+}
+.admin-detail-content.personalization-wide-list .personalization-accordion-trigger {
+  min-height: 60px;
+  padding: 10px 16px;
+  gap: 12px;
+}
+.admin-detail-content.personalization-wide-list .personalization-accordion-trigger .admin-account-avatar,
+.admin-detail-content.personalization-wide-list .personalization-accordion-trigger .admin-detail-icon {
+  width: 38px;
+  height: 38px;
+  flex-basis: 38px;
+}
+.admin-detail-content.personalization-wide-list .personalization-accordion-chevron {
+  width: 26px;
+  height: 26px;
+  flex-basis: 26px;
+}
+.admin-detail-content.personalization-wide-list .personalization-accordion-body {
+  padding: 0 16px 14px;
+}
+@media (max-width: 600px) {
+  .admin-detail-content.personalization-wide-list .personalization-accordion-card,
+  .admin-detail-content.personalization-wide-list .personalization-accordion-trigger {
+    min-height: 68px;
+  }
+  .admin-detail-content.personalization-wide-list .personalization-accordion-trigger {
+    padding: 9px 13px;
+    gap: 10px;
+  }
+  .admin-detail-content.personalization-wide-list .personalization-accordion-trigger .admin-account-avatar,
+  .admin-detail-content.personalization-wide-list .personalization-accordion-trigger .admin-detail-icon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+  .admin-detail-content.personalization-wide-list .personalization-accordion-body {
+    padding: 0 13px 12px;
+  }
+}
+
