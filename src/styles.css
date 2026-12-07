@@ -4151,26 +4151,36 @@ body {
 }
 
 
-/* Collapsible cards inside admin personalization */
+/* Collapsible cards inside admin personalization: wide horizontal rows. */
+.admin-detail-content.personalization-wide-list {
+  width: 100%;
+  max-width: none;
+}
 .personalization-accordion-card {
+  width: 100%;
+  min-width: 0;
+  min-height: 96px;
   overflow: hidden;
 }
 .personalization-accordion-trigger {
   width: 100%;
   min-width: 0;
+  min-height: 96px;
+  box-sizing: border-box;
   border: 0;
   background: transparent;
   color: inherit;
   text-align: left;
   cursor: pointer;
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 14px;
-  padding: 18px 20px;
+  gap: 16px;
+  padding: 18px 24px;
   font: inherit;
 }
 .personalization-accordion-trigger .admin-detail-heading {
-  flex: 1;
+  flex: 1 1 auto;
   min-width: 0;
 }
 .personalization-accordion-trigger .admin-detail-heading h2 {
@@ -4180,9 +4190,9 @@ body {
   margin: 0;
 }
 .personalization-accordion-chevron {
-  width: 30px;
-  height: 30px;
-  flex: 0 0 30px;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
   display: grid;
   place-items: center;
   border: 1px solid var(--border);
@@ -4200,7 +4210,7 @@ body {
   background: var(--surface);
 }
 .personalization-accordion-body {
-  padding: 0 20px 20px;
+  padding: 0 24px 22px;
   animation: personalization-expand .18s ease-out;
 }
 .personalization-edit-action {
@@ -4215,12 +4225,16 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 @media (max-width: 600px) {
+  .personalization-accordion-card,
+  .personalization-accordion-trigger {
+    min-height: 84px;
+  }
   .personalization-accordion-trigger {
     gap: 11px;
-    padding: 15px;
+    padding: 15px 16px;
   }
   .personalization-accordion-body {
-    padding: 0 15px 16px;
+    padding: 0 16px 17px;
   }
   .personalization-accordion-trigger .admin-detail-heading p {
     font-size: 10px;
