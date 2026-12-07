@@ -3300,6 +3300,9 @@ body {
   background: var(--surface-solid);
   box-shadow: 0 18px 40px rgba(96,55,120,.22), 0 4px 0 #e5d0fa;
 }
+[data-theme="dark"] .admin-menu {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .42), 0 4px 0 #241a33;
+}
 .admin-menu-heading { padding: 3px 10px 8px; color: var(--muted); font-size: 9px; font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; }
 .admin-menu-item {
   display: flex; align-items: center; gap: 9px; width: 100%;
