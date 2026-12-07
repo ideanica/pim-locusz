@@ -606,7 +606,9 @@ const defaultSettings = {
   order_whatsapp: '6281234567890',
   qris_image: '',
   order_greeting: 'Halo Locuzs! Saya ingin konfirmasi pesanan:',
-  home_greeting: 'Halo, selamat berbelanja! 👋',
+  home_greeting: 'Selamat datang di Locuzs 👋',
+  home_greeting_mode: 'auto',
+  home_greeting_description: 'Akun premium & produk digital, dari game sampai pulsa. Bayar lewat QRIS, langsung diproses admin.',
 };
 
 async function ensureSettingsTable() {
@@ -642,6 +644,8 @@ async function readSettings() {
     qrisImage: map.qris_image,
     orderGreeting: map.order_greeting,
     homeGreeting: map.home_greeting,
+    homeGreetingMode: map.home_greeting_mode,
+    homeGreetingDescription: map.home_greeting_description,
   };
 }
 
@@ -653,6 +657,8 @@ const settingsFields = [
   ['qrisImage', 'qris_image'],
   ['orderGreeting', 'order_greeting'],
   ['homeGreeting', 'home_greeting'],
+  ['homeGreetingMode', 'home_greeting_mode'],
+  ['homeGreetingDescription', 'home_greeting_description'],
 ];
 
 export async function settings(req, res) {
