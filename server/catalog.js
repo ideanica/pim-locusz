@@ -500,7 +500,6 @@ async function ensurePaymentProofsTable() {
         CREATE TABLE IF NOT EXISTS public.locusz_payment_proofs (
           id BIGSERIAL PRIMARY KEY,
           payment_code VARCHAR(60) NOT NULL UNIQUE,
-          buyer_name VARCHAR(120) NOT NULL DEFAULT '',
           items JSONB NOT NULL DEFAULT '[]'::jsonb,
           total NUMERIC(12,2) NOT NULL DEFAULT 0,
           proof_image TEXT NOT NULL DEFAULT '',
@@ -511,6 +510,9 @@ async function ensurePaymentProofsTable() {
       await pool.query(
         `CREATE INDEX IF NOT EXISTS locusz_payment_proofs_created_at_idx ON public.locusz_payment_proofs (created_at DESC)`
       );
+      await pool.query(
+        `ALTER TABLE public.locusz_payment_proofs DROP COLUMN IF EXISTS buyer_name`
+      );
     })().catch((error) => { paymentProofsSchemaPromise = null; throw error; });
   }
   await paymentProofsSchemaPromise;
@@ -520,7 +522,6 @@ function mapPaymentProof(row) {
   return {
     id: Number(row.id),
     paymentCode: row.payment_code,
-    buyerName: row.buyer_name || '',
     items: Array.isArray(row.items) ? row.items : [],
     total: Number(row.total || 0),
     proofImage: row.proof_image || '',
@@ -530,7 +531,7 @@ function mapPaymentProof(row) {
 
 async function readPaymentProofs() {
   const result = await pool.query(
-    `SELECT id, payment_code, buyer_name, items, total, proof_image, created_at
+    `SELECT id, payment_code, items, total, proof_image, created_at
      FROM public.locusz_payment_proofs
      ORDER BY created_at DESC, id DESC`
   );
@@ -560,11 +561,9 @@ export async function paymentProofs(req, res) {
     const body = getPayload(req);
 
     if (req.method === 'POST') {
-      const buyerName = typeof body.buyerName === 'string' ? body.buyerName.trim() : '';
       const items = Array.isArray(body.items) ? body.items : [];
       const total = Number(body.total);
       const proofImage = typeof body.proofImage === 'string' ? body.proofImage.trim() : '';
-      if (!buyerName) return res.status(400).json({ message: 'Nama pelanggan wajib diisi.' });
       if (!items.length) return res.status(400).json({ message: 'Daftar item wajib diisi.' });
       if (!Number.isFinite(total) || total < 0) return res.status(400).json({ message: 'Total tidak valid.' });
       if (!proofImage) return res.status(400).json({ message: 'Bukti pembayaran wajib diupload.' });
@@ -573,10 +572,10 @@ export async function paymentProofs(req, res) {
       for (let attempt = 0; attempt < 5; attempt++) {
         try {
           const result = await pool.query(
-            `INSERT INTO public.locusz_payment_proofs (payment_code, buyer_name, items, total, proof_image)
-             VALUES ($1,$2,$3::jsonb,$4,$5)
-             RETURNING id, payment_code, buyer_name, items, total, proof_image, created_at`,
-            [paymentCode, buyerName, JSON.stringify(items), total, proofImage]
+            `INSERT INTO public.locusz_payment_proofs (payment_code, items, total, proof_image)
+             VALUES ($1,$2::jsonb,$3,$4)
+             RETURNING id, payment_code, items, total, proof_image, created_at`,
+            [paymentCode, JSON.stringify(items), total, proofImage]
           );
           return res.status(201).json({ proof: mapPaymentProof(result.rows[0]) });
         } catch (error) {

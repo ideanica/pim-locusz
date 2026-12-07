@@ -1019,7 +1019,6 @@ export default function App() {
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          buyerName: 'Pelanggan',
           items: cartItems.map((p) => ({ name: p.name, variant: p.variant, qty: p.qty, price: p.price * p.qty })),
           total,
           proofImage,
@@ -1822,7 +1821,7 @@ export default function App() {
         <article className="rekap-compact-card" key={proof.id}>
           <div className="rekap-compact-main">
             <b>{proof.paymentCode}</b>
-            <small>{proof.buyerName} · {new Date(proof.createdAt).toLocaleDateString('id-ID')}</small>
+            <small>{new Date(proof.createdAt).toLocaleDateString('id-ID')}</small>
           </div>
           <div className="rekap-compact-actions">
             <button type="button" className="admin-add" onClick={()=>setViewingPaymentProof(proof)}>Detail</button>
@@ -1958,7 +1957,6 @@ export default function App() {
       <div className="admin-list-head"><h2 id="admin-payment-proof-detail-title">Detail bukti pembayaran</h2><button onClick={()=>setViewingPaymentProof(null)}><CloseIcon className="admin-inline-icon" /></button></div>
       <div className="admin-detail-grid" style={{gridTemplateColumns:'1fr'}}>
         <div><span>Nomor pembayaran</span><b>{viewingPaymentProof.paymentCode}</b></div>
-        <div><span>Nama pelanggan</span><b>{viewingPaymentProof.buyerName || '-'}</b></div>
         <div><span>Total</span><b>{rupiah(viewingPaymentProof.total)}</b></div>
         <div><span>Tanggal</span><b>{new Date(viewingPaymentProof.createdAt).toLocaleString('id-ID')}</b></div>
         <div><span>Bukti pembayaran</span>{viewingPaymentProof.proofImage ? <img src={viewingPaymentProof.proofImage} alt="Bukti pembayaran" style={{maxWidth:'100%',borderRadius:12,marginTop:8}} /> : <b>-</b>}</div>
