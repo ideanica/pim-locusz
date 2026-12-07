@@ -253,8 +253,6 @@ export default function App() {
   const [editingTestimonial, setEditingTestimonial] = useState(null);
   const [testimonialSaving, setTestimonialSaving] = useState(false);
   const [selectedCategory,setSelectedCategory]=useState('all');
-  const [showGuideModal,setShowGuideModal]=useState(false);
-  const [showTermsModal,setShowTermsModal]=useState(false);
   const [showSidebar,setShowSidebar]=useState(false);
   const [categoryVisibility,setCategoryVisibility]=useState(()=>{
     try {
@@ -274,6 +272,9 @@ export default function App() {
   const [page, setPage] = useState(() => {
     if (/^ulasan\//i.test(window.location.hash.replace(/^#/, ''))) return 'review';
     if (new URLSearchParams(window.location.search).has('googleError')) return 'login';
+    const initialHash = window.location.hash.replace(/^#/, '').toLowerCase();
+    if (initialHash === 'cara-order') return 'cara-order';
+    if (initialHash === 'syarat') return 'syarat';
     return 'home';
   });
   const [reviewToken, setReviewToken] = useState(() => {
@@ -299,6 +300,8 @@ export default function App() {
       if (!hash) return;
       if (hash === 'login') setPage('login');
       else if (hash === 'admin') setPage(adminAccess && authSession?.user ? 'admin' : 'login');
+      else if (hash === 'cara-order') setPage('cara-order');
+      else if (hash === 'syarat') setPage('syarat');
     };
     window.addEventListener('hashchange', syncFromHash);
     syncFromHash();
@@ -705,11 +708,13 @@ export default function App() {
   };
   const goHome = () => { setPage('home'); if (window.location.hash) window.location.hash = ''; window.history.pushState({ page: 'home', checkoutMode: 'choice' }, ''); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const goTestimonials = () => { setPage('testimonials'); window.history.pushState({ page: 'testimonials', checkoutMode: 'choice' }, ''); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const goGuidePage = () => { setPage('cara-order'); window.history.pushState({ page: 'cara-order', checkoutMode: 'choice' }, ''); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const goTermsPage = () => { setPage('syarat'); window.history.pushState({ page: 'syarat', checkoutMode: 'choice' }, ''); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const goSidebarMenu = (target) => {
     setShowSidebar(false);
     if (target === 'home') { goHome(); return; }
-    if (target === 'cara-order') { setShowGuideModal(true); return; }
-    if (target === 'syarat') { setShowTermsModal(true); return; }
+    if (target === 'cara-order') { goGuidePage(); return; }
+    if (target === 'syarat') { goTermsPage(); return; }
     if (target === 'testimoni') { goTestimonials(); return; }
     if (target === 'kontak') {
       setPage('home');
@@ -1190,10 +1195,10 @@ export default function App() {
         </div>
       </section>
       <section className="promos reveal" aria-label="Panduan pembelian dan testimoni pelanggan">
-        <article className="promo promo-cream promo-guide" role="button" tabIndex={0} onClick={()=>setShowGuideModal(true)} onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();setShowGuideModal(true);}}} aria-label="Buka panduan pembelian">
+        <article className="promo promo-cream promo-guide" role="button" tabIndex={0} onClick={goGuidePage} onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();goGuidePage();}}} aria-label="Buka halaman cara order">
           <div className="binder-rings" aria-hidden="true"><i/><i/><i/><i/></div>
           <div className="promo-copy"><span className="promo-kicker">SHOPPING GUIDE</span><h2>Panduan<br/>Pembelian</h2><p>Ketuk untuk melihat langkah pembelian.</p></div>
-          <button type="button" className="promo-arrow" onClick={event=>{event.stopPropagation();setShowGuideModal(true);}} aria-label="Buka panduan pembelian"><ChevronIcon/></button>
+          <button type="button" className="promo-arrow" onClick={event=>{event.stopPropagation();goGuidePage();}} aria-label="Buka halaman cara order"><ChevronIcon/></button>
         </article>
         <article className="promo promo-pink promo-testimonials" aria-label="Testimoni pelanggan">
           <span className="bookmark-tab" aria-hidden="true" />
@@ -1254,6 +1259,88 @@ export default function App() {
           ) : <div className="testimonial-page-empty"><span><HeartIcon className="inline-heart" /></span><b>Belum ada testimoni yang dipublikasikan</b><p>Testimoni yang ditambahkan oleh admin akan ditampilkan di sini.</p></div>}
         </section>
 
+      </div>
+      <button type="button" className="continue-shopping testimonials-back" onClick={goHome}><ArrowLeftIcon className="inline-action-icon" /> Kembali ke toko</button>
+    </section>}
+
+    {page === 'cara-order' && <section className="guide-page flow-page">
+      <div className="page-heading guide-page-heading">
+        <span className="heading-kicker">SHOPPING GUIDE</span>
+        <h1>Cara order <span><SparkleFour color="currentColor" outline="currentColor" className="inline-sparkle-icon" /></span></h1>
+        <p>Ikuti 3 langkah berikut untuk menyelesaikan pesanan di Locuzs Store.</p>
+      </div>
+      <div className="guide-page-card">
+        <div className="guide-page-card-head">
+          <span className="heading-kicker">LANGKAH PEMBELIAN</span>
+          <h2>Dari pilih paket sampai akun diterima</h2>
+        </div>
+        <ol className="guide-steps guide-page-steps">
+          <li><span>01</span><div><b>Pilih paket</b><p>Cari layanan di pricelist, lalu tap paketmu.</p></div></li>
+          <li><span>02</span><div><b>Bayar via QRIS</b><p>Scan QRIS, lalu kirim bukti bayar.</p></div></li>
+          <li><span>03</span><div><b>Akun dikirim</b><p>Kami proses dan kirim akunmu langsung.</p></div></li>
+        </ol>
+        <button type="button" className="primary-action guide-page-action" onClick={goHome}>Mulai belanja <span><HeartIcon className="inline-heart" /></span></button>
+      </div>
+      <button type="button" className="continue-shopping testimonials-back" onClick={goHome}><ArrowLeftIcon className="inline-action-icon" /> Kembali ke toko</button>
+    </section>}
+
+    {page === 'syarat' && <section className="terms-page flow-page">
+      <div className="page-heading terms-page-heading">
+        <span className="heading-kicker">TERMS &amp; CONDITIONS</span>
+        <h1>Syarat &amp; Ketentuan <span><SparkleFour color="currentColor" outline="currentColor" className="inline-sparkle-icon" /></span></h1>
+        <p>TnC Locuzs Store 🧚</p>
+      </div>
+      <div className="terms-page-body">
+        <ol className="terms-numbered-list">
+          <li><p>Semua orderan dikerjakan sesuai urutan orderan. <b>MOHON BERSABAR</b></p></li>
+          <li><p>Payment wajib dilakukan di awal, dan customer wajib memberikan bukti transfer yang jelas.</p></li>
+          <li><p>Aplikasi durasi 1 bulan tidak selalu full sebulan, melainkan 25–30 hari dianggap sebulan.</p></li>
+          <li><p>No rush order, proses 10–30 menit.</p></li>
+          <li><p>Estimasi garansi 3x24, kalau massal 7x24.</p></li>
+          <li><p>Harus bersedia mengikuti SNK yang berlaku.</p></li>
+        </ol>
+        <aside className="terms-warning-card" role="note" aria-label="Catatan penting">
+          <span className="terms-warning-badge" aria-hidden="true">⚠️</span>
+          <div className="terms-warning-copy">
+            <span className="heading-kicker">CATATAN PENTING</span>
+            <h2>Perhatikan sebelum order</h2>
+            <ul>
+              <li><span>⚠️</span><p><b>Login wajib 1x24</b> setelah akun diterima.</p></li>
+              <li><span>⚠️</span><p><b>No SS no garansi.</b> Klaim garansi wajib disertai screenshot.</p></li>
+            </ul>
+          </div>
+        </aside>
+        <section className="terms-faq" aria-label="Pertanyaan yang sering diajukan">
+          <div className="terms-faq-heading">
+            <span className="heading-kicker">FAQ</span>
+            <h2>Pertanyaan seputar pesanan</h2>
+            <p>Ketuk setiap pertanyaan untuk melihat detailnya.</p>
+          </div>
+          <details className="terms-faq-item">
+            <summary><span className="terms-faq-index">01</span><b>Cara pemesanan</b><ChevronIcon className="terms-faq-arrow" /></summary>
+            <div className="terms-faq-answer"><p>1. Pilih layanan dan paket di pricelist, lalu chat admin lewat WhatsApp.</p><p>2. Pesanan dianggap sah setelah pembayaran via QRIS dan bukti bayar dikirim ke admin.</p><p>3. Akun atau layanan dikirim setelah pembayaran dikonfirmasi. Waktu proses menyesuaikan stok dan jam operasional.</p></div>
+          </details>
+          <details className="terms-faq-item">
+            <summary><span className="terms-faq-index">02</span><b>Harga &amp; pembayaran</b><ChevronIcon className="terms-faq-arrow" /></summary>
+            <div className="terms-faq-answer"><p>Harga yang berlaku adalah harga saat pesanan dibuat. Harga dapat berubah sewaktu-waktu tanpa pemberitahuan. Pembayaran dilakukan melalui QRIS.</p></div>
+          </details>
+          <details className="terms-faq-item">
+            <summary><span className="terms-faq-index">03</span><b>Jenis akun</b><ChevronIcon className="terms-faq-arrow" /></summary>
+            <div className="terms-faq-answer"><p>Akun <b>Sharing</b> dipakai bersama pengguna lain, jadi jangan mengubah password, email, atau profil akun. Akun <b>Private</b> hanya untuk kamu dan boleh digunakan sesuai durasi paket.</p></div>
+          </details>
+          <details className="terms-faq-item">
+            <summary><span className="terms-faq-index">04</span><b>Garansi &amp; kendala akun</b><ChevronIcon className="terms-faq-arrow" /></summary>
+            <div className="terms-faq-answer"><p>Garansi mengikuti masa aktif dan jenis paket yang dibeli. Jika akun bermasalah selama masa garansi, hubungi admin dengan menyertakan bukti dan detail pesanan. Garansi tidak berlaku jika akun diubah, dipindahtangankan, atau dipakai melanggar aturan platform.</p></div>
+          </details>
+          <details className="terms-faq-item">
+            <summary><span className="terms-faq-index">05</span><b>Refund &amp; pembatalan</b><ChevronIcon className="terms-faq-arrow" /></summary>
+            <div className="terms-faq-answer"><p>Pesanan yang sudah dikirim tidak dapat dibatalkan atau di-refund, kecuali terjadi kesalahan dari pihak kami. Pengajuan refund wajib disertai bukti.</p></div>
+          </details>
+          <details className="terms-faq-item">
+            <summary><span className="terms-faq-index">06</span><b>Tanggung jawab pembeli</b><ChevronIcon className="terms-faq-arrow" /></summary>
+            <div className="terms-faq-answer"><p>Pembeli bertanggung jawab atas penggunaan akun yang dibeli dan wajib mengikuti aturan masing-masing platform. Locuzs Store tidak bertanggung jawab atas penyalahgunaan akun setelah pesanan diterima.</p></div>
+          </details>
+        </section>
       </div>
       <button type="button" className="continue-shopping testimonials-back" onClick={goHome}><ArrowLeftIcon className="inline-action-icon" /> Kembali ke toko</button>
     </section>}
@@ -1739,57 +1826,6 @@ export default function App() {
     </div>
   </section>
 </div>}
-{showTermsModal && (
-  <div className="modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setShowTermsModal(false); }}>
-    <section className="option-modal guide-modal terms-modal" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title">
-      <button className="modal-close" onClick={() => setShowTermsModal(false)} aria-label="Tutup syarat dan ketentuan"><CloseIcon className="admin-inline-icon" /></button>
-      <div className="guide-modal-heading">
-        <span className="heading-kicker">TERMS &amp; CONDITIONS</span>
-        <h2 id="terms-modal-title">Syarat &amp; Ketentuan</h2>
-        <p>TnC Locuzs Store 🧚</p>
-      </div>
-      <ul className="guide-steps">
-        <li><span>•</span><div><p>Semua orderan dikerjakan sesuai urutan orderan. <b>MOHON BERSABAR</b></p></div></li>
-        <li><span>•</span><div><p>Payment wajib dilakukan di awal, dan customer wajib memberikan bukti transfer yang jelas.</p></div></li>
-        <li><span>•</span><div><p>Aplikasi durasi 1 bulan tidak selalu full sebulan, melainkan 25–30 hari dianggap sebulan.</p></div></li>
-        <li><span>•</span><div><p>No rush order, proses 10–30 menit.</p></div></li>
-        <li><span>•</span><div><p>Estimasi garansi 3x24, kalau massal 7x24.</p></div></li>
-        <li><span>•</span><div><p>Harus bersedia mengikuti SNK yang berlaku.</p></div></li>
-      </ul>
-      <div className="terms-warning-list">
-        <p>⚠️ <b>Login wajib 1x24</b> setelah akun diterima.</p>
-        <p>⚠️ <b>No SS no garansi.</b> Klaim garansi wajib disertai screenshot.</p>
-      </div>
-      <ol className="guide-steps terms-detail-list">
-        <li><span>01</span><div><b>Cara pemesanan</b><p>1. Pilih layanan dan paket di pricelist, lalu chat admin lewat WhatsApp.</p><p>2. Pesanan dianggap sah setelah pembayaran via QRIS dan bukti bayar dikirim ke admin.</p><p>3. Akun atau layanan dikirim setelah pembayaran dikonfirmasi. Waktu proses menyesuaikan stok dan jam operasional.</p></div></li>
-        <li><span>02</span><div><b>Harga &amp; pembayaran</b><p>Harga yang berlaku adalah harga saat pesanan dibuat. Harga dapat berubah sewaktu-waktu tanpa pemberitahuan. Pembayaran dilakukan melalui QRIS.</p></div></li>
-        <li><span>03</span><div><b>Jenis akun</b><p>Akun <b>Sharing</b> dipakai bersama pengguna lain, jadi jangan mengubah password, email, atau profil akun. Akun <b>Private</b> hanya untuk kamu dan boleh digunakan sesuai durasi paket.</p></div></li>
-        <li><span>04</span><div><b>Garansi &amp; kendala akun</b><p>Garansi mengikuti masa aktif dan jenis paket yang dibeli. Jika akun bermasalah selama masa garansi, hubungi admin dengan menyertakan bukti dan detail pesanan. Garansi tidak berlaku jika akun diubah, dipindahtangankan, atau dipakai melanggar aturan platform.</p></div></li>
-        <li><span>05</span><div><b>Refund &amp; pembatalan</b><p>Pesanan yang sudah dikirim tidak dapat dibatalkan atau di-refund, kecuali terjadi kesalahan dari pihak kami. Pengajuan refund wajib disertai bukti.</p></div></li>
-        <li><span>06</span><div><b>Tanggung jawab pembeli</b><p>Pembeli bertanggung jawab atas penggunaan akun yang dibeli dan wajib mengikuti aturan masing-masing platform. Locuzs Store tidak bertanggung jawab atas penyalahgunaan akun setelah pesanan diterima.</p></div></li>
-      </ol>
-      <button className="primary-action guide-modal-action" onClick={() => setShowTermsModal(false)}>Mengerti dan tutup</button>
-    </section>
-  </div>
-)}
-{showGuideModal && (
-  <div className="modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setShowGuideModal(false); }}>
-    <section className="option-modal guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
-      <button className="modal-close" onClick={() => setShowGuideModal(false)} aria-label="Tutup panduan"><CloseIcon className="admin-inline-icon" /></button>
-      <div className="guide-modal-heading">
-        <span className="heading-kicker">SHOPPING GUIDE</span>
-        <h2 id="guide-modal-title">Cara order</h2>
-        <p>Ikuti 3 langkah berikut untuk menyelesaikan pesanan di Locuzs Store.</p>
-      </div>
-      <ol className="guide-steps">
-        <li><span>01</span><div><b>Pilih paket</b><p>Cari layanan di pricelist, lalu tap paketmu.</p></div></li>
-        <li><span>02</span><div><b>Bayar via QRIS</b><p>Scan QRIS, lalu kirim bukti bayar.</p></div></li>
-        <li><span>03</span><div><b>Akun dikirim</b><p>Kami proses dan kirim akunmu langsung.</p></div></li>
-      </ol>
-      <button className="primary-action guide-modal-action" onClick={() => setShowGuideModal(false)}>Mengerti, mulai belanja <span><HeartIcon className="inline-heart" /></span></button>
-    </section>
-  </div>
-)}
 {optionProduct && <div className="modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setOptionProduct(null)}}><section className="option-modal" role="dialog" aria-modal="true" aria-labelledby="option-title"><button className="modal-close" onClick={()=>setOptionProduct(null)} aria-label="Tutup"><CloseIcon className="admin-inline-icon" /></button><div className="option-product-head"><img src={getImageSrc(optionProduct.image)} alt={optionProduct.name}/><div><span className="heading-kicker">PILIH PAKET</span><h2 id="option-title">{optionProduct.name}</h2><p>Pilih durasi subscription yang kamu inginkan.</p></div></div><div className="variant-list">{(optionProduct.variants||[{label:'1 bulan',price:optionProduct.price}]).map(v=><button type="button" className={selectedVariant===v.label?'variant-option selected':'variant-option'} key={v.label} onClick={()=>setSelectedVariant(v.label)}><span className="variant-radio"/><span className="variant-label"><b>{v.label}</b><small>{v.description||'Akses premium'}</small></span><strong>{rupiah(v.price)}</strong></button>)}</div><div className="modal-bottom"><div><small>Total per item</small><b>{rupiah(optionProduct.variants?.find(v=>v.label===selectedVariant)?.price||optionProduct.price)}</b></div><button className="primary-action" onClick={addSelectedToCart}>Tambah ke cart <span><HeartIcon className="inline-heart" /></span></button></div></section></div>}
       <img className="cloud cloud-bottom-left reveal" src={cloudBottomLeftImg} alt="" aria-hidden="true" />
       <img className="cloud cloud-bottom-right reveal" src={cloudBottomRightImg} alt="" aria-hidden="true" /><div className={toast?'toast show':'toast'} role="status" aria-live="polite">{toast}</div>
