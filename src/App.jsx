@@ -1673,7 +1673,7 @@ export default function App() {
     </section>
   </div>}
 </div>}
-{adminTab==='account' && <div className="admin-content admin-detail-content">
+{adminTab==='account' && <div className="admin-content admin-detail-content personalization-wide-list">
 
   <article className="admin-detail-card personalization-accordion-card">
   <button type="button" className="admin-detail-head personalization-accordion-trigger" aria-expanded={expandedPersonalizationSection === 'payment'} onClick={()=>setExpandedPersonalizationSection(expandedPersonalizationSection === 'payment' ? '' : 'payment')}>
