@@ -214,7 +214,7 @@ export function BrandStar({ className = '', style }) {
     <svg className={className} style={style} viewBox="0 0 24 24" aria-hidden="true">
       <path d={STAR_PATH} fill="#ffffff" stroke="#ffffff" strokeWidth="1.6" strokeLinejoin="round" />
       <path d={STAR_PATH} fill="#cdb4f6" transform="translate(12 12) scale(.86) translate(-12 -12)" />
-      <path d={STAR_PATH} fill="#f77fbe" transform="translate(12 12) scale(.68) translate(-12 -12)" />
+      <path d={STAR_PATH} fill="#ffc2e2" transform="translate(12 12) scale(.68) translate(-12 -12)" />
     </svg>
   );
 }
