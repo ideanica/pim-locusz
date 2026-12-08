@@ -3793,7 +3793,7 @@ body {
 }
 @media (max-width: 860px) {
   .intro-art-dots { left: 30%; opacity: .38; }
-  .hero-intro { padding-right: 92px; }
+  .hero-intro { padding-right: 92px; min-height: 124px; }
   .hero-intro-sky { top: auto; bottom: 8px; right: 16px; width: 62px; height: 62px; translate: none; }
   [data-theme="light"] .hero-intro-sky.is-sun { right: 8px; bottom: 8px; }
   .hero-intro-sky::before { inset: -14px; }
@@ -3801,7 +3801,7 @@ body {
 }
 @media (max-width: 760px) {
   .hero-shell { border-radius: 23px; }
-  .hero-intro { padding: 18px 16px; padding-right: 80px; gap: 5px; border-radius: 0 0 23px 23px; }
+  .hero-intro { padding: 18px 16px; padding-right: 80px; gap: 5px; border-radius: 0 0 23px 23px; min-height: 132px; }
   .hero-intro-sky { width: 52px; height: 52px; right: 12px; top: auto; bottom: 8px; }
   [data-theme="light"] .hero-intro-sky.is-sun { right: 8px; bottom: 6px; }
   .hero-intro h2 { font-size: 19px; }
