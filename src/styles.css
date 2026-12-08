@@ -4483,3 +4483,29 @@ body {
   .hero-intro-sky,
   .hero-intro-sky.is-sun { width: 56px; height: 56px; }
 }
+
+
+/* Slightly enlarge the greeting sky artwork without changing its reserved layout column. */
+/* Keep the illustration centered in its existing slot; these dimensions do
+   not change the grid tracks, text width, or greeting card height. */
+.hero-intro-sky,
+.hero-intro-sky.is-sun {
+  width: 130px;
+  height: 130px;
+}
+@media (max-width: 1000px) {
+  .hero-intro-sky,
+  .hero-intro-sky.is-sun { width: 108px; height: 108px; }
+}
+@media (max-width: 860px) {
+  .hero-intro-sky,
+  .hero-intro-sky.is-sun { width: 86px; height: 86px; }
+}
+@media (max-width: 760px) {
+  .hero-intro-sky,
+  .hero-intro-sky.is-sun { width: 68px; height: 68px; }
+}
+@media (max-width: 560px) {
+  .hero-intro-sky,
+  .hero-intro-sky.is-sun { width: 60px; height: 60px; }
+}
