@@ -4439,7 +4439,7 @@ body {
   .hero-intro {
     grid-template-columns: minmax(0, 1fr) 112px;
     grid-template-rows: auto minmax(112px, auto);
-    column-gap: 6px;
+    column-gap: 10px;
   }
   .hero-intro-art { min-height: 112px; }
   .hero-intro-sky,
@@ -4449,7 +4449,7 @@ body {
   .hero-intro {
     grid-template-columns: minmax(0, 1fr) 88px;
     grid-template-rows: auto minmax(88px, auto);
-    column-gap: 4px;
+    column-gap: 8px;
     min-height: 0;
     padding-right: 20px;
   }
@@ -4461,7 +4461,7 @@ body {
   .hero-intro {
     grid-template-columns: minmax(0, 1fr) 72px;
     grid-template-rows: auto minmax(76px, auto);
-    column-gap: 10px;
+    column-gap: 6px;
     row-gap: 5px;
     min-height: 0;
     padding: 18px 16px;
@@ -4476,7 +4476,7 @@ body {
   .hero-intro {
     grid-template-columns: minmax(0, 1fr) 62px;
     grid-template-rows: auto minmax(70px, auto);
-    column-gap: 8px;
+    column-gap: 4px;
     padding: 16px 14px;
   }
   .hero-intro-art { min-height: 70px; }
