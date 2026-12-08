@@ -3857,8 +3857,8 @@ body {
   .hero-intro-sky.is-sun .greeting-sun-cloud-front { left: 0; bottom: 3px; transform: scale(.64); transform-origin: left bottom; }
 }
 @media (max-width: 760px) {
-  .hero-intro-sky.is-sun .greeting-sun-cloud-back { bottom: 11px; transform: scale(.58); }
-  .hero-intro-sky.is-sun .greeting-sun-cloud-front { bottom: 0; transform: scale(.56); }
+  .hero-intro-sky.is-sun .greeting-sun-cloud-back { bottom: 13px; transform: scale(.64); }
+  .hero-intro-sky.is-sun .greeting-sun-cloud-front { bottom: 2px; transform: scale(.62); }
 }
 
 
@@ -4347,32 +4347,32 @@ body {
   position: absolute;
   top: auto;
   right: 10px;
-  bottom: 10px;
+  bottom: 0;
   translate: none;
-  width: 120px;
-  height: 120px;
+  width: 124px;
+  height: 124px;
 }
 @media (max-width: 1000px) {
   .hero-intro-sky.is-sun {
     right: 10px;
-    bottom: 10px;
-    width: 102px;
-    height: 102px;
+    bottom: 8px;
+    width: 114px;
+    height: 114px;
   }
 }
 @media (max-width: 860px) {
   .hero-intro-sky.is-sun {
     right: 8px;
     bottom: 8px;
-    width: 62px;
-    height: 62px;
+    width: 72px;
+    height: 72px;
   }
 }
 @media (max-width: 760px) {
   .hero-intro-sky.is-sun {
     right: 8px;
     bottom: 6px;
-    width: 52px;
-    height: 52px;
+    width: 62px;
+    height: 62px;
   }
 }
