@@ -205,9 +205,9 @@ export function SparkleFour({ color = '#E4C6FF', outline = '#B183F0', className 
   );
 }
 
-// Bintang berlapis untuk nama toko di top bar: isi pink, garis dalam lavender,
-// dan outline paling luar putih.
-const STAR_PATH = "M12 .6 14.821 8.117 22.937 8.446 16.565 13.483 18.76 21.304 12 16.8 5.24 21.304 7.435 13.483 1.063 8.446 9.179 8.117Z";
+// Bentuk bintang sparkle (sama seperti SparkleFour) dengan lapisan warna:
+// outline luar putih, garis dalam lavender, isi pink.
+const STAR_PATH = "M12 2.2c.6 5.2 4.6 9.2 9.8 9.8-5.2.6-9.2 4.6-9.8 9.8-.6-5.2-4.6-9.2-9.8-9.8 5.2-.6 9.2-4.6 9.8-9.8Z";
 
 export function BrandStar({ className = '', style }) {
   return (
